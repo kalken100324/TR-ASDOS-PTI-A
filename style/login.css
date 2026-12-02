@@ -1,0 +1,165 @@
+/* ================================================== */
+/* GAYA DASAR HALAMAN AKUN (dipakai login dan daftar) */
+/* ================================================== */
+
+* { /* Semua elemen */
+    margin: 0; /* Menghapus jarak luar bawaan browser */
+    padding: 0; /* Menghapus jarak dalam bawaan browser */
+    box-sizing: border-box; /* Padding dihitung dalam ukuran agar mudah diprediksi */
+} /* Menutup aturan universal */
+
+body { /* Isi halaman */
+    min-height: 100vh; /* Tinggi minimal setinggi layar */
+    background-color: #100d14; /* Latar gelap sama seperti beranda */
+    color: #ffffff; /* Teks putih */
+    font-family: Arial, Helvetica, sans-serif; /* Jenis huruf sama seperti beranda */
+} /* Menutup aturan body */
+
+a { /* Semua tautan */
+    color: inherit; /* Mengikuti warna induk */
+    text-decoration: none; /* Tanpa garis bawah bawaan */
+} /* Menutup aturan a */
+
+button { /* Semua tombol */
+    border: none; /* Tanpa garis tepi bawaan */
+    outline: none; /* Tanpa garis fokus bawaan */
+    color: inherit; /* Mengikuti warna induk */
+    font-family: inherit; /* Mengikuti jenis huruf website */
+    cursor: pointer; /* Kursor tangan */
+} /* Menutup aturan button */
+
+.auth-page { /* Pembungkus halaman akun */
+    min-height: 100vh; /* Setinggi layar agar bisa ditengahkan */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Logo di atas, kartu di bawah */
+    align-items: center; /* Di tengah horizontal */
+    justify-content: center; /* Di tengah vertikal */
+    gap: 22px; /* Jarak logo dan kartu */
+    padding: 24px 16px; /* Jarak dalam agar tidak menempel tepi di HP */
+} /* Menutup aturan auth-page */
+
+.auth-logo { /* Logo dan nama brand */
+    display: flex; /* Gambar dan teks berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 8px; /* Jarak gambar dan teks */
+    font-size: 30px; /* Ukuran nama brand */
+    font-weight: 800; /* Sangat tebal */
+    letter-spacing: -1px; /* Merapatkan huruf */
+} /* Menutup aturan auth-logo */
+
+.auth-logo img { /* Gambar logo */
+    width: 44px; /* Lebar */
+    height: 44px; /* Tinggi */
+    object-fit: contain; /* Logo tampil utuh */
+} /* Menutup aturan auth-logo img */
+
+.auth-card { /* Kartu form */
+    width: 100%; /* Selebar yang tersedia */
+    max-width: 400px; /* Dibatasi agar tidak terlalu lebar di layar besar */
+    padding: 30px 28px; /* Jarak dalam */
+    border-radius: 18px; /* Sudut membulat */
+    background-color: #17131d; /* Warna kartu sama seperti postingan video */
+    border: 1px solid #2c2736; /* Garis tepi tipis */
+} /* Menutup aturan auth-card */
+
+.auth-card h1 { /* Judul kartu */
+    margin-bottom: 20px; /* Jarak ke form */
+    font-size: 24px; /* Ukuran judul */
+    text-align: center; /* Di tengah */
+} /* Menutup aturan h1 */
+
+.auth-card label { /* Label kolom */
+    display: block; /* Satu baris sendiri */
+    margin: 14px 0 6px; /* Jarak atas 14px, bawah 6px */
+    font-size: 14px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan label */
+
+.auth-card input { /* Semua kolom ketik */
+    width: 100%; /* Selebar kartu */
+    height: 46px; /* Tinggi kolom */
+    padding: 0 14px; /* Jarak dalam kiri-kanan */
+    border: 1px solid transparent; /* Garis tepi transparan; disiapkan agar saat fokus tidak menggeser tata letak */
+    outline: none; /* Tanpa garis fokus bawaan */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    background-color: #2a2633; /* Abu-ungu gelap */
+    color: #ffffff; /* Teks putih */
+    font-size: 15px; /* Ukuran teks */
+} /* Menutup aturan input */
+
+.auth-card input:focus { /* Saat kolom sedang dipakai */
+    border-color: #fe2c55; /* Garis merah muda sebagai penanda fokus */
+} /* Menutup aturan focus */
+
+.password-wrap { /* Wadah kolom sandi dan tombol mata */
+    position: relative; /* Acuan posisi tombol mata */
+} /* Menutup aturan password-wrap */
+
+.password-wrap input { /* Kolom sandi */
+    padding-right: 46px; /* Ruang di kanan agar teks tidak tertutup tombol mata */
+} /* Menutup aturan password-wrap input */
+
+.toggle-sandi { /* Tombol mata */
+    position: absolute; /* Diletakkan di dalam kolom */
+    top: 0; /* Menempel atas */
+    right: 0; /* Menempel kanan */
+    width: 46px; /* Lebar area klik */
+    height: 46px; /* Setinggi kolom */
+    background-color: transparent; /* Tanpa latar */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 16px; /* Ukuran ikon */
+} /* Menutup aturan toggle-sandi */
+
+.toggle-sandi:hover { /* Saat kursor di atas */
+    color: #ffffff; /* Menjadi putih */
+} /* Menutup aturan hover */
+
+.form-error { /* Pesan kesalahan */
+    min-height: 20px; /* Tinggi tetap agar tata letak tidak melompat saat pesan muncul */
+    margin-top: 12px; /* Jarak dari kolom */
+    color: #ff5c7a; /* Merah muda terang agar terbaca di latar gelap */
+    font-size: 13px; /* Ukuran teks */
+    line-height: 1.4; /* Jarak antarbaris */
+} /* Menutup aturan form-error */
+
+.auth-info { /* Pesan sukses */
+    margin-bottom: 4px; /* Jarak ke form */
+    color: #5ad39a; /* Hijau sebagai tanda berhasil */
+    font-size: 14px; /* Ukuran teks */
+    text-align: center; /* Di tengah */
+} /* Menutup aturan auth-info */
+
+.auth-info:empty { /* Saat pesan kosong */
+    display: none; /* Disembunyikan agar tidak memakan ruang */
+} /* Menutup aturan empty */
+
+.auth-submit { /* Tombol kirim */
+    width: 100%; /* Selebar kartu */
+    height: 46px; /* Tinggi tombol */
+    margin-top: 6px; /* Jarak dari pesan error */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    background-color: #fe2c55; /* Merah muda khas Tok Tok */
+    font-size: 16px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+    transition: background-color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan auth-submit */
+
+.auth-submit:hover { /* Saat kursor di atas */
+    background-color: #e52249; /* Sedikit lebih gelap */
+} /* Menutup aturan hover */
+
+.auth-alt { /* Tautan ke halaman satunya */
+    margin-top: 20px; /* Jarak dari form */
+    color: #aaaaaa; /* Abu-abu */
+    font-size: 14px; /* Ukuran teks */
+    text-align: center; /* Di tengah */
+} /* Menutup aturan auth-alt */
+
+.auth-alt a { /* Tautan Daftar / Log masuk */
+    color: #fe2c55; /* Merah muda agar terlihat bisa diklik */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan auth-alt a */
+
+.auth-alt a:hover { /* Saat kursor di atas */
+    text-decoration: underline; /* Garis bawah sebagai penanda */
+} /* Menutup aturan hover */

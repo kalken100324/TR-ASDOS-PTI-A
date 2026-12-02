@@ -1,0 +1,45 @@
+<!DOCTYPE html> <!-- Fungsi: memberi tahu browser bahwa ini HTML5 -->
+<html lang="id"> <!-- Fungsi: bahasa Indonesia untuk mesin pencari dan pembaca layar -->
+<head> <!-- Fungsi: bagian pengaturan halaman -->
+    <meta charset="UTF-8"> <!-- Fungsi: set karakter UTF-8 agar huruf tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fungsi: menyesuaikan lebar halaman dengan layar HP -->
+    <title>Tok Tok - Unggah video</title> <!-- Fungsi: judul pada tab browser -->
+    <link rel="stylesheet" href="../style/login.css"> <!-- Fungsi: gaya dasar kartu, kolom, dan tombol; dipakai ulang agar tampilan seragam dengan halaman akun -->
+    <link rel="stylesheet" href="../style/upload.css"> <!-- Fungsi: gaya tambahan khusus halaman unggah -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> <!-- Fungsi: memuat ikon Font Awesome -->
+</head> <!-- Menutup head -->
+<body> <!-- Fungsi: isi halaman -->
+    <div class="auth-page"> <!-- Fungsi: pembungkus yang menengahkan kartu -->
+        <a href="homepage.html" class="auth-logo"> <!-- Fungsi: logo yang kembali ke beranda -->
+            <img src="../assets/logo.png" alt="Logo Tok Tok"> <!-- Fungsi: gambar logo -->
+            <span>Tok Tok</span> <!-- Fungsi: nama brand -->
+        </a> <!-- Menutup tautan logo -->
+        <main class="auth-card upload-card"> <!-- Fungsi: kartu form unggah. Alasan: upload-card memperlebar kartu sedikit -->
+            <h1>Unggah video</h1> <!-- Fungsi: judul halaman -->
+            <form id="formUnggah" novalidate> <!-- Fungsi: form unggah. Alasan: id dipakai JS; novalidate agar pesan error memakai gaya kita sendiri -->
+                <label class="drop-area" id="dropArea" for="berkasVideo"> <!-- Fungsi: kotak untuk memilih atau menjatuhkan video. Alasan: label dengan for membuat klik di mana pun membuka pemilih berkas -->
+                    <i class="fa-solid fa-cloud-arrow-up"></i> <!-- Fungsi: ikon unggah -->
+                    <strong>Pilih video untuk diunggah</strong> <!-- Fungsi: ajakan utama -->
+                    <span>atau tarik dan lepas di sini</span> <!-- Fungsi: petunjuk drag and drop -->
+                    <small>MP4 atau WebM, maksimal 50 MB</small> <!-- Fungsi: aturan berkas agar pengguna tahu sebelum memilih -->
+                </label> <!-- Menutup drop-area -->
+                <input type="file" id="berkasVideo" accept="video/mp4,video/webm" hidden> <!-- Fungsi: pemilih berkas asli. Alasan: disembunyikan karena tampilannya kaku; accept menyaring jenis berkas di dialog -->
+                <div class="preview-box" id="previewBox" hidden> <!-- Fungsi: area pratinjau setelah video dipilih. Alasan: hidden sampai ada video -->
+                    <video id="previewVideo" controls muted playsinline></video> <!-- Fungsi: pratinjau video. Alasan: controls agar pengguna bisa memeriksa sebelum mengunggah -->
+                    <p class="file-info" id="infoBerkas"></p> <!-- Fungsi: nama dan ukuran berkas; diisi JS -->
+                    <button class="btn-ganti" id="btnGanti" type="button">Ganti video</button> <!-- Fungsi: memilih ulang video. Alasan: type button agar tidak mengirim form -->
+                </div> <!-- Menutup preview-box -->
+                <label for="caption">Deskripsi</label> <!-- Fungsi: label kolom deskripsi -->
+                <textarea id="caption" maxlength="150" rows="3" placeholder="Tulis deskripsi video..."></textarea> <!-- Fungsi: kolom deskripsi beberapa baris; maxlength 150 agar singkat -->
+                <p class="field-hint"><span id="hitungCaption">0</span>/150</p> <!-- Fungsi: penghitung huruf deskripsi -->
+                <p class="form-error" id="pesanError" role="alert"></p> <!-- Fungsi: tempat pesan kesalahan; role alert agar pembaca layar membacakannya -->
+                <button class="auth-submit" id="btnUnggah" type="submit">Unggah</button> <!-- Fungsi: tombol kirim form -->
+            </form> <!-- Menutup form -->
+            <p class="auth-alt"><a href="homepage.html">Kembali ke beranda</a></p> <!-- Fungsi: tautan kembali -->
+        </main> <!-- Menutup kartu -->
+    </div> <!-- Menutup auth-page -->
+    <script src="../auth.js"></script> <!-- Fungsi: JavaScript akun. Alasan: halaman ini butuh status login dan fungsi tampilkanError -->
+    <script src="../penyimpanan.js"></script> <!-- Fungsi: penyimpanan video (IndexedDB) -->
+    <script src="../unggah.js"></script> <!-- Fungsi: JavaScript khusus halaman unggah -->
+</body> <!-- Menutup body -->
+</html> <!-- Menutup dokumen -->

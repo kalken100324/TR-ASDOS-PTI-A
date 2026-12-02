@@ -1,0 +1,35 @@
+<!DOCTYPE html> <!-- Fungsi: memberi tahu browser bahwa ini HTML5 -->
+<html lang="id"> <!-- Fungsi: bahasa Indonesia untuk mesin pencari dan pembaca layar -->
+<head> <!-- Fungsi: bagian pengaturan halaman -->
+    <meta charset="UTF-8"> <!-- Fungsi: set karakter UTF-8 agar huruf tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fungsi: menyesuaikan lebar halaman dengan layar HP -->
+    <title>Tok Tok - Log masuk</title> <!-- Fungsi: judul pada tab browser -->
+    <link rel="stylesheet" href="../style/login.css"> <!-- Fungsi: gaya dasar halaman akun; dipakai bersama login dan daftar agar tidak menulis ulang -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> <!-- Fungsi: memuat ikon Font Awesome -->
+</head> <!-- Menutup head -->
+<body> <!-- Fungsi: isi halaman -->
+    <div class="auth-page"> <!-- Fungsi: pembungkus halaman akun; dipakai untuk menengahkan kartu -->
+        <a href="homepage.html" class="auth-logo"> <!-- Fungsi: logo yang kembali ke beranda -->
+            <img src="../assets/logo.png" alt="Logo Tok Tok"> <!-- Fungsi: gambar logo -->
+            <span>Tok Tok</span> <!-- Fungsi: nama brand -->
+        </a> <!-- Menutup tautan logo -->
+        <main class="auth-card"> <!-- Fungsi: kartu berisi form. Alasan: main adalah konten utama halaman -->
+            <h1>Log masuk ke Tok Tok</h1> <!-- Fungsi: judul halaman -->
+            <p class="auth-info" id="pesanInfo"></p> <!-- Fungsi: tempat pesan sukses setelah mendaftar; diisi JS -->
+            <form id="formLogin" novalidate> <!-- Fungsi: form login. Alasan: id dipakai JS; novalidate agar pesan error memakai gaya kita sendiri -->
+                <label for="identitas">Username atau email</label> <!-- Fungsi: label kolom identitas -->
+                <input type="text" id="identitas" autocomplete="username" placeholder="Masukkan username atau email" required> <!-- Fungsi: kolom identitas. Alasan: autocomplete membantu browser mengisi otomatis -->
+                <label for="sandi">Kata sandi</label> <!-- Fungsi: label kolom sandi. Alasan: atribut for terhubung ke id agar klik label memfokuskan kolom -->
+                <div class="password-wrap"> <!-- Fungsi: wadah kolom sandi dan tombol mata. Alasan: agar tombol bisa diletakkan di dalam kolom -->
+                    <input type="password" id="sandi" autocomplete="current-password" required> <!-- Fungsi: kolom sandi. Alasan: type password menyamarkan huruf -->
+                    <button class="toggle-sandi" type="button" aria-label="Lihat atau sembunyikan kata sandi"><i class="fa-solid fa-eye"></i></button> <!-- Fungsi: tombol lihat sandi. Alasan: type button agar tidak mengirim form -->
+                </div> <!-- Menutup password-wrap -->
+                <p class="form-error" id="pesanError" role="alert"></p> <!-- Fungsi: tempat pesan kesalahan. Alasan: role alert agar pembaca layar langsung membacakannya -->
+                <button class="auth-submit" type="submit">Log masuk</button> <!-- Fungsi: tombol kirim form -->
+            </form> <!-- Menutup form login -->
+            <p class="auth-alt">Belum punya akun? <a href="register.html">Daftar</a></p> <!-- Fungsi: tautan ke halaman satunya -->
+        </main> <!-- Menutup kartu -->
+    </div> <!-- Menutup auth-page -->
+    <script src="../auth.js"></script> <!-- Fungsi: JavaScript akun. Alasan: diletakkan paling bawah agar semua elemen sudah ada -->
+</body> <!-- Menutup body -->
+</html> <!-- Menutup dokumen -->

@@ -1,0 +1,372 @@
+/* ================================================== */
+/* BAGIAN 1: DASAR HALAMAN PROFIL */
+/* ================================================== */
+
+* { /* Semua elemen */
+    margin: 0; /* Menghapus jarak luar bawaan browser */
+    padding: 0; /* Menghapus jarak dalam bawaan browser */
+    box-sizing: border-box; /* Padding dihitung dalam ukuran agar mudah diprediksi */
+} /* Menutup aturan universal */
+
+body { /* Isi halaman */
+    min-height: 100vh; /* Tinggi minimal setinggi layar */
+    background-color: #100d14; /* Latar gelap sama seperti beranda */
+    color: #ffffff; /* Teks putih */
+    font-family: Arial, Helvetica, sans-serif; /* Jenis huruf sama seperti beranda */
+} /* Menutup aturan body */
+
+a { /* Semua tautan */
+    color: inherit; /* Mengikuti warna induk */
+    text-decoration: none; /* Tanpa garis bawah bawaan */
+} /* Menutup aturan a */
+
+button { /* Semua tombol */
+    border: none; /* Tanpa garis tepi bawaan */
+    outline: none; /* Tanpa garis fokus bawaan */
+    color: inherit; /* Mengikuti warna induk */
+    font-family: inherit; /* Mengikuti jenis huruf website */
+    cursor: pointer; /* Kursor tangan */
+} /* Menutup aturan button */
+
+/* ================================================== */
+/* BAGIAN 2: BILAH ATAS */
+/* ================================================== */
+
+.profile-topbar { /* Bilah atas */
+    display: flex; /* Logo dan tautan berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    justify-content: space-between; /* Logo di kiri, tautan di kanan */
+    padding: 14px 24px; /* Jarak dalam */
+    background-color: #000000; /* Hitam seperti sidebar beranda */
+} /* Menutup aturan profile-topbar */
+
+.brand-logo { /* Logo dan nama brand */
+    display: flex; /* Gambar dan teks berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 8px; /* Jarak gambar dan teks */
+    font-size: 24px; /* Ukuran nama brand */
+    font-weight: 800; /* Sangat tebal */
+    letter-spacing: -1px; /* Merapatkan huruf */
+} /* Menutup aturan brand-logo */
+
+.brand-logo img { /* Gambar logo */
+    width: 36px; /* Lebar */
+    height: 36px; /* Tinggi */
+    object-fit: contain; /* Logo tampil utuh */
+} /* Menutup aturan brand-logo img */
+
+.back-link { /* Tautan kembali ke beranda */
+    color: #aaaaaa; /* Abu-abu agar tidak terlalu menonjol */
+    font-size: 14px; /* Ukuran teks */
+    font-weight: 600; /* Agak tebal */
+} /* Menutup aturan back-link */
+
+.back-link:hover { /* Saat kursor di atas */
+    color: #ffffff; /* Menjadi putih */
+} /* Menutup aturan hover */
+
+/* ================================================== */
+/* BAGIAN 3: KEPALA PROFIL */
+/* ================================================== */
+
+.profile-page { /* Isi utama */
+    width: 100%; /* Selebar layar */
+    max-width: 860px; /* Dibatasi agar nyaman dibaca di layar besar */
+    margin: 0 auto; /* Menengahkan di layar */
+    padding: 32px 20px 60px; /* Jarak dalam: atas 32px, bawah 60px */
+} /* Menutup aturan profile-page */
+
+.profile-head { /* Bagian atas profil */
+    display: flex; /* Foto dan informasi berdampingan */
+    gap: 28px; /* Jarak foto dan informasi */
+    align-items: flex-start; /* Rata atas */
+} /* Menutup aturan profile-head */
+
+.profile-avatar { /* Lingkaran inisial */
+    flex-shrink: 0; /* Ukuran tidak ikut mengecil */
+    width: 120px; /* Lebar */
+    height: 120px; /* Tinggi; sama dengan lebar agar bulat */
+    display: flex; /* Agar huruf mudah ditengahkan */
+    align-items: center; /* Huruf di tengah vertikal */
+    justify-content: center; /* Huruf di tengah horizontal */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #fe2c55; /* Merah muda khas Tok Tok */
+    font-size: 52px; /* Ukuran huruf */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan profile-avatar */
+
+.profile-info { /* Informasi di samping foto */
+    flex: 1; /* Mengisi sisa lebar */
+    min-width: 0; /* Mengizinkan teks panjang turun baris */
+} /* Menutup aturan profile-info */
+
+.profile-info h1 { /* Username */
+    font-size: 26px; /* Ukuran judul */
+    word-break: break-all; /* Username panjang dipotong agar tidak keluar layar */
+} /* Menutup aturan h1 */
+
+.profile-name { /* Nama tampilan */
+    margin-top: 4px; /* Jarak dari username */
+    color: #d7d4de; /* Putih keabuan */
+    font-size: 16px; /* Ukuran teks */
+    font-weight: 600; /* Agak tebal */
+} /* Menutup aturan profile-name */
+
+.profile-actions { /* Kelompok tombol aksi */
+    display: flex; /* Berdampingan */
+    gap: 10px; /* Jarak antartombol */
+    margin: 16px 0; /* Jarak atas-bawah */
+} /* Menutup aturan profile-actions */
+
+.btn-primary, .btn-secondary { /* Dasar semua tombol aksi */
+    height: 40px; /* Tinggi tombol */
+    padding: 0 22px; /* Jarak dalam kiri-kanan */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    font-size: 15px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+    transition: background-color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan dasar tombol */
+
+.btn-primary { /* Tombol utama */
+    background-color: #fe2c55; /* Merah muda */
+} /* Menutup aturan btn-primary */
+
+.btn-primary:hover { /* Saat kursor di atas */
+    background-color: #e52249; /* Sedikit lebih gelap */
+} /* Menutup aturan hover */
+
+.btn-secondary { /* Tombol sekunder */
+    background-color: #3a3941; /* Abu-abu gelap */
+} /* Menutup aturan btn-secondary */
+
+.btn-secondary:hover { /* Saat kursor di atas */
+    background-color: #55545d; /* Lebih terang */
+} /* Menutup aturan hover */
+
+.profile-stats { /* Tiga angka statistik */
+    display: flex; /* Berdampingan */
+    gap: 22px; /* Jarak antarstatistik */
+    flex-wrap: wrap; /* Turun baris jika layar sempit */
+    color: #aaaaaa; /* Abu-abu untuk keterangan */
+    font-size: 15px; /* Ukuran teks */
+} /* Menutup aturan profile-stats */
+
+.profile-stats strong { /* Angka statistik */
+    color: #ffffff; /* Putih agar menonjol */
+    font-size: 18px; /* Lebih besar dari keterangan */
+} /* Menutup aturan profile-stats strong */
+
+.profile-bio { /* Bio */
+    margin-top: 14px; /* Jarak dari statistik */
+    font-size: 15px; /* Ukuran teks */
+    line-height: 1.45; /* Jarak antarbaris */
+    white-space: pre-wrap; /* Mempertahankan baris baru yang diketik pengguna */
+    word-break: break-word; /* Kata panjang dipotong agar tidak keluar */
+} /* Menutup aturan profile-bio */
+
+.profile-join { /* Tanggal bergabung */
+    margin-top: 8px; /* Jarak dari bio */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 13px; /* Ukuran kecil */
+} /* Menutup aturan profile-join */
+
+/* ================================================== */
+/* BAGIAN 4: FORM EDIT PROFIL */
+/* ================================================== */
+
+.edit-form { /* Form edit */
+    margin-top: 24px; /* Jarak dari kepala profil */
+    padding: 20px; /* Jarak dalam */
+    border-radius: 14px; /* Sudut membulat */
+    background-color: #17131d; /* Warna kartu */
+    border: 1px solid #2c2736; /* Garis tepi tipis */
+} /* Menutup aturan edit-form */
+
+.edit-form[hidden] { /* Saat disembunyikan */
+    display: none; /* Atribut hidden kalah oleh display lain, jadi dipaksa none */
+} /* Menutup aturan hidden */
+
+.edit-form label { /* Label kolom */
+    display: block; /* Satu baris sendiri */
+    margin: 10px 0 6px; /* Jarak atas-bawah */
+    font-size: 14px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan label */
+
+.edit-form input, .edit-form textarea { /* Kolom isian */
+    width: 100%; /* Selebar form */
+    padding: 12px 14px; /* Jarak dalam */
+    border: 1px solid transparent; /* Garis transparan; disiapkan agar saat fokus tidak menggeser tata letak */
+    outline: none; /* Tanpa garis fokus bawaan */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    background-color: #2a2633; /* Abu-ungu gelap */
+    color: #ffffff; /* Teks putih */
+    font-family: inherit; /* Mengikuti jenis huruf website */
+    font-size: 15px; /* Ukuran teks */
+    resize: vertical; /* Textarea hanya bisa diubah tingginya */
+} /* Menutup aturan kolom isian */
+
+.edit-form input:focus, .edit-form textarea:focus { /* Saat kolom dipakai */
+    border-color: #fe2c55; /* Garis merah muda penanda fokus */
+} /* Menutup aturan focus */
+
+.edit-buttons { /* Tombol form */
+    display: flex; /* Berdampingan */
+    gap: 10px; /* Jarak antartombol */
+    margin-top: 16px; /* Jarak dari kolom */
+} /* Menutup aturan edit-buttons */
+
+/* ================================================== */
+/* BAGIAN 5: TAB DAN ISI */
+/* ================================================== */
+
+.profile-tabs { /* Barisan tab */
+    display: flex; /* Berdampingan */
+    margin-top: 30px; /* Jarak dari kepala profil */
+    border-bottom: 1px solid #2c2736; /* Garis di bawah semua tab */
+} /* Menutup aturan profile-tabs */
+
+.tab-button { /* Satu tab */
+    flex: 1; /* Semua tab sama lebar */
+    padding: 14px 8px; /* Jarak dalam */
+    background-color: transparent; /* Tanpa latar */
+    border-bottom: 2px solid transparent; /* Garis bawah transparan; menyiapkan tempat garis aktif */
+    color: #8d8997; /* Abu-abu saat tidak aktif */
+    font-size: 15px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+    transition: color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan tab-button */
+
+.tab-button:hover { /* Saat kursor di atas */
+    color: #ffffff; /* Menjadi putih */
+} /* Menutup aturan hover */
+
+.tab-button.active { /* Tab yang dipilih */
+    color: #ffffff; /* Putih */
+    border-bottom-color: #fe2c55; /* Garis bawah merah muda */
+} /* Menutup aturan active */
+
+.profile-content { /* Tempat isi tab */
+    padding-top: 22px; /* Jarak dari tab */
+} /* Menutup aturan profile-content */
+
+.video-grid { /* Kisi video */
+    display: grid; /* Tata letak kisi */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Kolom otomatis, minimal 150px, menyesuaikan lebar layar */
+    gap: 12px; /* Jarak antarkartu */
+} /* Menutup aturan video-grid */
+
+.video-card { /* Satu kartu video */
+    position: relative; /* Acuan posisi tulisan di atas video */
+    display: block; /* Elemen blok agar bisa diberi ukuran */
+    aspect-ratio: 9 / 16; /* Rasio vertikal seperti video TikTok */
+    overflow: hidden; /* Menyembunyikan yang keluar batas */
+    border-radius: 10px; /* Sudut membulat */
+    background-color: #000000; /* Latar hitam */
+} /* Menutup aturan video-card */
+
+.video-card video { /* Pratinjau video */
+    width: 100%; /* Selebar kartu */
+    height: 100%; /* Setinggi kartu */
+    object-fit: cover; /* Memenuhi kartu; boleh terpotong untuk pratinjau */
+    pointer-events: none; /* Klik diteruskan ke kartu (tautan), bukan ke video */
+} /* Menutup aturan video-card video */
+
+.video-card-info { /* Tulisan di bawah kartu */
+    position: absolute; /* Ditempatkan di atas video */
+    left: 0; /* Menempel kiri */
+    right: 0; /* Menempel kanan */
+    bottom: 0; /* Menempel bawah */
+    padding: 22px 10px 10px; /* Jarak dalam; atas lebih besar untuk gradasi */
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)); /* Gradasi gelap agar teks terbaca */
+    font-size: 13px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan video-card-info */
+
+.comment-row { /* Satu baris komentar milik pengguna */
+    display: block; /* Elemen blok */
+    margin-bottom: 12px; /* Jarak antarkomentar */
+    padding: 14px 16px; /* Jarak dalam */
+    border-radius: 12px; /* Sudut membulat */
+    background-color: #17131d; /* Warna kartu */
+    border: 1px solid #2c2736; /* Garis tepi tipis */
+} /* Menutup aturan comment-row */
+
+.comment-row:hover { /* Saat kursor di atas */
+    border-color: #fe2c55; /* Garis merah muda sebagai penanda bisa diklik */
+} /* Menutup aturan hover */
+
+.comment-row p { /* Isi komentar */
+    font-size: 15px; /* Ukuran teks */
+    line-height: 1.4; /* Jarak antarbaris */
+    word-break: break-word; /* Kata panjang dipotong agar tidak keluar */
+} /* Menutup aturan comment-row p */
+
+.comment-row small { /* Keterangan video dan waktu */
+    display: block; /* Baris sendiri */
+    margin-top: 6px; /* Jarak dari isi komentar */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 12px; /* Ukuran kecil */
+} /* Menutup aturan comment-row small */
+
+.empty-state { /* Tulisan saat isi tab kosong */
+    padding: 50px 0; /* Jarak atas-bawah */
+    text-align: center; /* Di tengah */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 15px; /* Ukuran teks */
+} /* Menutup aturan empty-state */
+
+/* ================================================== */
+/* BAGIAN 6: RESPONSIF HP */
+/* ================================================== */
+
+@media (max-width: 600px) { /* Aktif pada layar maksimal 600px */
+
+    .profile-head { /* Kepala profil HP */
+        flex-direction: column; /* Foto di atas, informasi di bawah */
+        align-items: center; /* Di tengah */
+        text-align: center; /* Teks di tengah */
+    } /* Menutup profile-head */
+
+    .profile-avatar { /* Foto HP */
+        width: 96px; /* Lebih kecil */
+        height: 96px; /* Lebih kecil */
+        font-size: 42px; /* Huruf lebih kecil */
+    } /* Menutup profile-avatar */
+
+    .profile-actions, .profile-stats { /* Tombol dan statistik HP */
+        justify-content: center; /* Di tengah */
+    } /* Menutup aturan tengah */
+
+    .tab-button { /* Tab HP */
+        font-size: 13px; /* Teks lebih kecil */
+    } /* Menutup tab-button */
+} /* Menutup media query HP */
+
+/* ================================================== */
+/* BAGIAN 7: KARTU VIDEO DENGAN TOMBOL HAPUS */
+/* ================================================== */
+
+.video-item { /* Pembungkus kartu video dan tombol hapus */
+    position: relative; /* Acuan posisi tombol hapus */
+} /* Menutup aturan video-item */
+
+.card-delete { /* Tombol hapus video */
+    position: absolute; /* Diletakkan di atas kartu */
+    top: 8px; /* Jarak dari atas */
+    right: 8px; /* Jarak dari kanan */
+    width: 32px; /* Lebar */
+    height: 32px; /* Tinggi; sama dengan lebar agar bulat */
+    border-radius: 50%; /* Lingkaran */
+    background-color: rgba(0, 0, 0, 0.65); /* Hitam transparan agar terlihat di atas video terang */
+    font-size: 14px; /* Ukuran ikon */
+    transition: background-color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan card-delete */
+
+.card-delete:hover { /* Saat kursor di atas */
+    background-color: #fe2c55; /* Merah muda sebagai peringatan hapus */
+} /* Menutup aturan hover */
+
+.tab-button { /* Tab; ukuran huruf dikecilkan karena sekarang ada empat tab */
+    font-size: 14px; /* Ukuran teks */
+} /* Menutup aturan tab-button */

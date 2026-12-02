@@ -1,0 +1,119 @@
+/* ================================================== */
+/* GAYA TAMBAHAN KHUSUS HALAMAN UNGGAH */
+/* (gaya dasar kartu, kolom, dan tombol ada di login.css) */
+/* ================================================== */
+
+.upload-card { /* Kartu unggah */
+    max-width: 460px; /* Sedikit lebih lebar karena ada pratinjau video */
+} /* Menutup aturan upload-card */
+
+.drop-area { /* Kotak pilih/tarik video */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Isi tersusun ke bawah */
+    align-items: center; /* Di tengah horizontal */
+    gap: 6px; /* Jarak antarisi */
+    margin: 0 0 6px !important; /* Mengalahkan margin label bawaan dari login.css; !important dipakai karena aturan label di sana lebih spesifik */
+    padding: 34px 16px; /* Jarak dalam */
+    border: 2px dashed #3a3548; /* Garis putus-putus penanda area lepas berkas */
+    border-radius: 14px; /* Sudut membulat */
+    background-color: #1d1825; /* Sedikit lebih terang dari kartu */
+    color: #d7d4de; /* Putih keabuan */
+    text-align: center; /* Teks di tengah */
+    cursor: pointer; /* Kursor tangan */
+    transition: border-color 0.2s ease, background-color 0.2s ease; /* Perubahan halus */
+} /* Menutup aturan drop-area */
+
+.drop-area[hidden] { /* Saat disembunyikan setelah video dipilih */
+    display: none; /* Atribut hidden kalah oleh display:flex di atas, jadi dipaksa none */
+} /* Menutup aturan hidden */
+
+.drop-area:hover, .drop-area.seret { /* Saat kursor di atas atau berkas diseret ke sini */
+    border-color: #fe2c55; /* Garis merah muda */
+    background-color: #241b29; /* Latar sedikit kemerahan */
+} /* Menutup aturan hover */
+
+.drop-area i { /* Ikon unggah */
+    color: #fe2c55; /* Merah muda */
+    font-size: 38px; /* Ukuran ikon */
+} /* Menutup aturan drop-area i */
+
+.drop-area strong { /* Ajakan utama */
+    font-size: 16px; /* Ukuran teks */
+} /* Menutup aturan drop-area strong */
+
+.drop-area span { /* Petunjuk drag and drop */
+    font-size: 14px; /* Ukuran teks */
+} /* Menutup aturan drop-area span */
+
+.drop-area small { /* Aturan berkas */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 12px; /* Ukuran kecil */
+} /* Menutup aturan drop-area small */
+
+.preview-box { /* Area pratinjau */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Isi tersusun ke bawah */
+    align-items: center; /* Di tengah horizontal */
+    gap: 10px; /* Jarak antarisi */
+} /* Menutup aturan preview-box */
+
+.preview-box[hidden] { /* Saat disembunyikan */
+    display: none; /* Atribut hidden kalah oleh display lain, jadi dipaksa none */
+} /* Menutup aturan hidden */
+
+.preview-box video { /* Pratinjau video */
+    width: 100%; /* Selebar kartu */
+    max-height: 380px; /* Dibatasi agar video vertikal tidak terlalu tinggi */
+    border-radius: 12px; /* Sudut membulat */
+    background-color: #000000; /* Latar hitam di sisi video */
+} /* Menutup aturan preview-box video */
+
+.file-info { /* Nama dan ukuran berkas */
+    max-width: 100%; /* Tidak melebihi kartu */
+    overflow: hidden; /* Menyembunyikan yang melebihi lebar */
+    text-overflow: ellipsis; /* Nama panjang dipotong dengan tanda ... */
+    white-space: nowrap; /* Tetap satu baris agar ellipsis bekerja */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 13px; /* Ukuran kecil */
+} /* Menutup aturan file-info */
+
+.btn-ganti { /* Tombol ganti video */
+    padding: 8px 18px; /* Jarak dalam */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    background-color: #3a3941; /* Abu-abu gelap */
+    font-size: 14px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan btn-ganti */
+
+.btn-ganti:hover { /* Saat kursor di atas */
+    background-color: #55545d; /* Lebih terang */
+} /* Menutup aturan hover */
+
+.auth-card textarea { /* Kolom deskripsi (login.css hanya mengatur input) */
+    width: 100%; /* Selebar kartu */
+    padding: 12px 14px; /* Jarak dalam */
+    border: 1px solid transparent; /* Garis transparan; disiapkan agar saat fokus tidak menggeser tata letak */
+    outline: none; /* Tanpa garis fokus bawaan */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    background-color: #2a2633; /* Abu-ungu gelap */
+    color: #ffffff; /* Teks putih */
+    font-family: inherit; /* Mengikuti jenis huruf website */
+    font-size: 15px; /* Ukuran teks */
+    resize: vertical; /* Hanya bisa diubah tingginya */
+} /* Menutup aturan textarea */
+
+.auth-card textarea:focus { /* Saat kolom dipakai */
+    border-color: #fe2c55; /* Garis merah muda penanda fokus */
+} /* Menutup aturan focus */
+
+.field-hint { /* Penghitung huruf */
+    margin-top: 6px; /* Jarak dari kolom */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 12px; /* Ukuran kecil */
+    text-align: right; /* Rata kanan */
+} /* Menutup aturan field-hint */
+
+.auth-submit:disabled { /* Tombol saat sedang mengunggah */
+    opacity: 0.6; /* Dibuat pudar */
+    cursor: not-allowed; /* Kursor tanda dilarang */
+} /* Menutup aturan disabled */

@@ -1,0 +1,60 @@
+<!DOCTYPE html> <!-- Fungsi: memberi tahu browser bahwa ini HTML5 -->
+<html lang="id"> <!-- Fungsi: bahasa Indonesia untuk mesin pencari dan pembaca layar -->
+<head> <!-- Fungsi: bagian pengaturan halaman -->
+    <meta charset="UTF-8"> <!-- Fungsi: set karakter UTF-8 agar huruf tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fungsi: menyesuaikan lebar halaman dengan layar HP -->
+    <title>Tok Tok - Profil</title> <!-- Fungsi: judul pada tab browser -->
+    <link rel="stylesheet" href="../style/profile.css"> <!-- Fungsi: memuat CSS halaman profil -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> <!-- Fungsi: memuat ikon Font Awesome -->
+</head> <!-- Menutup head -->
+<body> <!-- Fungsi: isi halaman -->
+    <header class="profile-topbar"> <!-- Fungsi: bilah atas berisi logo dan tombol kembali. Alasan: header adalah elemen kepala halaman -->
+        <a href="homepage.html" class="brand-logo"> <!-- Fungsi: logo yang kembali ke beranda -->
+            <img src="../assets/logo.png" alt="Logo Tok Tok"> <!-- Fungsi: gambar logo -->
+            <span>Tok Tok</span> <!-- Fungsi: nama brand -->
+        </a> <!-- Menutup tautan logo -->
+        <a href="homepage.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Kembali ke beranda</a> <!-- Fungsi: tautan kembali. Alasan: memudahkan pengguna pulang ke video -->
+    </header> <!-- Menutup header -->
+    <main class="profile-page"> <!-- Fungsi: isi utama halaman profil -->
+        <section class="profile-head"> <!-- Fungsi: bagian atas profil (foto, nama, statistik) -->
+            <div class="profile-avatar" id="profileAvatar">?</div> <!-- Fungsi: lingkaran inisial pengguna. Alasan: belum ada fitur unggah foto; JS mengisi hurufnya -->
+            <div class="profile-info"> <!-- Fungsi: wadah informasi di samping foto -->
+                <h1 id="profileUsername">@username</h1> <!-- Fungsi: username. Alasan: id dipakai JS untuk mengisinya -->
+                <p class="profile-name" id="profileNama"></p> <!-- Fungsi: nama tampilan yang bisa diubah -->
+                <div class="profile-actions"> <!-- Fungsi: kelompok tombol aksi -->
+                    <button class="btn-primary" id="btnEdit" type="button">Edit profil</button> <!-- Fungsi: membuka form edit profil -->
+                    <button class="btn-secondary" id="btnKeluar" type="button">Keluar</button> <!-- Fungsi: keluar dari akun -->
+                </div> <!-- Menutup profile-actions -->
+                <div class="profile-stats"> <!-- Fungsi: tiga angka statistik -->
+                    <p><strong id="statVideo">0</strong> Video</p> <!-- Fungsi: jumlah video yang diunggah pengguna -->
+                    <p><strong id="statIkut">0</strong> Mengikuti</p> <!-- Fungsi: jumlah kreator yang diikuti -->
+                    <p><strong id="statSuka">0</strong> Disukai</p> <!-- Fungsi: jumlah video yang disukai -->
+                    <p><strong id="statKomentar">0</strong> Komentar</p> <!-- Fungsi: jumlah komentar milik pengguna -->
+                </div> <!-- Menutup profile-stats -->
+                <p class="profile-bio" id="profileBio"></p> <!-- Fungsi: bio pengguna -->
+                <p class="profile-join" id="profileJoin"></p> <!-- Fungsi: tanggal bergabung -->
+            </div> <!-- Menutup profile-info -->
+        </section> <!-- Menutup profile-head -->
+        <form class="edit-form" id="formEdit" hidden> <!-- Fungsi: form edit profil. Alasan: atribut hidden menyembunyikannya sampai tombol Edit ditekan -->
+            <label for="inputNama">Nama tampilan</label> <!-- Fungsi: label kolom nama -->
+            <input type="text" id="inputNama" maxlength="30" placeholder="Nama yang ditampilkan"> <!-- Fungsi: kolom nama; maxlength membatasi 30 huruf -->
+            <label for="inputBio">Bio</label> <!-- Fungsi: label kolom bio -->
+            <textarea id="inputBio" maxlength="120" rows="3" placeholder="Ceritakan sedikit tentang dirimu"></textarea> <!-- Fungsi: kolom bio beberapa baris; maxlength 120 agar singkat -->
+            <div class="edit-buttons"> <!-- Fungsi: kelompok tombol form -->
+                <button class="btn-primary" type="submit">Simpan</button> <!-- Fungsi: menyimpan perubahan -->
+                <button class="btn-secondary" id="btnBatal" type="button">Batal</button> <!-- Fungsi: menutup form tanpa menyimpan -->
+            </div> <!-- Menutup edit-buttons -->
+        </form> <!-- Menutup form edit -->
+        <nav class="profile-tabs" aria-label="Isi profil"> <!-- Fungsi: tab pilihan isi profil -->
+            <button class="tab-button active" type="button" data-tab="video"><i class="fa-solid fa-film"></i> Video saya</button> <!-- Fungsi: tab video yang diunggah pengguna; tab pertama dan aktif awal -->
+            <button class="tab-button" type="button" data-tab="suka"><i class="fa-solid fa-heart"></i> Disukai</button> <!-- Fungsi: tab video yang disukai; data-tab dibaca JS -->
+            <button class="tab-button" type="button" data-tab="simpan"><i class="fa-solid fa-bookmark"></i> Disimpan</button> <!-- Fungsi: tab video yang disimpan -->
+            <button class="tab-button" type="button" data-tab="komentar"><i class="fa-solid fa-comment-dots"></i> Komentar saya</button> <!-- Fungsi: tab komentar milik pengguna -->
+        </nav> <!-- Menutup tab -->
+        <section class="profile-content" id="isiTab" aria-live="polite"></section> <!-- Fungsi: tempat isi tab. Alasan: dikosongkan karena diisi JS; aria-live agar perubahan tab dibacakan pembaca layar -->
+    </main> <!-- Menutup main -->
+    <script src="../auth.js"></script> <!-- Fungsi: JavaScript akun. Alasan: profil memakai data login dan interaksi -->
+    <script src="../penyimpanan.js"></script> <!-- Fungsi: penyimpanan video unggahan. Alasan: profil menampilkan dan menghapus video milik pengguna -->
+    <script src="../profile.js"></script> <!-- Fungsi: JavaScript khusus halaman profil -->
+</body> <!-- Menutup body -->
+</html> <!-- Menutup dokumen -->

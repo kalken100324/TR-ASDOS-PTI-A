@@ -1,0 +1,1410 @@
+/* ================================================== */
+/* BAGIAN 1: PENGATURAN DASAR WEBSITE */
+/* ================================================== */
+
+* { /* Selector universal: berlaku untuk semua elemen */
+    margin: 0; /* Menghapus jarak luar bawaan browser; agar ukuran bisa kita atur sendiri */
+    padding: 0; /* Menghapus jarak dalam bawaan browser; alasan yang sama */
+    box-sizing: border-box; /* Padding dan border dihitung dalam ukuran elemen; agar ukuran lebih mudah diprediksi */
+} /* Menutup aturan universal */
+
+html { /* Elemen paling luar halaman */
+    width: 100%; /* Memakai seluruh lebar layar */
+    height: 100%; /* Memakai seluruh tinggi layar; dibutuhkan agar tinggi anak elemen bisa persen */
+    scroll-behavior: smooth; /* Guliran berjalan halus; lebih nyaman dilihat */
+    background-color: #0a1f15; /* Hijau sangat gelap untuk latar paling belakang video; sebelumnya ungu gelap */
+} /* Menutup aturan html */
+
+body { /* Isi halaman */
+    width: 100%; /* Memakai seluruh lebar layar */
+    min-height: 100vh; /* Tinggi minimal setinggi layar; agar latar selalu penuh */
+    overflow: hidden; /* Mencegah halaman bergulir; yang bergulir hanya daftar video */
+    background-color: #0a1f15; /* Hijau sangat gelap untuk latar paling belakang video; sebelumnya ungu gelap */
+    color: #ffffff; /* Teks putih agar terbaca di latar gelap */
+    font-family: Arial, Helvetica, sans-serif; /* Jenis huruf yang tersedia di hampir semua perangkat */
+} /* Menutup aturan body */
+
+a { /* Semua tautan */
+    color: inherit; /* Mengikuti warna induk; menghindari warna biru bawaan */
+    text-decoration: none; /* Menghapus garis bawah bawaan; tampilan lebih bersih */
+} /* Menutup aturan a */
+
+button { /* Semua tombol */
+    border: none; /* Menghapus garis tepi bawaan */
+    outline: none; /* Menghapus garis fokus bawaan; tampilan lebih rapi */
+    color: inherit; /* Warna teks mengikuti induk */
+    font-family: inherit; /* Jenis huruf mengikuti website; tombol bawaan memakai huruf sendiri */
+    cursor: pointer; /* Kursor tangan; menandakan bisa diklik */
+} /* Menutup aturan button */
+
+img { /* Semua gambar */
+    display: block; /* Menghilangkan celah kosong di bawah gambar */
+    max-width: 100%; /* Gambar tidak melebihi lebar induknya; agar tidak keluar layar */
+} /* Menutup aturan img */
+
+/* ================================================== */
+/* BAGIAN 2: PEMBUNGKUS UTAMA WEBSITE */
+/* ================================================== */
+
+.app-container { /* Pembungkus sidebar dan konten */
+    width: 100%; /* Selebar layar */
+    height: 100vh; /* Setinggi layar */
+    display: flex; /* Menyusun anak elemen berdampingan */
+    overflow: hidden; /* Menyembunyikan bagian yang keluar batas */
+    background-color: #0a1f15; /* Hijau sangat gelap untuk latar paling belakang video; sebelumnya ungu gelap */
+} /* Menutup aturan app-container */
+
+/* ================================================== */
+/* BAGIAN 3: SIDEBAR SEBELAH KIRI */
+/* ================================================== */
+
+.sidebar { /* Panel navigasi kiri */
+    position: fixed; /* Tetap di tempat walau halaman digunakan */
+    top: 0; /* Menempel ke atas layar */
+    left: 0; /* Menempel ke kiri layar */
+    z-index: 100; /* Berada di atas elemen lain */
+    width: 278px; /* Lebar sesuai referensi TikTok */
+    height: 100vh; /* Setinggi layar */
+    display: flex; /* Mengaktifkan susunan fleksibel */
+    flex-direction: column; /* Isi tersusun dari atas ke bawah */
+    padding: 14px 15px; /* Jarak dalam: atas-bawah 14px, kiri-kanan 15px */
+    overflow-x: hidden; /* Mencegah guliran ke samping */
+    overflow-y: auto; /* Boleh bergulir ke bawah jika layar pendek */
+    background-color: #cde7ff; /* Biru muda sesuai permintaan; sebelumnya biru dongker */
+    border-radius: 0 28px 28px 0; /* Sudut kanan atas dan kanan bawah melengkung sesuai permintaan; sudut kiri tetap lurus karena menempel tepi layar. Bagian yang terbuka di sudut memperlihatkan warna latar di belakangnya */
+} /* Menutup aturan sidebar */
+
+.sidebar-header { /* Area logo dan tombol sidebar */
+    width: 100%; /* Selebar sidebar */
+    height: 45px; /* Tinggi area header */
+    display: flex; /* Logo dan tombol berdampingan */
+    align-items: center; /* Sejajar secara vertikal */
+    justify-content: space-between; /* Logo di kiri, tombol di kanan */
+    margin-bottom: 8px; /* Jarak ke kolom pencarian */
+} /* Menutup aturan sidebar-header */
+
+.brand-logo { /* Tautan logo dan nama */
+    display: flex; /* Gambar dan teks berdampingan */
+    align-items: center; /* Sejajar secara vertikal */
+    gap: 8px; /* Jarak gambar dan teks */
+    font-size: 27px; /* Ukuran nama brand */
+    font-weight: 800; /* Sangat tebal agar mencolok */
+    letter-spacing: -1px; /* Merapatkan huruf */
+} /* Menutup aturan brand-logo */
+
+.brand-logo img { /* Gambar logo */
+    width: 40px; /* Lebar logo */
+    height: 40px; /* Tinggi logo */
+    object-fit: contain; /* Logo tampil utuh tanpa terpotong */
+} /* Menutup aturan brand-logo img */
+
+.brand-logo span { /* Tulisan Tok Tok */
+    color: #0b1b3f; /* Biru tua gelap agar nama brand terbaca di latar biru muda */
+} /* Menutup aturan brand-logo span */
+
+.sidebar-toggle { /* Tombol pengecil sidebar */
+    width: 35px; /* Lebar tombol */
+    height: 35px; /* Tinggi tombol */
+    display: flex; /* Agar ikon mudah ditengahkan */
+    align-items: center; /* Ikon di tengah vertikal */
+    justify-content: center; /* Ikon di tengah horizontal */
+    background-color: transparent; /* Tanpa latar */
+    color: #3d5a80; /* Biru tua lembut agar ikon terbaca di latar biru muda */
+    font-size: 19px; /* Ukuran ikon */
+} /* Menutup aturan sidebar-toggle */
+
+.search-container { /* Wadah kolom pencarian */
+    width: 100%; /* Selebar sidebar */
+    height: 46px; /* Tinggi kolom */
+    display: flex; /* Ikon dan input berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 12px; /* Jarak ikon dan input */
+    margin: 9px 0 13px; /* Jarak luar: atas 9px, samping 0, bawah 13px */
+    padding: 0 14px; /* Jarak dalam kiri-kanan */
+    border-radius: 25px; /* Sudut membulat seperti kapsul */
+    background-color: #eaf4ff; /* Biru sangat muda agar kolom pencarian terlihat di atas sidebar */
+    color: #4d6785; /* Sedikit lebih gelap agar ikon pencarian lebih jelas */
+} /* Menutup aturan search-container */
+
+.search-container i { /* Ikon pencarian */
+    font-size: 17px; /* Ukuran ikon */
+} /* Menutup aturan search-container i */
+
+.search-container input { /* Kolom ketik */
+    width: 100%; /* Mengisi sisa lebar */
+    height: 100%; /* Mengisi tinggi wadah */
+    border: none; /* Tanpa garis tepi; garisnya sudah di wadah */
+    outline: none; /* Tanpa garis fokus */
+    background-color: transparent; /* Transparan agar warna wadah terlihat */
+    color: #0b1b3f; /* Teks ketikan gelap karena latar sekarang terang */
+    font-size: 15px; /* Ukuran teks */
+} /* Menutup aturan search-container input */
+
+.search-container input::placeholder { /* Teks petunjuk Cari video */
+    color: #4d6785; /* Sedikit lebih gelap agar petunjuk lebih jelas */
+} /* Menutup aturan placeholder */
+
+/* ================================================== */
+/* BAGIAN 4: MENU NAVIGASI SIDEBAR */
+/* ================================================== */
+
+.sidebar-navigation { /* Kumpulan menu */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Menu tersusun ke bawah */
+    gap: 5px; /* Jarak antarmenu */
+} /* Menutup aturan sidebar-navigation */
+
+.nav-link { /* Setiap menu */
+    width: 100%; /* Selebar sidebar agar area klik luas */
+    min-height: 49px; /* Tinggi minimal menu */
+    display: flex; /* Ikon dan teks berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 19px; /* Jarak ikon dan teks */
+    padding: 0 11px; /* Jarak dalam kiri-kanan */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    color: #0b1b3f; /* Biru tua gelap agar teks menu terbaca di latar biru muda */
+    font-size: 17px; /* Ukuran teks menu */
+    font-weight: 600; /* Agak tebal */
+    transition: background-color 0.2s ease; /* Perubahan warna latar berjalan halus */
+} /* Menutup aturan nav-link */
+
+.nav-link i { /* Ikon menu */
+    width: 20px; /* Lebar tetap agar teks rata kiri */
+    text-align: center; /* Ikon di tengah ruangnya */
+    font-size: 22px; /* Ukuran ikon */
+} /* Menutup aturan nav-link i */
+
+.nav-link:hover { /* Saat kursor di atas menu */
+    background-color: #b3d8f5; /* Biru muda yang sedikit lebih gelap sebagai umpan balik saat kursor di atas menu */
+} /* Menutup aturan hover */
+
+.nav-link.active { /* Menu yang sedang dipilih */
+    color: #b8123a; /* Merah tua agar menu aktif tetap terbaca di latar biru muda (merah muda biasa terlalu pucat) */
+} /* Menutup aturan active */
+
+.nav-link.active i { /* Ikon menu aktif */
+    color: #b8123a; /* Ikon menu aktif ikut merah tua */
+} /* Menutup aturan active i */
+
+/* ================================================== */
+/* BAGIAN 5: TOMBOL LOGIN DAN FOOTER SIDEBAR */
+/* ================================================== */
+
+.sidebar-login { /* Area tombol login */
+    width: 100%; /* Selebar sidebar */
+    margin-top: 16px; /* Jarak dari menu */
+    padding: 0 5px; /* Jarak dalam kiri-kanan */
+} /* Menutup aturan sidebar-login */
+
+.login-button { /* Tombol Log masuk */
+    width: 100%; /* Selebar area login */
+    height: 46px; /* Tinggi tombol */
+    display: flex; /* Agar teks mudah ditengahkan */
+    align-items: center; /* Teks di tengah vertikal */
+    justify-content: center; /* Teks di tengah horizontal */
+    border-radius: 7px; /* Sudut sedikit membulat */
+    background-color: #fe2c55; /* Merah muda khas TikTok */
+    color: #ffffff; /* Teks putih */
+    font-size: 16px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+    transition: background-color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan login-button */
+
+.login-button:hover { /* Saat kursor di atas tombol */
+    background-color: #e52249; /* Sedikit lebih gelap sebagai umpan balik */
+} /* Menutup aturan hover */
+
+.sidebar-footer { /* Info di bawah sidebar */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Tautan tersusun ke bawah */
+    gap: 10px; /* Jarak antartautan */
+    margin-top: auto; /* Mendorong footer ke dasar sidebar */
+    padding: 18px 0 4px; /* Jarak dalam: atas 18px, bawah 4px */
+    border-top: 1px solid #a9cdea; /* Garis pemisah biru yang sedikit lebih gelap dari latar */
+    color: #3d5a80; /* Biru tua lembut agar teks footer terbaca di latar terang */
+    font-size: 14px; /* Ukuran kecil */
+    font-weight: 600; /* Agak tebal */
+} /* Menutup aturan sidebar-footer */
+
+.sidebar-footer a:hover { /* Tautan footer saat kursor di atasnya */
+    color: #0b1b3f; /* Menjadi gelap penuh saat kursor di atas tautan */
+} /* Menutup aturan hover */
+
+.sidebar-footer p { /* Teks hak cipta */
+    font-weight: 400; /* Ketebalan normal agar beda dari tautan */
+} /* Menutup aturan footer p */
+
+/* ================================================== */
+/* BAGIAN 6: AREA UTAMA DAN DAFTAR VIDEO */
+/* ================================================== */
+
+.main-content { /* Area di kanan sidebar */
+    width: calc(100% - 278px); /* Lebar layar dikurangi sidebar */
+    height: 100vh; /* Setinggi layar */
+    margin-left: 278px; /* Memberi ruang karena sidebar bersifat fixed */
+    padding: 14px 0; /* Jarak atas-bawah */
+    overflow: hidden; /* Menyembunyikan yang keluar batas */
+    background-color: #0a1f15; /* Hijau sangat gelap untuk latar paling belakang video; sebelumnya ungu gelap */
+} /* Menutup aturan main-content */
+
+.video-feed { /* Wadah daftar video */
+    width: 100%; /* Selebar area utama */
+    height: 100%; /* Setinggi area utama; satu video = satu layar */
+    overflow-x: hidden; /* Tidak bisa digulir ke samping */
+    overflow-y: auto; /* Bisa digulir ke bawah */
+    scroll-snap-type: y mandatory; /* Guliran selalu berhenti tepat di satu video */
+    scrollbar-width: none; /* Menyembunyikan scrollbar di Firefox */
+} /* Menutup aturan video-feed */
+
+.video-feed::-webkit-scrollbar { /* Scrollbar di Chrome/Edge/Safari */
+    display: none; /* Disembunyikan agar tampilan bersih */
+} /* Menutup aturan scrollbar */
+
+.video-post { /* Setiap kotak video */
+    position: relative; /* Menjadi acuan posisi elemen absolut di dalamnya */
+    width: 100%; /* Selebar wadah */
+    height: 100%; /* Setinggi wadah agar satu video penuh layar */
+    min-height: 500px; /* Tinggi minimal agar tidak terlalu pendek */
+    overflow: hidden; /* Menyembunyikan yang keluar batas */
+    border-radius: 28px; /* Lengkungan sudut diperbesar dari 18px agar serasi dengan sidebar */
+    background-color: #c9f0d3; /* Hijau muda sesuai permintaan; sebelumnya hijau gelap */
+    scroll-snap-align: start; /* Titik berhenti guliran di awal video */
+    scroll-snap-stop: always; /* Tidak boleh melewati video saat menggulir cepat */
+} /* Menutup aturan video-post */
+
+.video-post[hidden] { /* Video yang disembunyikan oleh pencarian */
+    display: none; /* Atribut hidden kalah oleh display lain, jadi dipaksa none */
+} /* Menutup aturan hidden */
+
+/* ================================================== */
+/* BAGIAN 7: VIDEO VERTIKAL */
+/* ================================================== */
+
+.video-stage { /* Area video dan deskripsi */
+    position: absolute; /* Ditempatkan bebas dalam postingan */
+    inset: 0; /* Menempel ke keempat sisi (singkatan top/right/bottom/left 0) */
+    display: flex; /* Agar video mudah ditengahkan */
+    align-items: center; /* Video di tengah vertikal */
+    justify-content: center; /* Video di tengah horizontal */
+    overflow: hidden; /* Menyembunyikan yang keluar batas */
+    background-color: #c9f0d3; /* Hijau muda, sama dengan latar postingan */
+} /* Menutup aturan video-stage */
+
+.feed-video { /* Elemen video */
+    width: min(500px, 65%); /* Lebar maksimal 500px atau 65% jika layar kecil */
+    height: 100%; /* Setinggi postingan */
+    display: block; /* Menghilangkan celah bawaan */
+    object-fit: contain; /* Video tampil utuh tanpa terpotong */
+    background-color: #000000; /* Latar hitam di sisi video */
+    cursor: pointer; /* Kursor tangan karena klik video = play/pause */
+} /* Menutup aturan feed-video */
+
+/* ================================================== */
+/* BAGIAN 8: INFORMASI KREATOR DAN DESKRIPSI VIDEO */
+/* ================================================== */
+
+.video-description { /* Info kreator kiri bawah */
+    position: absolute; /* Ditempatkan di atas video */
+    left: 22px; /* Jarak dari kiri */
+    bottom: 88px; /* Jarak dari bawah agar tidak menimpa kontrol */
+    z-index: 5; /* Di atas video */
+    max-width: 390px; /* Membatasi lebar teks */
+    color: #0b2a1a; /* Hijau tua gelap agar info kreator terbaca di latar hijau muda */
+    text-shadow: none; /* Bayangan tidak diperlukan di latar terang */
+} /* Menutup aturan video-description */
+
+.creator-row { /* Baris foto, nama, tombol Ikuti */
+    display: flex; /* Berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 9px; /* Jarak antarelemen */
+    margin-bottom: 12px; /* Jarak ke deskripsi */
+} /* Menutup aturan creator-row */
+
+.creator-row img { /* Foto kreator */
+    width: 28px; /* Lebar */
+    height: 28px; /* Tinggi; sama dengan lebar agar bulat */
+    border-radius: 50%; /* Bentuk lingkaran */
+    object-fit: cover; /* Gambar memenuhi lingkaran tanpa gepeng */
+} /* Menutup aturan creator-row img */
+
+.creator-row strong { /* Nama akun */
+    font-size: 16px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan creator-row strong */
+
+.follow-button { /* Tombol Ikuti */
+    padding: 7px 12px; /* Jarak dalam: atas-bawah 7px, kiri-kanan 12px */
+    border-radius: 20px; /* Bentuk kapsul */
+    background-color: #fe2c55; /* Merah muda */
+    color: #ffffff; /* Teks putih */
+    font-size: 13px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan follow-button */
+
+.follow-button.following { /* Tombol setelah diikuti */
+    background-color: #3a3941; /* Abu-abu penanda sudah mengikuti */
+} /* Menutup aturan following */
+
+.video-caption { /* Deskripsi video */
+    margin-bottom: 10px; /* Jarak ke info musik */
+    font-size: 15px; /* Ukuran teks */
+    font-weight: 600; /* Agak tebal */
+    line-height: 1.4; /* Jarak antarbaris agar nyaman dibaca */
+} /* Menutup aturan video-caption */
+
+.video-music { /* Info musik */
+    display: flex; /* Ikon dan teks berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 8px; /* Jarak ikon dan teks */
+    font-size: 13px; /* Ukuran kecil */
+} /* Menutup aturan video-music */
+
+/* ================================================== */
+/* BAGIAN 9: PANEL TOMBOL DI SEBELAH KANAN */
+/* ================================================== */
+
+.video-actions { /* Kumpulan tombol kanan */
+    position: absolute; /* Ditempatkan di atas video */
+    bottom: 85px; /* Jarak dari bawah = tinggi bar kontrol (65px) + 20px; dihitung dari bawah agar tombol Bagikan tidak pernah tertimpa kontrol, berapa pun tinggi layar */
+    right: 18px; /* Jarak dari kanan */
+    z-index: 10; /* Di atas video dan teks */
+    width: 58px; /* Lebar area tombol */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Tombol tersusun ke bawah */
+    align-items: center; /* Tombol di tengah */
+    gap: 13px; /* Jarak antartombol */
+} /* Menutup aturan video-actions */
+
+.video-navigation { /* Tombol panah atas/bawah */
+    width: 46px; /* Lebar */
+    height: 46px; /* Tinggi; sama dengan lebar agar bulat */
+    display: flex; /* Agar ikon mudah ditengahkan */
+    align-items: center; /* Ikon tengah vertikal */
+    justify-content: center; /* Ikon tengah horizontal */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #3a3941; /* Abu-abu gelap */
+    color: #ffffff; /* Ikon putih */
+    font-size: 17px; /* Ukuran ikon */
+    transition: background-color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan video-navigation */
+
+.video-navigation:hover { /* Saat kursor di atas */
+    background-color: #55545d; /* Lebih terang sebagai umpan balik */
+} /* Menutup aturan hover */
+
+.like-button { /* Tombol Like */
+    margin-top: 28px; /* Jarak ekstra dari tombol panah agar terpisah; dikecilkan dari 65px agar seluruh tombol muat di layar */
+} /* Menutup aturan like-button */
+
+.action-button { /* Tombol Like, komentar, simpan, bagikan */
+    width: 46px; /* Lebar */
+    min-height: 46px; /* Tinggi minimal */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Ikon di atas, angka di bawah */
+    align-items: center; /* Di tengah horizontal */
+    justify-content: center; /* Di tengah vertikal */
+    gap: 5px; /* Jarak ikon dan angka */
+    background-color: transparent; /* Tanpa latar */
+    color: #0b2a1a; /* Hijau tua gelap agar ikon dan angka terbaca di latar hijau muda */
+    transition: transform 0.2s ease, color 0.2s ease; /* Perubahan ukuran dan warna halus */
+} /* Menutup aturan action-button */
+
+.action-button i { /* Ikon tombol interaksi */
+    font-size: 21px; /* Ukuran ikon */
+} /* Menutup aturan action-button i */
+
+.action-count { /* Angka jumlah interaksi */
+    font-size: 12px; /* Ukuran kecil */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan action-count */
+
+.action-button:hover { /* Saat kursor di atas */
+    transform: scale(1.12); /* Membesar 12% sebagai umpan balik */
+} /* Menutup aturan hover */
+
+.like-button.liked { /* Like setelah ditekan */
+    color: #fe2c55; /* Hati menjadi merah muda */
+} /* Menutup aturan liked */
+
+.save-button.saved { /* Simpan setelah ditekan */
+    color: #fe2c55; /* Bookmark menjadi merah muda */
+} /* Menutup aturan saved */
+
+/* ================================================== */
+/* BAGIAN 10: KONTROL PEMUTAR VIDEO */
+/* ================================================== */
+
+.video-player-controls { /* Bar kontrol bawah */
+    position: absolute; /* Ditempatkan di atas video */
+    left: 0; /* Menempel kiri */
+    right: 0; /* Menempel kanan */
+    bottom: 0; /* Menempel bawah */
+    z-index: 20; /* Paling atas agar selalu bisa diklik */
+    height: 65px; /* Tinggi bar */
+    padding: 0 20px 8px; /* Jarak dalam: kiri-kanan 20px, bawah 8px */
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.12)); /* Gradasi tipis agar ikon putih terbaca */
+} /* Menutup aturan video-player-controls */
+
+.progress-container { /* Wadah garis progres */
+    width: 100%; /* Selebar bar */
+    height: 12px; /* Area klik lebih tinggi dari garisnya agar mudah digeser */
+    display: flex; /* Agar garis mudah ditengahkan */
+    align-items: center; /* Garis di tengah vertikal */
+} /* Menutup aturan progress-container */
+
+.video-progress { /* Penggeser posisi video */
+    width: 100%; /* Selebar wadah */
+    height: 4px; /* Ketebalan garis */
+    appearance: none; /* Menghapus desain bawaan browser */
+    border-radius: 10px; /* Ujung membulat */
+    background: linear-gradient(to right, #fe2c55 var(--progress, 0%), #777777 var(--progress, 0%)); /* Bagian sudah ditonton merah, sisanya abu-abu; --progress diisi JavaScript */
+    cursor: pointer; /* Menandakan bisa digeser */
+} /* Menutup aturan video-progress */
+
+.video-progress::-webkit-slider-thumb { /* Bulatan penggeser Chrome/Edge */
+    width: 10px; /* Lebar */
+    height: 10px; /* Tinggi */
+    appearance: none; /* Menghapus desain bawaan */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #fe2c55; /* Merah muda */
+    opacity: 0; /* Tersembunyi sampai kursor mendekat, seperti TikTok */
+    transition: opacity 0.2s ease; /* Muncul halus */
+} /* Menutup aturan thumb webkit */
+
+.video-player-controls:hover .video-progress::-webkit-slider-thumb { /* Saat kursor di bar kontrol */
+    opacity: 1; /* Bulatan terlihat */
+} /* Menutup aturan hover thumb */
+
+.video-progress::-moz-range-thumb { /* Bulatan penggeser Firefox */
+    width: 10px; /* Lebar */
+    height: 10px; /* Tinggi */
+    border: none; /* Tanpa garis tepi */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #fe2c55; /* Merah muda */
+} /* Menutup aturan thumb moz */
+
+.player-bottom { /* Baris tombol paling bawah */
+    width: 100%; /* Selebar bar */
+    height: 43px; /* Tinggi baris */
+    display: flex; /* Kiri dan kanan berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    justify-content: space-between; /* Kiri dan kanan saling berjauhan */
+} /* Menutup aturan player-bottom */
+
+.player-left { /* Kelompok kiri: play dan waktu */
+    display: flex; /* Berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 15px; /* Jarak tombol dan waktu */
+} /* Menutup aturan player-left */
+
+.player-right { /* Kelompok kanan */
+    display: flex; /* Berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 17px; /* Jarak antartombol */
+} /* Menutup aturan player-right */
+
+.player-button { /* Dasar semua tombol pemutar */
+    display: flex; /* Agar isi mudah ditengahkan */
+    align-items: center; /* Tengah vertikal */
+    justify-content: center; /* Tengah horizontal */
+    background-color: transparent; /* Tanpa latar */
+    color: #0b2a1a; /* Hijau tua gelap agar kontrol pemutar terbaca di latar hijau muda */
+    font-size: 16px; /* Ukuran dasar */
+} /* Menutup aturan player-button */
+
+.play-button { /* Tombol play/pause */
+    width: 30px; /* Lebar */
+    height: 30px; /* Tinggi */
+    font-size: 21px; /* Ukuran ikon */
+} /* Menutup aturan play-button */
+
+.video-time { /* Teks waktu */
+    color: #0b2a1a; /* Hijau tua gelap agar waktu terbaca di latar hijau muda */
+    font-size: 14px; /* Ukuran teks */
+    font-weight: 600; /* Agak tebal */
+} /* Menutup aturan video-time */
+
+.speed-button { /* Tombol kecepatan */
+    font-size: 15px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan speed-button */
+
+.caption-button { /* Tombol CC */
+    width: 24px; /* Lebar */
+    height: 18px; /* Tinggi */
+    border: 1px solid #3d6b4f; /* Garis hijau tua agar tombol CC terlihat di latar terang */
+    border-radius: 3px; /* Sudut sedikit membulat */
+    color: #0b2a1a; /* Hijau tua gelap agar tulisan CC terbaca */
+    font-size: 10px; /* Ukuran kecil */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan caption-button */
+
+.sound-button { /* Tombol suara */
+    width: 24px; /* Lebar */
+    height: 28px; /* Tinggi */
+    font-size: 19px; /* Ukuran ikon */
+} /* Menutup aturan sound-button */
+
+.more-button { /* Tombol tiga titik */
+    width: 25px; /* Lebar */
+    height: 28px; /* Tinggi */
+    font-size: 21px; /* Ukuran ikon */
+} /* Menutup aturan more-button */
+
+/* ================================================== */
+/* BAGIAN 11: TOAST DAN SIDEBAR MODE KECIL */
+/* ================================================== */
+
+.toast { /* Pemberitahuan kecil di bawah layar */
+    position: fixed; /* Tetap di layar walau digulir */
+    left: 50%; /* Titik tengah horizontal */
+    bottom: 90px; /* Jarak dari bawah agar di atas kontrol video */
+    z-index: 999; /* Paling atas */
+    padding: 10px 18px; /* Jarak dalam */
+    border-radius: 8px; /* Sudut membulat */
+    background-color: rgba(60, 60, 68, 0.95); /* Abu-abu gelap hampir solid */
+    color: #ffffff; /* Teks putih */
+    font-size: 14px; /* Ukuran teks */
+    opacity: 0; /* Tersembunyi secara awal */
+    transform: translate(-50%, 10px); /* Digeser -50% agar benar-benar di tengah, 10px ke bawah untuk efek muncul */
+    pointer-events: none; /* Tidak menghalangi klik di bawahnya */
+    transition: opacity 0.25s ease, transform 0.25s ease; /* Muncul dan hilang halus */
+} /* Menutup aturan toast */
+
+.toast.tampil { /* Toast saat ditampilkan */
+    opacity: 1; /* Terlihat */
+    transform: translate(-50%, 0); /* Naik ke posisi akhir */
+} /* Menutup aturan tampil */
+
+body.sidebar-kecil .sidebar { /* Sidebar saat mode kecil (class dipasang JS) */
+    width: 65px; /* Lebar kecil */
+    padding: 12px 8px; /* Jarak dalam lebih sempit */
+    align-items: center; /* Isi di tengah */
+} /* Menutup aturan sidebar kecil */
+
+body.sidebar-kecil .brand-logo span, /* Nama brand */
+body.sidebar-kecil .nav-link span, /* Teks menu */
+body.sidebar-kecil .sidebar-footer, /* Footer */
+body.sidebar-kecil .search-container input { /* Kolom ketik */
+    display: none; /* Disembunyikan agar hanya ikon yang tampil */
+} /* Menutup aturan penyembunyian */
+
+body.sidebar-kecil .sidebar-header { /* Header saat mode kecil */
+    justify-content: center; /* Logo di tengah */
+} /* Menutup aturan header kecil */
+
+body.sidebar-kecil .sidebar-toggle { /* Tombol toggle saat mode kecil */
+    display: none; /* Disembunyikan; ruang terlalu sempit */
+} /* Menutup aturan toggle kecil */
+
+body.sidebar-kecil .nav-link { /* Menu saat mode kecil */
+    justify-content: center; /* Ikon di tengah */
+    padding: 0; /* Tanpa jarak dalam */
+} /* Menutup aturan nav-link kecil */
+
+body.sidebar-kecil .search-container { /* Pencarian saat mode kecil */
+    width: 45px; /* Jadi tombol ikon */
+    justify-content: center; /* Ikon di tengah */
+    padding: 0; /* Tanpa jarak dalam */
+} /* Menutup aturan search kecil */
+
+body.sidebar-kecil .login-button { /* Tombol login saat mode kecil */
+    width: 46px; /* Lebar kecil */
+    font-size: 0; /* Menyembunyikan tulisan */
+} /* Menutup aturan login kecil */
+
+body.sidebar-kecil .login-button::before { /* Ikon pengganti tulisan */
+    content: "\f2bd"; /* Kode ikon pengguna Font Awesome */
+    font-family: "Font Awesome 6 Free"; /* Jenis huruf ikon */
+    font-weight: 900; /* Bentuk ikon tebal */
+    font-size: 20px; /* Ukuran ikon */
+} /* Menutup aturan ikon login */
+
+body.sidebar-kecil .main-content { /* Konten saat sidebar kecil */
+    width: calc(100% - 65px); /* Lebar menyesuaikan sidebar */
+    margin-left: 65px; /* Ruang untuk sidebar kecil */
+} /* Menutup aturan main kecil */
+
+/* ================================================== */
+/* BAGIAN 12: RESPONSIF TABLET (LAYAR <= 1000px) */
+/* ================================================== */
+
+@media (max-width: 1000px) { /* Aturan aktif pada layar maksimal 1000px */
+
+    .sidebar { /* Sidebar tablet */
+        width: 230px; /* Diperkecil agar video punya ruang */
+    } /* Menutup sidebar */
+
+    .main-content { /* Konten tablet */
+        width: calc(100% - 230px); /* Menyesuaikan sidebar baru */
+        margin-left: 230px; /* Menyesuaikan sidebar baru */
+    } /* Menutup main-content */
+
+    .feed-video { /* Video tablet */
+        width: min(460px, 70%); /* Sedikit lebih kecil dan lebih lebar persennya */
+    } /* Menutup feed-video */
+
+    .video-actions { /* Tombol kanan tablet */
+        right: 10px; /* Lebih dekat ke tepi */
+    } /* Menutup video-actions */
+} /* Menutup media query tablet */
+
+/* ================================================== */
+/* BAGIAN 13: RESPONSIF HP (LAYAR <= 700px) */
+/* ================================================== */
+
+@media (max-width: 700px) { /* Aturan aktif pada layar maksimal 700px */
+
+    .sidebar { /* Sidebar HP */
+        width: 65px; /* Sempit, hanya ikon */
+        padding: 12px 8px; /* Jarak dalam lebih sempit */
+        align-items: center; /* Isi di tengah */
+    } /* Menutup sidebar */
+
+    .brand-logo { /* Logo HP */
+        justify-content: center; /* Di tengah */
+    } /* Menutup brand-logo */
+
+    .brand-logo img { /* Gambar logo HP */
+        width: 38px; /* Sedikit lebih kecil */
+        height: 38px; /* Sedikit lebih kecil */
+    } /* Menutup brand-logo img */
+
+    .brand-logo span { /* Nama brand HP */
+        display: none; /* Disembunyikan; ruang sempit */
+    } /* Menutup brand-logo span */
+
+    .sidebar-toggle { /* Tombol toggle HP */
+        display: none; /* Disembunyikan; sidebar sudah kecil */
+    } /* Menutup sidebar-toggle */
+
+    .search-container { /* Pencarian HP */
+        width: 45px; /* Jadi tombol ikon */
+        height: 45px; /* Tinggi */
+        justify-content: center; /* Ikon di tengah */
+        padding: 0; /* Tanpa jarak dalam */
+    } /* Menutup search-container */
+
+    .search-container input { /* Input HP */
+        display: none; /* Disembunyikan; hanya ikon */
+    } /* Menutup input */
+
+    .nav-link { /* Menu HP */
+        min-height: 48px; /* Tinggi menu */
+        justify-content: center; /* Ikon di tengah */
+        padding: 0; /* Tanpa jarak dalam */
+    } /* Menutup nav-link */
+
+    .nav-link span { /* Teks menu HP */
+        display: none; /* Disembunyikan; hanya ikon */
+    } /* Menutup nav-link span */
+
+    .nav-link i { /* Ikon menu HP */
+        font-size: 21px; /* Ukuran ikon */
+    } /* Menutup nav-link i */
+
+    .sidebar-login { /* Area login HP */
+        padding: 0; /* Tanpa jarak dalam */
+    } /* Menutup sidebar-login */
+
+    .login-button { /* Tombol login HP */
+        width: 46px; /* Lebar kecil */
+        height: 42px; /* Tinggi */
+        overflow: hidden; /* Menyembunyikan teks yang keluar */
+        font-size: 0; /* Menyembunyikan tulisan Log masuk */
+    } /* Menutup login-button */
+
+    .login-button::before { /* Ikon pengganti tulisan */
+        content: "\f2bd"; /* Kode ikon pengguna */
+        font-family: "Font Awesome 6 Free"; /* Jenis huruf ikon */
+        font-size: 20px; /* Ukuran ikon */
+        font-weight: 900; /* Ikon tebal */
+    } /* Menutup ikon login */
+
+    .sidebar-footer { /* Footer HP */
+        display: none; /* Disembunyikan agar ringkas */
+    } /* Menutup sidebar-footer */
+
+    .main-content { /* Konten HP */
+        width: calc(100% - 65px); /* Lebar layar dikurangi sidebar kecil */
+        margin-left: 65px; /* Ruang untuk sidebar */
+        padding: 0; /* Video memenuhi area */
+    } /* Menutup main-content */
+
+    .video-post { /* Postingan HP */
+        border-radius: 0; /* Tanpa sudut membulat agar penuh layar */
+    } /* Menutup video-post */
+
+    .feed-video { /* Video HP */
+        width: 100%; /* Selebar layar */
+        height: 100%; /* Setinggi layar */
+        object-fit: contain; /* Tetap utuh tanpa terpotong */
+    } /* Menutup feed-video */
+
+    .video-description { /* Info kreator HP */
+        left: 12px; /* Lebih dekat ke kiri */
+        bottom: 80px; /* Di atas kontrol bawah */
+        max-width: calc(100% - 90px); /* Tidak bertabrakan dengan tombol kanan */
+    } /* Menutup video-description */
+
+    .creator-row strong { /* Nama kreator HP */
+        font-size: 14px; /* Lebih kecil */
+    } /* Menutup creator-row strong */
+
+    .video-caption { /* Deskripsi HP */
+        font-size: 13px; /* Lebih kecil */
+    } /* Menutup video-caption */
+
+    .video-actions { /* Tombol kanan HP */
+        bottom: 75px; /* Di atas kontrol HP (60px) + 15px; dihitung dari bawah agar tidak tertimpa kontrol */
+        right: 5px; /* Dekat tepi kanan */
+        width: 48px; /* Lebih sempit */
+        gap: 9px; /* Jarak lebih rapat */
+    } /* Menutup video-actions */
+
+    .video-navigation { /* Tombol panah HP */
+        width: 36px; /* Lebih kecil */
+        height: 36px; /* Lebih kecil */
+        font-size: 14px; /* Ikon lebih kecil */
+    } /* Menutup video-navigation */
+
+    .action-button { /* Tombol interaksi HP */
+        width: 40px; /* Lebih kecil */
+        min-height: 40px; /* Lebih kecil */
+    } /* Menutup action-button */
+
+    .action-button i { /* Ikon interaksi HP */
+        font-size: 19px; /* Lebih kecil */
+    } /* Menutup action-button i */
+
+    .action-count { /* Angka interaksi HP */
+        font-size: 10px; /* Lebih kecil */
+    } /* Menutup action-count */
+
+    .video-player-controls { /* Kontrol HP */
+        height: 60px; /* Lebih pendek */
+        padding: 0 10px 5px; /* Jarak dalam lebih sempit */
+    } /* Menutup video-player-controls */
+
+    .player-right { /* Kontrol kanan HP */
+        gap: 11px; /* Jarak lebih rapat */
+    } /* Menutup player-right */
+
+    .video-time { /* Waktu HP */
+        font-size: 12px; /* Lebih kecil */
+    } /* Menutup video-time */
+} /* Menutup media query HP */
+
+/* ================================================== */
+/* BAGIAN 14: HP DENGAN LAYAR SANGAT KECIL (<= 400px) */
+/* ================================================== */
+
+@media (max-width: 400px) { /* Aturan aktif pada layar maksimal 400px */
+
+    .sidebar { /* Sidebar layar sangat kecil */
+        width: 55px; /* Lebih sempit */
+        padding: 10px 5px; /* Jarak dalam lebih sempit */
+    } /* Menutup sidebar */
+
+    .main-content { /* Konten layar sangat kecil */
+        width: calc(100% - 55px); /* Menyesuaikan sidebar */
+        margin-left: 55px; /* Menyesuaikan sidebar */
+    } /* Menutup main-content */
+
+    .search-container { /* Pencarian layar sangat kecil */
+        width: 40px; /* Lebih kecil */
+        height: 40px; /* Lebih kecil */
+    } /* Menutup search-container */
+
+    .nav-link i { /* Ikon menu layar sangat kecil */
+        font-size: 19px; /* Lebih kecil */
+    } /* Menutup nav-link i */
+
+    .login-button { /* Tombol login layar sangat kecil */
+        width: 40px; /* Lebih kecil */
+        height: 40px; /* Lebih kecil */
+    } /* Menutup login-button */
+
+    .video-actions { /* Tombol kanan layar sangat kecil */
+        right: 2px; /* Hampir menempel tepi */
+    } /* Menutup video-actions */
+
+    .player-right { /* Kontrol kanan layar sangat kecil */
+        gap: 8px; /* Jarak paling rapat */
+    } /* Menutup player-right */
+} /* Menutup media query layar sangat kecil */
+
+/* ================================================== */
+/* BAGIAN 15: LAYAR PENDEK (TINGGI <= 780px) */
+/* ================================================== */
+
+@media (max-height: 780px) { /* Aktif pada layar yang tingginya maksimal 780px, misalnya laptop kecil; agar semua tombol kanan tetap muat */
+
+    .video-actions { /* Panel tombol kanan layar pendek */
+        gap: 8px; /* Jarak antartombol dirapatkan */
+    } /* Menutup video-actions */
+
+    .video-navigation { /* Tombol panah layar pendek */
+        width: 38px; /* Lebih kecil */
+        height: 38px; /* Lebih kecil */
+        font-size: 14px; /* Ikon lebih kecil */
+    } /* Menutup video-navigation */
+
+    .like-button { /* Tombol Like layar pendek */
+        margin-top: 12px; /* Jarak dari panah dikurangi */
+    } /* Menutup like-button */
+
+    .action-button { /* Tombol interaksi layar pendek */
+        min-height: 40px; /* Lebih pendek */
+        gap: 3px; /* Jarak ikon dan angka dirapatkan */
+    } /* Menutup action-button */
+
+    .action-button i { /* Ikon interaksi layar pendek */
+        font-size: 19px; /* Lebih kecil */
+    } /* Menutup action-button i */
+} /* Menutup media query layar pendek */
+
+@media (max-height: 620px) { /* Aktif pada layar yang sangat pendek; menjaga tombol tetap terlihat */
+
+    .video-navigation { /* Tombol panah layar sangat pendek */
+        width: 32px; /* Lebih kecil lagi */
+        height: 32px; /* Lebih kecil lagi */
+    } /* Menutup video-navigation */
+
+    .like-button { /* Tombol Like layar sangat pendek */
+        margin-top: 4px; /* Hampir tanpa jarak tambahan */
+    } /* Menutup like-button */
+
+    .action-button { /* Tombol interaksi layar sangat pendek */
+        min-height: 34px; /* Lebih pendek lagi */
+    } /* Menutup action-button */
+} /* Menutup media query layar sangat pendek */
+
+/* ================================================== */
+/* BAGIAN 16: PANEL KOMENTAR */
+/* ================================================== */
+
+.comment-panel { /* Panel komentar di sisi kanan */
+    position: fixed; /* Tetap di layar walau video digulir */
+    top: 0; /* Menempel ke atas layar */
+    right: 0; /* Menempel ke kanan layar */
+    z-index: 150; /* Di atas video dan sidebar (sidebar = 100) */
+    width: 380px; /* Lebar panel seperti TikTok Web */
+    height: 100vh; /* Setinggi layar */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Judul, daftar, dan form tersusun ke bawah */
+    background-color: #1b1722; /* Ungu gelap, sedikit lebih terang dari latar */
+    border-left: 1px solid #2c2736; /* Garis pemisah tipis dari video */
+    transform: translateX(100%); /* Digeser keluar layar saat tertutup */
+    visibility: hidden; /* Disembunyikan dari pembaca layar dan keyboard saat tertutup */
+    transition: transform 0.3s ease, visibility 0.3s; /* Geser halus; visibility ikut berubah di akhir animasi */
+} /* Menutup aturan comment-panel */
+
+.comment-panel.terbuka { /* Panel saat dibuka (class dipasang JS) */
+    transform: translateX(0); /* Kembali ke posisi tampil */
+    visibility: visible; /* Terlihat dan bisa difokus */
+} /* Menutup aturan terbuka */
+
+.comment-header { /* Judul panel */
+    display: flex; /* Judul dan tombol tutup berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    justify-content: space-between; /* Judul kiri, tombol tutup kanan */
+    padding: 18px 20px; /* Jarak dalam */
+    border-bottom: 1px solid #2c2736; /* Garis pemisah dari daftar */
+    font-size: 17px; /* Ukuran judul */
+} /* Menutup aturan comment-header */
+
+.comment-close { /* Tombol tutup panel */
+    width: 34px; /* Lebar */
+    height: 34px; /* Tinggi; sama dengan lebar agar bulat */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #3a3941; /* Abu-abu gelap seperti tombol panah */
+    font-size: 16px; /* Ukuran ikon */
+} /* Menutup aturan comment-close */
+
+.comment-close:hover { /* Saat kursor di atas */
+    background-color: #55545d; /* Lebih terang sebagai umpan balik */
+} /* Menutup aturan hover */
+
+.comment-list { /* Daftar komentar */
+    flex: 1; /* Mengisi sisa tinggi panel */
+    overflow-y: auto; /* Bisa digulir bila komentar banyak */
+    padding: 18px 20px; /* Jarak dalam */
+} /* Menutup aturan comment-list */
+
+.comment-empty { /* Tulisan saat belum ada komentar */
+    margin-top: 40px; /* Jarak dari atas */
+    text-align: center; /* Di tengah */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 14px; /* Ukuran teks */
+} /* Menutup aturan comment-empty */
+
+.comment-item { /* Satu komentar */
+    display: flex; /* Avatar, isi, dan tombol suka berdampingan */
+    gap: 12px; /* Jarak antarbagian */
+    margin-bottom: 20px; /* Jarak ke komentar berikutnya */
+} /* Menutup aturan comment-item */
+
+.comment-avatar { /* Lingkaran inisial pengirim */
+    flex-shrink: 0; /* Ukuran tidak ikut mengecil saat teks panjang */
+    width: 36px; /* Lebar */
+    height: 36px; /* Tinggi; sama dengan lebar agar bulat */
+    display: flex; /* Agar huruf mudah ditengahkan */
+    align-items: center; /* Huruf di tengah vertikal */
+    justify-content: center; /* Huruf di tengah horizontal */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #fe2c55; /* Merah muda khas Tok Tok */
+    font-size: 15px; /* Ukuran huruf */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan comment-avatar */
+
+.comment-body { /* Nama, isi, dan keterangan komentar */
+    flex: 1; /* Mengisi sisa lebar */
+    min-width: 0; /* Mengizinkan teks panjang turun baris, bukan melebarkan panel */
+} /* Menutup aturan comment-body */
+
+.comment-name { /* Nama pengirim */
+    display: block; /* Berdiri sendiri satu baris */
+    margin-bottom: 3px; /* Jarak ke isi komentar */
+    color: #d7d4de; /* Putih keabuan */
+    font-size: 14px; /* Ukuran teks */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan comment-name */
+
+.comment-text { /* Isi komentar */
+    font-size: 14px; /* Ukuran teks */
+    line-height: 1.4; /* Jarak antarbaris agar nyaman dibaca */
+    word-break: break-word; /* Kata yang terlalu panjang dipotong agar tidak keluar panel */
+} /* Menutup aturan comment-text */
+
+.comment-meta { /* Baris waktu dan tombol hapus */
+    display: flex; /* Berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 14px; /* Jarak waktu dan tombol hapus */
+    margin-top: 6px; /* Jarak dari isi komentar */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 12px; /* Ukuran kecil */
+} /* Menutup aturan comment-meta */
+
+.comment-delete { /* Tombol hapus komentar sendiri */
+    background-color: transparent; /* Tanpa latar */
+    color: #8d8997; /* Abu-abu seperti teks waktu */
+    font-size: 12px; /* Ukuran kecil */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan comment-delete */
+
+.comment-delete:hover { /* Saat kursor di atas */
+    color: #fe2c55; /* Merah muda sebagai peringatan hapus */
+} /* Menutup aturan hover */
+
+.comment-like { /* Tombol suka pada komentar */
+    flex-shrink: 0; /* Tidak ikut mengecil */
+    display: flex; /* Ikon dan angka tersusun */
+    flex-direction: column; /* Ikon di atas, angka di bawah */
+    align-items: center; /* Di tengah horizontal */
+    gap: 3px; /* Jarak ikon dan angka */
+    background-color: transparent; /* Tanpa latar */
+    color: #8d8997; /* Abu-abu saat belum disukai */
+    font-size: 12px; /* Ukuran angka */
+    transition: color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan comment-like */
+
+.comment-like i { /* Ikon hati komentar */
+    font-size: 16px; /* Ukuran ikon */
+} /* Menutup aturan comment-like i */
+
+.comment-like.liked { /* Komentar yang sudah disukai */
+    color: #fe2c55; /* Merah muda */
+} /* Menutup aturan liked */
+
+.comment-form { /* Area menulis komentar */
+    display: flex; /* Kolom ketik dan tombol kirim berdampingan */
+    gap: 10px; /* Jarak keduanya */
+    padding: 14px 20px; /* Jarak dalam */
+    border-top: 1px solid #2c2736; /* Garis pemisah dari daftar */
+} /* Menutup aturan comment-form */
+
+.comment-form input { /* Kolom ketik komentar */
+    flex: 1; /* Mengisi sisa lebar */
+    height: 42px; /* Tinggi kolom */
+    padding: 0 16px; /* Jarak dalam kiri-kanan */
+    border: none; /* Tanpa garis tepi */
+    outline: none; /* Tanpa garis fokus bawaan */
+    border-radius: 21px; /* Bentuk kapsul */
+    background-color: #2a2633; /* Abu-ungu gelap */
+    color: #ffffff; /* Teks putih */
+    font-size: 14px; /* Ukuran teks */
+} /* Menutup aturan comment-form input */
+
+.comment-form input:focus { /* Saat kolom sedang dipakai */
+    box-shadow: 0 0 0 1px #fe2c55; /* Garis tipis merah muda sebagai penanda fokus; tetap terlihat walau outline dihapus */
+} /* Menutup aturan focus */
+
+.comment-send { /* Tombol kirim */
+    flex-shrink: 0; /* Tidak ikut mengecil */
+    width: 42px; /* Lebar */
+    height: 42px; /* Tinggi; sama dengan lebar agar bulat */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #fe2c55; /* Merah muda */
+    font-size: 16px; /* Ukuran ikon */
+    transition: background-color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan comment-send */
+
+.comment-send:hover { /* Saat kursor di atas */
+    background-color: #e52249; /* Sedikit lebih gelap */
+} /* Menutup aturan hover */
+
+@media (max-width: 700px) { /* Pada layar HP, panel menjadi lembar dari bawah */
+
+    .comment-panel { /* Panel komentar HP */
+        top: auto; /* Melepas penempelan ke atas */
+        bottom: 0; /* Menempel ke bawah layar */
+        width: 100%; /* Selebar layar */
+        height: 70vh; /* Menutupi 70% layar agar video masih terlihat sedikit */
+        border-left: none; /* Garis kiri tidak diperlukan */
+        border-radius: 18px 18px 0 0; /* Sudut atas membulat */
+        transform: translateY(100%); /* Digeser keluar ke bawah saat tertutup */
+    } /* Menutup comment-panel */
+
+    .comment-panel.terbuka { /* Panel HP saat dibuka */
+        transform: translateY(0); /* Naik ke posisi tampil */
+    } /* Menutup terbuka */
+} /* Menutup media query HP */
+
+/* ================================================== */
+/* BAGIAN 17: TAMPILAN SIDEBAR SAAT SUDAH LOGIN */
+/* ================================================== */
+
+.sidebar-user { /* Tulisan Masuk sebagai @nama */
+    margin-bottom: 10px; /* Jarak ke tombol Keluar */
+    color: #3d5a80; /* Biru tua lembut agar terbaca di latar terang */
+    font-size: 13px; /* Ukuran kecil */
+    font-weight: 600; /* Agak tebal */
+    word-break: break-all; /* Username panjang dipotong agar tidak keluar sidebar */
+} /* Menutup aturan sidebar-user */
+
+.login-button.keluar { /* Tombol Keluar */
+    background-color: #3a3941; /* Abu-abu gelap; tidak semencolok tombol Log masuk karena aksi ini bukan ajakan utama */
+} /* Menutup aturan keluar */
+
+.login-button.keluar:hover { /* Saat kursor di atas */
+    background-color: #55545d; /* Lebih terang sebagai umpan balik */
+} /* Menutup aturan hover */
+
+@media (max-width: 700px) { /* Pada layar HP sidebar sangat sempit */
+
+    .sidebar-user { /* Nama pengguna HP */
+        display: none; /* Disembunyikan karena tidak muat */
+    } /* Menutup sidebar-user */
+} /* Menutup media query HP */
+
+body.sidebar-kecil .sidebar-user { /* Nama pengguna saat sidebar dikecilkan */
+    display: none; /* Disembunyikan karena tidak muat */
+} /* Menutup aturan sidebar kecil */
+
+/* ================================================== */
+/* BAGIAN 18: PANEL MENU LAINNYA */
+/* ================================================== */
+
+.more-panel { /* Panel Lainnya di sisi kiri */
+    position: fixed; /* Tetap di layar */
+    top: 0; /* Menempel ke atas */
+    left: 0; /* Menempel ke kiri; menutupi sidebar seperti di TikTok */
+    z-index: 160; /* Di atas sidebar (100) dan panel komentar (150) */
+    width: 278px; /* Selebar sidebar */
+    height: 100vh; /* Setinggi layar */
+    display: flex; /* Susunan fleksibel */
+    flex-direction: column; /* Isi tersusun ke bawah */
+    padding: 14px 15px; /* Jarak dalam sama seperti sidebar */
+    overflow-y: auto; /* Bisa digulir jika isi panjang */
+    background-color: #cde7ff; /* Sama dengan sidebar karena panel ini menutupi sidebar */
+    border-right: 1px solid #a9cdea; /* Garis pemisah selaras dengan sidebar */
+    transform: translateX(-100%); /* Digeser keluar layar saat tertutup */
+    visibility: hidden; /* Disembunyikan dari pembaca layar dan keyboard saat tertutup */
+    transition: transform 0.25s ease, visibility 0.25s; /* Geser halus */
+    color: #0b1b3f; /* Teks panel gelap karena latar terang; tombol dan baris di dalamnya mewarisi warna ini */
+    border-radius: 0 28px 28px 0; /* Sama dengan sidebar karena panel ini menutupi sidebar */
+} /* Menutup aturan more-panel */
+
+.more-panel.terbuka { /* Panel saat dibuka (class dipasang JS) */
+    transform: translateX(0); /* Kembali ke posisi tampil */
+    visibility: visible; /* Terlihat */
+} /* Menutup aturan terbuka */
+
+.more-header { /* Judul panel */
+    display: flex; /* Tombol dan judul berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 10px; /* Jarak antarelemen */
+    height: 45px; /* Tinggi sama dengan header sidebar */
+    margin-bottom: 8px; /* Jarak ke isi */
+} /* Menutup aturan more-header */
+
+.more-header strong { /* Judul */
+    flex: 1; /* Mengisi sisa lebar sehingga tombol X berada di kanan */
+    font-size: 18px; /* Ukuran judul */
+} /* Menutup aturan judul */
+
+.more-back, .more-close { /* Tombol kembali dan tutup */
+    width: 34px; /* Lebar */
+    height: 34px; /* Tinggi; sama dengan lebar agar bulat */
+    border-radius: 50%; /* Lingkaran */
+    background-color: transparent; /* Tanpa latar */
+    font-size: 16px; /* Ukuran ikon */
+} /* Menutup aturan tombol header */
+
+.more-back[hidden] { /* Tombol kembali saat disembunyikan */
+    display: none; /* Atribut hidden kalah oleh display lain, jadi dipaksa none */
+} /* Menutup aturan hidden */
+
+.more-back:hover, .more-close:hover { /* Saat kursor di atas */
+    background-color: #b3d8f5; /* Selaras dengan warna hover sidebar */
+} /* Menutup aturan hover */
+
+.more-view[hidden] { /* Tampilan yang disembunyikan */
+    display: none; /* Dipaksa none karena atribut hidden bisa dikalahkan aturan lain */
+} /* Menutup aturan hidden */
+
+.more-section { /* Judul kelompok pengaturan */
+    margin: 14px 0 6px; /* Jarak atas-bawah */
+    padding: 0 11px; /* Sejajar dengan baris di bawahnya */
+    color: #3d5a80; /* Biru tua lembut agar judul kelompok terbaca di latar terang */
+    font-size: 13px; /* Ukuran kecil */
+    font-weight: 700; /* Tebal */
+} /* Menutup aturan more-section */
+
+.more-row { /* Satu baris pengaturan */
+    width: 100%; /* Selebar panel agar area klik luas */
+    min-height: 48px; /* Tinggi minimal */
+    display: flex; /* Ikon, teks, dan penanda berdampingan */
+    align-items: center; /* Sejajar vertikal */
+    gap: 16px; /* Jarak antarelemen */
+    padding: 0 11px; /* Jarak dalam kiri-kanan */
+    border-radius: 8px; /* Sudut sedikit membulat */
+    background-color: transparent; /* Tanpa latar */
+    font-size: 15px; /* Ukuran teks */
+    font-weight: 600; /* Agak tebal */
+    text-align: left; /* Teks rata kiri (tombol bawaan di tengah) */
+} /* Menutup aturan more-row */
+
+.more-row:hover { /* Saat kursor di atas */
+    background-color: #b3d8f5; /* Selaras dengan warna hover sidebar */
+} /* Menutup aturan hover */
+
+.more-row > span { /* Teks baris; tanda > agar saklar tidak ikut terkena aturan ini */
+    flex: 1; /* Mengisi sisa lebar sehingga penanda berada di kanan */
+} /* Menutup aturan teks baris */
+
+.more-row > i { /* Ikon baris */
+    width: 20px; /* Lebar tetap agar teks rata */
+    text-align: center; /* Ikon di tengah ruangnya */
+    font-size: 18px; /* Ukuran ikon */
+} /* Menutup aturan ikon baris */
+
+.more-row > i.more-arrow { /* Panah penanda pilihan lanjutan */
+    color: #3d5a80; /* Biru tua lembut agar panah terbaca di latar terang */
+    font-size: 13px; /* Lebih kecil dari ikon utama */
+} /* Menutup aturan panah */
+
+.switch { /* Saklar mode gelap */
+    position: relative; /* Acuan posisi bulatan */
+    width: 44px; /* Lebar saklar */
+    height: 26px; /* Tinggi saklar */
+    border-radius: 13px; /* Bentuk kapsul */
+    background-color: #4a4a52; /* Abu-abu saat mati */
+    transition: background-color 0.2s ease; /* Perubahan warna halus */
+} /* Menutup aturan switch */
+
+.switch[aria-checked="true"] { /* Saklar menyala */
+    background-color: #fe2c55; /* Merah muda */
+} /* Menutup aturan menyala */
+
+.switch-knob { /* Bulatan saklar */
+    position: absolute; /* Diletakkan di dalam saklar */
+    top: 3px; /* Jarak dari atas */
+    left: 3px; /* Posisi awal di kiri */
+    width: 20px; /* Lebar bulatan */
+    height: 20px; /* Tinggi bulatan */
+    border-radius: 50%; /* Lingkaran */
+    background-color: #ffffff; /* Putih */
+    transition: transform 0.2s ease; /* Geser halus */
+} /* Menutup aturan knob */
+
+.switch[aria-checked="true"] .switch-knob { /* Bulatan saat saklar menyala */
+    transform: translateX(18px); /* Bergeser ke kanan (44 - 20 - 3 - 3 = 18) */
+} /* Menutup aturan knob menyala */
+
+.bahasa-opsi i { /* Tanda centang pada pilihan bahasa */
+    visibility: hidden; /* Tersembunyi bila tidak dipilih; visibility menjaga tata letak tetap */
+    color: #fe2c55; /* Merah muda */
+} /* Menutup aturan centang */
+
+.bahasa-opsi.dipilih i { /* Pilihan bahasa yang aktif */
+    visibility: visible; /* Centang terlihat */
+} /* Menutup aturan dipilih */
+
+body.sidebar-kecil .more-panel { /* Panel saat sidebar dikecilkan */
+    left: 65px; /* Tidak menutupi sidebar kecil */
+} /* Menutup aturan sidebar kecil */
+
+@media (max-width: 700px) { /* Pada layar HP */
+
+    .more-panel { /* Panel HP */
+        left: 65px; /* Di samping sidebar kecil */
+        width: calc(100% - 65px); /* Sisa lebar layar */
+        max-width: 320px; /* Dibatasi agar tidak terlalu lebar */
+    } /* Menutup more-panel */
+} /* Menutup media query HP */
+
+/* ================================================== */
+/* BAGIAN 19: TEMA TERANG */
+/* Aktif saat <html> memiliki class tema-terang (dipasang pengaturan.js). */
+/* Hanya warna yang diganti; ukuran dan tata letak sama dengan tema gelap. */
+/* ================================================== */
+
+html.tema-terang, html.tema-terang body, html.tema-terang .app-container, html.tema-terang .main-content { /* Latar utama */
+    background-color: #f1f1f2; /* Abu-abu sangat terang */
+    color: #161823; /* Teks hampir hitam */
+} /* Menutup aturan latar utama */
+
+html.tema-terang .sidebar, html.tema-terang .more-panel { /* Sidebar dan panel Lainnya */
+    background-color: #ffffff; /* Putih */
+    border-right: 1px solid #e3e3e4; /* Garis pemisah tipis */
+} /* Menutup aturan sidebar */
+
+html.tema-terang .brand-logo span { /* Tulisan Tok Tok */
+    color: #161823; /* Gelap agar terbaca di latar putih */
+} /* Menutup aturan brand */
+
+html.tema-terang .search-container { /* Kolom pencarian */
+    background-color: #f1f1f2; /* Abu-abu terang */
+    color: #75767a; /* Warna ikon */
+} /* Menutup aturan pencarian */
+
+html.tema-terang .search-container input { /* Teks ketikan pencarian */
+    color: #161823; /* Gelap */
+} /* Menutup aturan input */
+
+html.tema-terang .search-container input::placeholder { /* Teks petunjuk */
+    color: #75767a; /* Abu-abu */
+} /* Menutup aturan placeholder */
+
+html.tema-terang .nav-link, html.tema-terang .more-row { /* Menu sidebar dan baris pengaturan */
+    color: #161823; /* Gelap */
+} /* Menutup aturan menu */
+
+html.tema-terang .nav-link:hover, html.tema-terang .more-row:hover, html.tema-terang .more-back:hover, html.tema-terang .more-close:hover { /* Saat kursor di atas */
+    background-color: #f1f1f2; /* Abu-abu terang */
+} /* Menutup aturan hover */
+
+html.tema-terang .nav-link.active, html.tema-terang .nav-link.active i { /* Menu aktif; ditulis ulang karena aturan di atas lebih spesifik */
+    color: #fe2c55; /* Tetap merah muda */
+} /* Menutup aturan aktif */
+
+html.tema-terang .sidebar-footer { /* Footer sidebar */
+    border-top-color: #e3e3e4; /* Garis pemisah terang */
+    color: #75767a; /* Abu-abu */
+} /* Menutup aturan footer */
+
+html.tema-terang .sidebar-footer a:hover { /* Tautan footer saat kursor di atas */
+    color: #161823; /* Gelap */
+} /* Menutup aturan hover footer */
+
+html.tema-terang .login-button.keluar { /* Tombol Keluar */
+    background-color: #e3e3e4; /* Abu-abu terang */
+    color: #161823; /* Teks gelap */
+} /* Menutup aturan keluar */
+
+html.tema-terang .login-button.keluar:hover { /* Tombol Keluar saat kursor di atas */
+    background-color: #d5d5d7; /* Sedikit lebih gelap */
+} /* Menutup aturan hover keluar */
+
+html.tema-terang .video-post, html.tema-terang .video-stage { /* Kotak video */
+    background-color: #e8e8ea; /* Abu-abu terang di sekitar video */
+} /* Menutup aturan kotak video */
+
+html.tema-terang .video-description { /* Info kreator */
+    color: #161823; /* Gelap karena berada di atas latar terang */
+    text-shadow: none; /* Bayangan tidak diperlukan di latar terang */
+} /* Menutup aturan deskripsi */
+
+html.tema-terang .video-navigation, html.tema-terang .comment-close { /* Tombol panah dan tutup komentar */
+    background-color: #dcdce0; /* Abu-abu terang */
+    color: #161823; /* Ikon gelap */
+} /* Menutup aturan tombol bulat */
+
+html.tema-terang .video-navigation:hover, html.tema-terang .comment-close:hover { /* Saat kursor di atas */
+    background-color: #cfcfd4; /* Sedikit lebih gelap */
+} /* Menutup aturan hover tombol bulat */
+
+html.tema-terang .action-button, html.tema-terang .player-button, html.tema-terang .video-time { /* Tombol interaksi dan kontrol pemutar */
+    color: #161823; /* Gelap */
+} /* Menutup aturan tombol interaksi */
+
+html.tema-terang .like-button.liked, html.tema-terang .save-button.saved { /* Like dan Simpan aktif; ditulis ulang agar tidak kalah oleh aturan di atas */
+    color: #fe2c55; /* Merah muda */
+} /* Menutup aturan aktif */
+
+html.tema-terang .caption-button { /* Tombol CC */
+    border-color: #75767a; /* Garis abu-abu */
+} /* Menutup aturan CC */
+
+html.tema-terang .follow-button.following { /* Tombol Mengikuti */
+    background-color: #dcdce0; /* Abu-abu terang */
+    color: #161823; /* Teks gelap */
+} /* Menutup aturan following */
+
+html.tema-terang .comment-panel { /* Panel komentar */
+    background-color: #ffffff; /* Putih */
+    border-left-color: #e3e3e4; /* Garis pemisah terang */
+} /* Menutup aturan panel komentar */
+
+html.tema-terang .comment-header, html.tema-terang .comment-form { /* Judul dan form komentar */
+    border-color: #e3e3e4; /* Garis pemisah terang */
+} /* Menutup aturan garis komentar */
+
+html.tema-terang .comment-name { /* Nama pengirim komentar */
+    color: #161823; /* Gelap */
+} /* Menutup aturan nama */
+
+html.tema-terang .comment-form input { /* Kolom ketik komentar */
+    background-color: #f1f1f2; /* Abu-abu terang */
+    color: #161823; /* Teks gelap */
+} /* Menutup aturan kolom komentar */
+
+html.tema-terang .switch { /* Saklar mode gelap saat mati */
+    background-color: #c9c9cd; /* Abu-abu terang */
+} /* Menutup aturan saklar */
+
+html.tema-terang .switch[aria-checked="true"] { /* Saklar menyala; ditulis ulang karena aturan di atas lebih spesifik */
+    background-color: #fe2c55; /* Merah muda */
+} /* Menutup aturan saklar menyala */
+
+/* ================================================== */
+/* BAGIAN 20: PESAN SAAT TIDAK ADA VIDEO (tab Mengikuti / pencarian) */
+/* ================================================== */
+
+.main-content { /* Area video; ditambah position agar pesan kosong bisa ditempatkan di dalamnya */
+    position: relative; /* Menjadi acuan posisi pesan kosong */
+} /* Menutup aturan main-content */
+
+.feed-empty { /* Tulisan saat tidak ada video */
+    position: absolute; /* Ditempatkan di atas area video */
+    inset: 14px 0; /* Menutupi area video (atas-bawah 14px sama seperti padding main-content) */
+    display: flex; /* Agar teks mudah ditengahkan */
+    align-items: center; /* Teks di tengah vertikal */
+    justify-content: center; /* Teks di tengah horizontal */
+    padding: 0 40px; /* Jarak kiri-kanan agar teks panjang tidak menempel tepi */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 16px; /* Ukuran teks */
+    line-height: 1.5; /* Jarak antarbaris */
+    text-align: center; /* Teks di tengah */
+    pointer-events: none; /* Tidak menghalangi klik di bawahnya */
+} /* Menutup aturan feed-empty */
+
+.feed-empty[hidden] { /* Saat disembunyikan */
+    display: none; /* Atribut hidden kalah oleh display lain, jadi dipaksa none */
+} /* Menutup aturan hidden */
+
+html.tema-terang .feed-empty { /* Pesan kosong pada tema terang */
+    color: #75767a; /* Abu-abu yang terbaca di latar terang */
+} /* Menutup aturan tema terang */

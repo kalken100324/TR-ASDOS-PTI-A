@@ -1,0 +1,19 @@
+/* ================================================== */
+/* GAYA TAMBAHAN KHUSUS HALAMAN DAFTAR */
+/* ================================================== */
+
+.field-hint { /* Petunjuk aturan di bawah kolom */
+    margin-top: 6px; /* Jarak dari kolom */
+    color: #8d8997; /* Abu-abu lembut */
+    font-size: 12px; /* Ukuran kecil */
+    line-height: 1.4; /* Jarak antarbaris */
+} /* Menutup aturan field-hint */
+
+.auth-card label + .password-wrap, /* Kolom sandi yang langsung setelah label */
+.auth-card .field-hint + label { /* Label yang langsung setelah petunjuk */
+    margin-top: 6px; /* Jarak dari elemen sebelumnya; dirapatkan agar form daftar tidak terlalu panjang */
+} /* Menutup aturan jarak */
+
+.auth-card { /* Kartu pada halaman daftar */
+    max-width: 420px; /* Sedikit lebih lebar karena isinya lebih banyak */
+} /* Menutup aturan auth-card */
