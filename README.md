@@ -1,1 +1,0 @@
-# TR-ASDOS-PTI-A
