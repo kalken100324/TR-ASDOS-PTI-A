@@ -9,7 +9,7 @@ function terjemah(kunci, angka) { // Fungsi: mengembalikan teks Indonesia berdas
         loginSuka: "Masuk dulu untuk menyukai video.",
         loginSimpan: "Masuk dulu untuk menyimpan video.",
         loginIkut: "Masuk dulu untuk mengikuti kreator.",
-        loginKomentar: "Masuk dulu untuk berkomentar.",
+        loginKomentar: "Kamu harus login dulu untuk berkomentar.",
         loginMengikuti: "Masuk dulu untuk melihat video yang kamu ikuti.",
         loginUnggah: "Masuk dulu untuk mengunggah video.",
         videoDisimpan: "Video disimpan",
@@ -292,17 +292,9 @@ function simpanKomentar() { // Fungsi: menyimpan komentar ke browser
     }
 }
 
-function muatKomentar() { // Fungsi: memuat komentar dari browser. Alasan: setiap video dimulai dengan 0 komentar
-    try { // Fungsi: mencoba menjalankan blok ini. Alasan: try-catch agar website tidak error jika penyimpanan diblokir atau data rusak
-        const tersimpan = localStorage.getItem(kunciKomentar); // Fungsi: mengambil data tersimpan
-        if (tersimpan) komentarData = JSON.parse(tersimpan) || {}; // Fungsi: mengubah teks JSON kembali menjadi objek
-    } catch (e) { // Fungsi: dijalankan jika blok try gagal. Alasan: halaman tetap berjalan
-        komentarData = {}; // Fungsi: mulai dari kosong. Alasan: agar halaman tetap jalan
-    }
-
-    Object.keys(komentarData).forEach(id => { // Fungsi: membersihkan komentar contoh lama di browser
-        komentarData[id] = (komentarData[id] || []).filter(k => String(k.id).indexOf("-awal-") === -1); // Fungsi: membuang komentar berid -awal-. Alasan: komentar buatan pengguna tidak ikut terhapus
-    });
+function muatKomentar() { // Fungsi: menyiapkan data komentar. Alasan: setiap video dimulai dengan 0 komentar setiap halaman dibuka
+    komentarData = {}; // PERBAIKAN: selalu mulai dari kosong. Alasan: agar jumlah komentar setiap video kembali 0 saat halaman dibuka (sebelumnya angka lama dari browser, misalnya 5, ikut terbaca)
+    try { localStorage.removeItem(kunciKomentar); } catch (e) {} // PERBAIKAN: menghapus komentar lama yang tersimpan di browser. Alasan: agar tidak muncul lagi; error diabaikan karena tujuannya sekadar membersihkan
 
     document.querySelectorAll(".video-post").forEach(post => {
         if (!komentarData[post.id]) komentarData[post.id] = []; // Fungsi: video yang belum punya data dimulai dari daftar kosong (0 komentar)
@@ -409,6 +401,7 @@ function tutupKomentar() { // Fungsi: menutup panel komentar
 
 function openComment(button) { // Fungsi: dipanggil dari tombol komentar di HTML
     if (!panelKomentar) return; // Fungsi: berhenti jika panel tidak ada di halaman ini
+    if (!wajibLogin(terjemah("loginKomentar"))) return; // PERBAIKAN: komentar hanya untuk pengguna yang sudah masuk. Alasan: belum login = tampilkan pemberitahuan dan panel tidak dibuka
     const post = button.closest(".video-post");
     if (postKomentarAktif === post) tutupKomentar(); // Fungsi: jika panel sudah terbuka untuk video ini, tutup. Alasan: klik kedua = tutup
     else bukaKomentar(post);
@@ -617,7 +610,6 @@ function buatPostUnggahan(v, pengguna) { // Fungsi: membuat satu postingan dari 
         '<span class="video-time">00:00 / 00:00</span>',
         '</div><div class="player-right">',
         '<button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button>',
-        '<button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button>',
         '<button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button>',
         '</div></div></div>'
     ].join(""); // Fungsi: menggabungkan semua potongan menjadi satu teks HTML

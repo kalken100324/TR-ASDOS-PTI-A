@@ -4,7 +4,7 @@
     <meta charset="UTF-8"> <!-- Fungsi: set karakter UTF-8 agar huruf tampil benar -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fungsi: menyesuaikan lebar halaman dengan layar HP -->
     <title>Tok Tok - Profil</title> <!-- Fungsi: judul pada tab browser -->
-    <link rel="stylesheet" href="../style/profile.css"> <!-- Fungsi: memuat CSS halaman profil -->
+    <link rel="stylesheet" href="../style/profil.css"> <!-- Fungsi: memuat CSS halaman profil. PERBAIKAN: sebelumnya profile.css, nama berkas sebenarnya profil.css -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"> <!-- Fungsi: memuat ikon Font Awesome -->
 </head> <!-- Menutup head -->
 <body> <!-- Fungsi: isi halaman -->
@@ -25,14 +25,12 @@
                     <button class="btn-primary" id="btnEdit" type="button">Edit profil</button> <!-- Fungsi: membuka form edit profil -->
                     <button class="btn-secondary" id="btnKeluar" type="button">Keluar</button> <!-- Fungsi: keluar dari akun -->
                 </div> <!-- Menutup profile-actions -->
-                <div class="profile-stats"> <!-- Fungsi: tiga angka statistik -->
-                    <p><strong id="statVideo">0</strong> Video</p> <!-- Fungsi: jumlah video yang diunggah pengguna -->
-                    <p><strong id="statIkut">0</strong> Mengikuti</p> <!-- Fungsi: jumlah kreator yang diikuti -->
-                    <p><strong id="statSuka">0</strong> Disukai</p> <!-- Fungsi: jumlah video yang disukai -->
-                    <p><strong id="statKomentar">0</strong> Komentar</p> <!-- Fungsi: jumlah komentar milik pengguna -->
-                </div> <!-- Menutup profile-stats -->
                 <p class="profile-bio" id="profileBio"></p> <!-- Fungsi: bio pengguna -->
                 <p class="profile-join" id="profileJoin"></p> <!-- Fungsi: tanggal bergabung -->
+                <div class="profile-stats" style="margin-top: 14px;"> <!-- Fungsi: dua angka statistik; dipindah ke bawah tanggal bergabung; margin-top memberi jarak -->
+                    <p><strong id="statVideo">0</strong> Video</p> <!-- Fungsi: jumlah video yang diunggah pengguna -->
+                    <p><strong id="statIkut">0</strong> Mengikuti</p> <!-- Fungsi: jumlah kreator yang diikuti -->
+                </div> <!-- Menutup profile-stats -->
             </div> <!-- Menutup profile-info -->
         </section> <!-- Menutup profile-head -->
         <form class="edit-form" id="formEdit" hidden> <!-- Fungsi: form edit profil. Alasan: atribut hidden menyembunyikannya sampai tombol Edit ditekan -->
@@ -47,14 +45,12 @@
         </form> <!-- Menutup form edit -->
         <nav class="profile-tabs" aria-label="Isi profil"> <!-- Fungsi: tab pilihan isi profil -->
             <button class="tab-button active" type="button" data-tab="video"><i class="fa-solid fa-film"></i> Video saya</button> <!-- Fungsi: tab video yang diunggah pengguna; tab pertama dan aktif awal -->
-            <button class="tab-button" type="button" data-tab="suka"><i class="fa-solid fa-heart"></i> Disukai</button> <!-- Fungsi: tab video yang disukai; data-tab dibaca JS -->
             <button class="tab-button" type="button" data-tab="simpan"><i class="fa-solid fa-bookmark"></i> Disimpan</button> <!-- Fungsi: tab video yang disimpan -->
-            <button class="tab-button" type="button" data-tab="komentar"><i class="fa-solid fa-comment-dots"></i> Komentar saya</button> <!-- Fungsi: tab komentar milik pengguna -->
         </nav> <!-- Menutup tab -->
         <section class="profile-content" id="isiTab" aria-live="polite"></section> <!-- Fungsi: tempat isi tab. Alasan: dikosongkan karena diisi JS; aria-live agar perubahan tab dibacakan pembaca layar -->
     </main> <!-- Menutup main -->
-    <script src="../auth.js"></script> <!-- Fungsi: JavaScript akun. Alasan: profil memakai data login dan interaksi -->
-    <script src="../penyimpanan.js"></script> <!-- Fungsi: penyimpanan video unggahan. Alasan: profil menampilkan dan menghapus video milik pengguna -->
-    <script src="../profile.js"></script> <!-- Fungsi: JavaScript khusus halaman profil -->
+    <script src="../auth.js"></script> <!-- Fungsi: JavaScript akun. Alasan: profil memakai data login dan interaksi; harus dimuat pertama -->
+    <script src="../store.js"></script> <!-- Fungsi: penyimpanan video unggahan. PERBAIKAN: sebelumnya penyimpanan.js yang tidak ada di folder Anda -->
+    <script src="../profil.js"></script> <!-- Fungsi: JavaScript khusus halaman profil. PERBAIKAN: sebelumnya profile.js; nama berkas sebenarnya profil.js -->
 </body> <!-- Menutup body -->
 </html> <!-- Menutup dokumen -->

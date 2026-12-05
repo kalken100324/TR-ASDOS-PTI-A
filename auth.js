@@ -132,11 +132,10 @@ function terapkanStatusLogin() { // Mengubah sidebar beranda sesuai status login
 
     const label = document.createElement("p"); // Membuat tulisan nama pengguna
     label.className = "sidebar-user"; // Class untuk CSS
-    label.textContent = (typeof terjemah === "function" ? terjemah("masukSebagai") : "Masuk sebagai @") + pengguna; // textContent agar aman dari penyisipan kode
+    label.textContent = "Masuk sebagai @" + pengguna; // textContent agar aman dari penyisipan kode
     tombolLogin.parentElement.insertBefore(label, tombolLogin); // Menaruh nama tepat di atas tombol
 
-    tombolLogin.textContent = typeof terjemah === "function" ? terjemah("keluar") : "Keluar"; // Mengubah tulisan tombol; terjemah hanya ada di beranda, halaman lain memakai Indonesia
-    tombolLogin.removeAttribute("data-i18n"); // Menghapus penanda terjemahan karena tulisan tombol sekarang diatur kode ini
+    tombolLogin.textContent = "Keluar"; // Mengubah tulisan tombol
     tombolLogin.classList.add("keluar"); // Class untuk warna tombol keluar
     tombolLogin.href = "#"; // Tidak lagi menuju halaman login
     tombolLogin.addEventListener("click", (e) => { // Saat tombol diklik
@@ -145,7 +144,7 @@ function terapkanStatusLogin() { // Mengubah sidebar beranda sesuai status login
     }); // Menutup pendengar klik
 
     const menuProfil = document.querySelector('.nav-link[href="login.html"]'); // Mengambil menu Profil
-    if (menuProfil) menuProfil.href = "profile.html"; // Setelah masuk, menu Profil menuju halaman profil, bukan login
+    if (menuProfil) menuProfil.href = "profil.html"; // PERBAIKAN: sebelumnya "profile.html" (berkas tidak ada); nama berkas sebenarnya profil.html
 } // Menutup fungsi terapkanStatusLogin
 
 /* ================================================== */
