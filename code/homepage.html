@@ -3,7 +3,6 @@
 <head> <!-- Fungsi: bagian pengaturan halaman yang tidak tampil. Alasan: tempat meta, judul, dan CSS -->
     <meta charset="UTF-8"> <!-- Fungsi: set karakter UTF-8. Alasan: agar huruf dan simbol seperti © tampil benar -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Fungsi: menyesuaikan lebar halaman dengan layar. Alasan: wajib agar responsif di HP -->
-    <meta name="theme-color" content="#120f16"> <!-- Fungsi: warna bar browser di HP. Alasan: senada dengan latar gelap website -->
     <meta name="description" content="Tok Tok adalah platform berbagi video pendek."> <!-- Fungsi: deskripsi singkat website. Alasan: dipakai mesin pencari -->
     <title>Tok Tok - Beranda</title> <!-- Fungsi: judul pada tab browser. Alasan: identitas halaman -->
     <link rel="stylesheet" href="../style/homepage.css"> <!-- Fungsi: memuat CSS homepage. Alasan: ../ naik satu folder dari code ke folder style -->
@@ -14,422 +13,401 @@
         <aside class="sidebar"> <!-- Fungsi: sidebar navigasi kiri. Alasan: aside adalah elemen untuk konten pendamping -->
             <div class="sidebar-header"> <!-- Fungsi: area logo dan tombol sidebar -->
                 <a href="homepage.html" class="brand-logo"> <!-- Fungsi: logo yang bisa diklik kembali ke beranda. Alasan: kebiasaan umum website -->
-                    <img src="../assets/logo.png" alt="Logo Tok Tok"> <!-- Fungsi: gambar logo. Alasan: ../assets dari folder code ke folder assets -->
+                    <img src="../assets/logo.png" alt="Logo Tok Tok"> <!-- Fungsi: gambar logo. Alasan: ../assets naik satu folder dari code ke folder assets -->
                     <span>Tok Tok</span> <!-- Fungsi: nama brand. Alasan: span agar bisa disembunyikan di layar HP lewat CSS -->
                 </a> <!-- Menutup tautan logo -->
                 <button class="sidebar-toggle" type="button" aria-label="Tutup atau buka sidebar"> <!-- Fungsi: tombol mengecilkan sidebar. Alasan: aria-label karena tombol hanya berisi ikon -->
                     <i class="fa-solid fa-table-columns"></i> <!-- Fungsi: ikon kolom -->
                 </button> <!-- Menutup tombol sidebar -->
             </div> <!-- Menutup sidebar-header -->
-            <div class="search-container"> <!-- Fungsi: wadah kolom pencarian. Alasan: ikon dan input perlu ditata dalam satu kapsul -->
+            <div class="search-container"> <!-- Fungsi: wadah kolom pencarian. Alasan: ikon dan input ditata dalam satu kapsul -->
                 <i class="fa-solid fa-magnifying-glass"></i> <!-- Fungsi: ikon kaca pembesar -->
-                <input type="search" id="searchVideo" placeholder="Cari video..." data-i18n-placeholder="cari" aria-label="Cari video"> <!-- Fungsi: kolom ketik pencarian. Alasan: id dipakai JS untuk membaca isinya -->
+                <input type="search" id="searchVideo" placeholder="Cari video..." aria-label="Cari video"> <!-- Fungsi: kolom ketik pencarian. Alasan: id dipakai JS untuk membaca isinya -->
             </div> <!-- Menutup search-container -->
             <nav class="sidebar-navigation" aria-label="Navigasi utama"> <!-- Fungsi: daftar menu utama. Alasan: nav adalah elemen khusus navigasi -->
-                <a href="homepage.html" class="nav-link active"><i class="fa-solid fa-house"></i><span data-i18n="navSaran">Saran</span></a> <!-- Fungsi: menu Saran (aktif). Alasan: class active mewarnai menu merah muda -->
-                <a href="#mengikuti" class="nav-link"><i class="fa-solid fa-user-plus"></i><span data-i18n="navMengikuti">Mengikuti</span></a> <!-- Fungsi: menu Mengikuti -->
-                <a href="upload.html" class="nav-link"><i class="fa-regular fa-square-plus"></i><span data-i18n="navUnggah">Unggah</span></a> <!-- Fungsi: menu Unggah. Alasan: menuju halaman unggah video (halaman itu meminta login) -->
-                <a href="login.html" class="nav-link"><i class="fa-regular fa-user"></i><span data-i18n="navProfil">Profil</span></a> <!-- Fungsi: menu Profil. Alasan: diarahkan ke login karena pengguna belum masuk -->
-                <a href="#lainnya" class="nav-link"><i class="fa-solid fa-ellipsis"></i><span data-i18n="navLainnya">Lainnya</span></a> <!-- Fungsi: menu Lainnya -->
+                <a href="homepage.html" class="nav-link active"><i class="fa-solid fa-house"></i><span>Saran</span></a> <!-- Fungsi: menu Saran (aktif). Alasan: class active mewarnai menu merah; JS memakai href ini untuk menemukan menunya -->
+                <a href="#mengikuti" class="nav-link"><i class="fa-solid fa-user-plus"></i><span>Mengikuti</span></a> <!-- Fungsi: menu Mengikuti. Alasan: href #mengikuti dipakai JS sebagai penanda; tidak pindah halaman -->
+                <a href="upload.html" class="nav-link"><i class="fa-regular fa-square-plus"></i><span>Unggah</span></a> <!-- Fungsi: menu Unggah. Alasan: menuju halaman unggah; JS menahan klik jika belum login -->
+                <a href="login.html" class="nav-link"><i class="fa-regular fa-user"></i><span>Profil</span></a> <!-- Fungsi: menu Profil. Alasan: ke login karena pengguna belum masuk; auth.js mengubahnya ke profil.html setelah login -->
             </nav> <!-- Menutup navigasi -->
             <div class="sidebar-login"> <!-- Fungsi: area tombol login -->
-                <a href="login.html" class="login-button" data-i18n="logMasuk">Log masuk</a> <!-- Fungsi: tombol menuju halaman login. Alasan: pakai a karena berpindah halaman -->
+                <a href="login.html" class="login-button">Log masuk</a> <!-- Fungsi: tombol menuju login. Alasan: pakai a karena berpindah halaman; auth.js mengubahnya jadi Keluar setelah login -->
             </div> <!-- Menutup sidebar-login -->
             <footer class="sidebar-footer"> <!-- Fungsi: info di bawah sidebar -->
-                <a href="#Adios" data-i18n="Adios">Adios</a> <!-- Fungsi: tautan perusahaan -->
-                <a href="#program" data-i18n="program">Program</a> <!-- Fungsi: tautan program -->
-                <a href="#Tidak Ada" data-i18n="Tidak Ada">Tidak Ada</a> <!-- Fungsi: tautan kebijakan -->
+                <a href="#Adios">Adios</a> <!-- Fungsi: tautan perusahaan -->
+                <a href="#program">Program</a> <!-- Fungsi: tautan program -->
+                <a href="#Tidak Ada">Tidak Ada</a> <!-- Fungsi: tautan kebijakan -->
                 <p>© 2026 Tok Tok</p> <!-- Fungsi: hak cipta -->
             </footer> <!-- Menutup footer -->
         </aside> <!-- Menutup sidebar -->
         <main class="main-content" id="beranda"> <!-- Fungsi: area konten utama berisi video. Alasan: main adalah elemen konten utama halaman -->
-            <section class="video-feed" aria-label="Daftar video Tok Tok"> <!-- Fungsi: wadah daftar video yang bisa digulir. Alasan: CSS membuatnya scroll-snap seperti TikTok -->
-                <article class="video-post" id="video-1" data-video-index="0"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video pertama -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v1.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v1.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+            <section class="video-feed" aria-label="Daftar video Tok Tok"> <!-- Fungsi: wadah daftar video yang bisa digulir. Alasan: CSS membuatnya scroll-snap seperti TikTok; JS mengamati wadah ini -->
+                <article class="video-post" id="video-1" data-video-index="0"> <!-- Fungsi: membungkus satu postingan video (pertama). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v1.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Apa ini</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Apa ini</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">kelapa lima</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">kelapa lima</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - What</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video pertama -->
-                <article class="video-post" id="video-2" data-video-index="1"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video kedua -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v2.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v2.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-2" data-video-index="1"> <!-- Fungsi: membungkus satu postingan video (kedua). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v2.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Damm</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Damm</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">the sunset and the story</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">the sunset and the story</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Siapa?</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video kedua -->
-                <article class="video-post" id="video-3" data-video-index="2"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video ketiga -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v3.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v3.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-3" data-video-index="2"> <!-- Fungsi: membungkus satu postingan video (ketiga). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v3.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Adios</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Adios</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">!!!!</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">!!!!</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Cape</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video ketiga -->
-                <article class="video-post" id="video-4" data-video-index="3"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video keempat -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v4.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v4.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-4" data-video-index="3"> <!-- Fungsi: membungkus satu postingan video (keempat). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v4.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Tratau</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Tratau</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">...</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">...</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Gatau</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video keempat -->
-                <article class="video-post" id="video-5" data-video-index="4"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video kelima -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v5.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v5.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-5" data-video-index="4"> <!-- Fungsi: membungkus satu postingan video (kelima). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v5.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Hidup</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Hidup</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">Enjoy Bro</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">Enjoy Bro</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Cari sendiri lah</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video kelima -->
-                <article class="video-post" id="video-6" data-video-index="5"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video keenam -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v6.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v6.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-6" data-video-index="5"> <!-- Fungsi: membungkus satu postingan video (keenam). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v6.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@MBG</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@MBG</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">Bolu ketan</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">Bolu ketan</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - ....</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video keenam -->
-                <article class="video-post" id="video-7" data-video-index="6"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video ketujuh -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v7.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v7.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-7" data-video-index="6"> <!-- Fungsi: membungkus satu postingan video (ketujuh). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v7.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Timur</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Timur</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">Lagu apa ini?</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">Lagu apa ini?</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Baku Bawa</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video ketujuh -->
-                <article class="video-post" id="video-8" data-video-index="7"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video kedelapan -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v8.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v8.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-8" data-video-index="7"> <!-- Fungsi: membungkus satu postingan video (kedelapan). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v8.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Try</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Try</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">stay alive</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">stay alive</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Damm bro</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video kedelapan -->
-                <article class="video-post" id="video-9" data-video-index="8"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video kesembilan -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v9.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v9.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-9" data-video-index="8"> <!-- Fungsi: membungkus satu postingan video (kesembilan). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v9.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@Foe</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@Foe</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">???</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">???</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Glennn</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
                 </article> <!-- Menutup postingan video kesembilan -->
-                <article class="video-post" id="video-10" data-video-index="9"> <!-- Fungsi: membungkus satu postingan video. Alasan: id dipakai untuk tautan bagikan, data-video-index untuk penanda urutan video kesepuluh -->
-                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah supaya video bisa diposisikan di tengah dengan CSS -->
-                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca; sumber video ditulis lewat source di bawah -->
-                            <source src="../vidio/v10.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder vidio (sesuai screenshot struktur folder). Alasan: browser mencoba sumber pertama lebih dulu -->
-                            <source src="../video/v10.mp4" type="video/mp4"> <!-- Fungsi: sumber cadangan dari folder video. Alasan: kalau nama foldernya ternyata video (bukan vidio), video tetap termuat -->
+                <article class="video-post" id="video-10" data-video-index="9"> <!-- Fungsi: membungkus satu postingan video (kesepuluh). Alasan: id dipakai JS (hash, Like, Simpan, komentar) untuk mengenali video ini, jadi harus unik -->
+                    <div class="video-stage"> <!-- Fungsi: area tampil video dan deskripsi. Alasan: dipisah agar video bisa diposisikan di tengah lewat CSS -->
+                        <video class="feed-video" muted loop playsinline preload="metadata"> <!-- Fungsi: elemen video. Alasan: muted agar boleh autoplay, loop agar berulang, playsinline agar tidak fullscreen di HP, preload metadata agar durasi cepat terbaca -->
+                            <source src="../video/v10.mp4" type="video/mp4"> <!-- Fungsi: sumber video dari folder video. Alasan: ../ naik satu folder dari code; nama folder harus sama persis dengan di komputer Anda (video) -->
                         </video> <!-- Menutup elemen video -->
-                        <div class="video-description"> <!-- Fungsi: wadah info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
-                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar dalam satu baris -->
+                        <div class="video-description"> <!-- Fungsi: info kreator di kiri bawah. Alasan: dikelompokkan agar mudah diposisikan bersama -->
+                            <div class="creator-row"> <!-- Fungsi: baris foto, nama, dan tombol Ikuti. Alasan: agar ketiganya sejajar -->
                                 <img src="../assets/logo.png" alt="Foto kreator"> <!-- Fungsi: foto profil sementara. Alasan: alt dibutuhkan untuk aksesibilitas -->
-                                <strong>@fufufafa</strong> <!-- Fungsi: nama akun kreator. Alasan: strong membuat teks tebal dan bermakna penting -->
-                                <button class="follow-button" type="button" data-i18n="ikuti">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; fungsinya diatur JavaScript -->
+                                <strong>@fufufafa</strong> <!-- Fungsi: nama akun kreator. Alasan: JS membaca teks ini untuk mencatat siapa yang diikuti -->
+                                <button class="follow-button" type="button">Ikuti</button> <!-- Fungsi: tombol mengikuti kreator. Alasan: type=button agar tidak mengirim form; kliknya ditangani homepage.js -->
                             </div> <!-- Menutup baris kreator -->
-                            <p class="video-caption">###</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks -->
+                            <p class="video-caption">###</p> <!-- Fungsi: deskripsi video. Alasan: p adalah elemen paragraf yang tepat untuk teks; juga dipakai pencarian -->
                             <p class="video-music"><i class="fa-solid fa-music"></i> Suara asli - Pria Solo</p> <!-- Fungsi: info audio dengan ikon musik. Alasan: meniru tampilan TikTok -->
                         </div> <!-- Menutup video-description -->
                     </div> <!-- Menutup video-stage -->
-                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal dengan CSS -->
-                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: pindah ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
-                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: pindah ke video berikutnya. Alasan: 1 artinya maju satu video -->
-                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like beserta jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
-                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol komentar. Alasan: memanggil openComment yang sudah ada di JS -->
+                    <div class="video-actions"> <!-- Fungsi: kumpulan tombol di sisi kanan. Alasan: dikelompokkan agar tersusun vertikal lewat CSS -->
+                        <button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button> <!-- Fungsi: ke video sebelumnya. Alasan: -1 artinya mundur satu video; aria-label untuk pembaca layar -->
+                        <button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button> <!-- Fungsi: ke video berikutnya. Alasan: 1 artinya maju satu video -->
+                        <button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol Like dan jumlahnya. Alasan: this mengirim tombol yang ditekan agar JS tahu video mana yang dimaksud -->
+                        <button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button> <!-- Fungsi: membuka panel komentar. Alasan: memanggil openComment di homepage.js -->
                         <button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol simpan. Alasan: toggle artinya bisa dinyalakan dan dimatikan -->
-                        <button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button> <!-- Fungsi: tombol bagikan (menyalin tautan). Alasan: memanggil shareVideo di JS -->
                     </div> <!-- Menutup video-actions -->
-                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: agar progress, waktu, dan tombol berada di satu area -->
+                    <div class="video-player-controls"> <!-- Fungsi: bar kontrol di bawah video. Alasan: progress, waktu, dan tombol berada di satu area -->
                         <div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div> <!-- Fungsi: penggeser posisi video. Alasan: input range bisa digeser pengguna; step 0.1 membuat gerakan halus -->
                         <div class="player-bottom"> <!-- Fungsi: baris tombol bawah. Alasan: memisahkan kontrol kiri dan kanan -->
                             <div class="player-left"> <!-- Fungsi: kelompok kontrol kiri -->
-                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: tombol play/pause. Alasan: ikonnya diganti oleh JS sesuai kondisi video -->
+                                <button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button> <!-- Fungsi: play/pause. Alasan: ikonnya diganti JS sesuai kondisi video -->
                                 <span class="video-time">00:00 / 00:00</span> <!-- Fungsi: tampilan waktu. Alasan: nilai awal ditulis agar tata letak stabil sebelum JS jalan -->
                             </div> <!-- Menutup player-left -->
                             <div class="player-right"> <!-- Fungsi: kelompok kontrol kanan -->
                                 <button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button> <!-- Fungsi: mengganti kecepatan putar. Alasan: teks tombol menunjukkan kecepatan saat ini -->
                                 <button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button> <!-- Fungsi: tombol subtitle (belum aktif). Alasan: melengkapi tampilan sesuai TikTok -->
-                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: menyalakan atau mematikan suara. Alasan: ikon berubah mengikuti status muted -->
+                                <button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button> <!-- Fungsi: suara hidup/mati. Alasan: ikon berubah mengikuti status muted -->
                             </div> <!-- Menutup player-right -->
                         </div> <!-- Menutup player-bottom -->
                     </div> <!-- Menutup video-player-controls -->
@@ -437,46 +415,20 @@
             </section> <!-- Menutup video-feed -->
         </main> <!-- Menutup main -->
 
-        <aside class="comment-panel" id="commentPanel" aria-hidden="true" aria-label="Komentar video"> <!-- Fungsi: panel komentar yang menggeser masuk dari kanan. Alasan: aside untuk konten pendamping; aria-hidden dibalik oleh JS saat panel dibuka -->
-            <div class="comment-header"> <!-- Fungsi: bagian judul panel. Alasan: dipisah agar tetap di atas saat daftar komentar digulir -->
+        <aside class="comment-panel" id="commentPanel" aria-hidden="true" aria-label="Komentar video"> <!-- Fungsi: panel komentar yang menggeser masuk dari kanan. Alasan: aria-hidden dibalik JS saat panel dibuka -->
+            <div class="comment-header"> <!-- Fungsi: bagian judul panel. Alasan: dipisah agar tetap di atas saat daftar digulir -->
                 <strong id="commentTitle">Komentar (0)</strong> <!-- Fungsi: judul dan jumlah komentar. Alasan: id dipakai JS untuk memperbarui angkanya -->
-                <button class="comment-close" id="commentClose" type="button" aria-label="Tutup komentar"><i class="fa-solid fa-xmark"></i></button> <!-- Fungsi: tombol menutup panel. Alasan: aria-label karena tombol hanya berisi ikon -->
+                <button class="comment-close" id="commentClose" type="button" aria-label="Tutup komentar"><i class="fa-solid fa-xmark"></i></button> <!-- Fungsi: tombol menutup panel -->
             </div> <!-- Menutup comment-header -->
-            <div class="comment-list" id="commentList"></div> <!-- Fungsi: tempat daftar komentar. Alasan: dibiarkan kosong karena isinya dibuat oleh JavaScript -->
+            <div class="comment-list" id="commentList"></div> <!-- Fungsi: tempat daftar komentar. Alasan: dikosongkan karena isinya dibuat JavaScript -->
             <div class="comment-form"> <!-- Fungsi: area menulis komentar. Alasan: dipisah agar menempel di dasar panel -->
-                <input type="text" id="commentInput" placeholder="Tambahkan komentar..." data-i18n-placeholder="tambahKomentar" maxlength="150" autocomplete="off" aria-label="Tulis komentar"> <!-- Fungsi: kolom ketik komentar. Alasan: maxlength membatasi 150 huruf agar komentar tidak terlalu panjang; autocomplete off agar browser tidak menyarankan isian lama -->
+                <input type="text" id="commentInput" placeholder="Tambahkan komentar..." maxlength="150" autocomplete="off" aria-label="Tulis komentar"> <!-- Fungsi: kolom ketik komentar. Alasan: maxlength membatasi 150 huruf; autocomplete off agar browser tidak menyarankan isian lama -->
                 <button class="comment-send" id="commentSend" type="button" aria-label="Kirim komentar"><i class="fa-solid fa-paper-plane"></i></button> <!-- Fungsi: tombol kirim komentar. Alasan: id dipakai JS untuk memasang klik -->
             </div> <!-- Menutup comment-form -->
         </aside> <!-- Menutup comment-panel -->
-
-        <aside class="more-panel" id="morePanel" aria-hidden="true" aria-label="Lainnya"> <!-- Fungsi: panel menu Lainnya yang menggeser masuk dari kiri. Alasan: aside untuk konten pendamping; aria-hidden dibalik oleh JS saat dibuka -->
-            <div class="more-header"> <!-- Fungsi: bagian judul panel -->
-                <button class="more-back" id="moreBack" type="button" aria-label="Kembali" hidden><i class="fa-solid fa-arrow-left"></i></button> <!-- Fungsi: tombol kembali dari daftar bahasa. Alasan: hidden sampai daftar bahasa dibuka -->
-                <strong id="moreTitle" data-i18n="navLainnya">Lainnya</strong> <!-- Fungsi: judul panel; berubah menjadi Bahasa saat daftar bahasa dibuka -->
-                <button class="more-close" id="moreClose" type="button" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button> <!-- Fungsi: tombol menutup panel -->
-            </div> <!-- Menutup more-header -->
-            <div class="more-view" id="viewUtama"> <!-- Fungsi: tampilan utama berisi pengaturan -->
-                <p class="more-section" data-i18n="pengaturan">Pengaturan</p> <!-- Fungsi: judul kelompok pengaturan -->
-                <button class="more-row" id="rowBahasa" type="button"> <!-- Fungsi: baris untuk membuka daftar bahasa -->
-                    <i class="fa-solid fa-language"></i> <!-- Fungsi: ikon bahasa -->
-                    <span id="namaBahasa">Bahasa Indonesia</span> <!-- Fungsi: menampilkan bahasa aktif; diisi JS -->
-                    <i class="fa-solid fa-chevron-right more-arrow"></i> <!-- Fungsi: panah penanda ada pilihan lanjutan -->
-                </button> <!-- Menutup baris bahasa -->
-                <div class="more-row"> <!-- Fungsi: baris Mode gelap. Alasan: div (bukan button) karena tombol saklar ada di dalamnya -->
-                    <i class="fa-regular fa-moon"></i> <!-- Fungsi: ikon bulan -->
-                    <span data-i18n="mode biru">Mode Biru</span> <!-- Fungsi: label saklar -->
-                    <button class="switch" id="switchTema" type="button" role="switch" aria-checked="true" aria-label="Mode gelap"><span class="switch-knob"></span></button> <!-- Fungsi: saklar tema. Alasan: role switch dan aria-checked memberi tahu pembaca layar statusnya; CSS memakai aria-checked untuk warna -->
-                </div> <!-- Menutup baris mode gelap -->
-            </div> <!-- Menutup viewUtama -->
-            <div class="more-view" id="viewBahasa" hidden> <!-- Fungsi: tampilan daftar bahasa. Alasan: hidden sampai baris Bahasa ditekan -->
-                <button class="more-row bahasa-opsi" data-bahasa="id" type="button"><span>Bahasa Indonesia</span><i class="fa-solid fa-check"></i></button> <!-- Fungsi: pilihan Indonesia; data-bahasa dibaca JS; centang tampil jika terpilih -->
-                <button class="more-row bahasa-opsi" data-bahasa="en" type="button"><span>English</span><i class="fa-solid fa-check"></i></button> <!-- Fungsi: pilihan Inggris -->
-            </div> <!-- Menutup viewBahasa -->
-        </aside> <!-- Menutup more-panel -->
     </div> <!-- Menutup app-container -->
-    <script src="../pengaturan.js"></script> <!-- Fungsi: bahasa, tema, dan menu Lainnya. Alasan: dimuat paling awal agar fungsi terjemah sudah ada untuk auth.js dan landing.js -->
-    <script src="../auth.js"></script> <!-- Fungsi: JavaScript akun (status login). Alasan: dimuat sebelum landing.js karena komentar membutuhkan fungsi penggunaAktif -->
-    <script src="../penyimpanan.js"></script> <!-- Fungsi: penyimpanan video unggahan (IndexedDB). Alasan: beranda perlu membaca video yang diunggah pengguna -->
-    <script src="../landing.js"></script> <!-- Fungsi: memuat JavaScript. Alasan: diletakkan paling bawah agar semua elemen HTML sudah ada saat JS berjalan -->
+    <script src="../auth.js"></script> <!-- Fungsi: JS akun (status login, Like/Simpan/Ikuti tersimpan). Alasan: dimuat pertama karena homepage.js memakai penggunaAktif dan ambilInteraksi -->
+    <script src="../store.js"></script> <!-- Fungsi: penyimpanan video unggahan. Alasan: dimuat sebelum homepage.js agar ambilSemuaVideo sudah ada -->
+    <script src="../homepage.js"></script> <!-- Fungsi: logika beranda (putar video, tombol, komentar, pencarian). Alasan: paling bawah agar semua elemen HTML sudah ada saat JS berjalan -->
 </body> <!-- Menutup body -->
 </html> <!-- Menutup dokumen -->

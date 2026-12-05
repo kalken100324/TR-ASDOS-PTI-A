@@ -1,667 +1,673 @@
 /* ================================================== */
+/* BAGIAN 0: TEKS (pengganti pengaturan.js) */
+/* ================================================== */
+
+function terjemah(kunci, angka) { // Fungsi: mengembalikan teks Indonesia berdasarkan kunci. Alasan: semua kalimat di satu tempat; mudah diubah dan tidak perlu pengaturan.js
+    const teks = { // Fungsi: daftar kunci dan kalimatnya. Alasan: kode lain cukup menulis terjemah("kunci")
+        videoGagal: "video tidak ditemukan, cek folder dan nama file", // Fungsi: kalimat tiap kunci. Alasan: kode lain cukup memanggil terjemah("kunci")
+        klikPutar: "Klik video untuk memutar",
+        loginSuka: "Masuk dulu untuk menyukai video.",
+        loginSimpan: "Masuk dulu untuk menyimpan video.",
+        loginIkut: "Masuk dulu untuk mengikuti kreator.",
+        loginKomentar: "Masuk dulu untuk berkomentar.",
+        loginMengikuti: "Masuk dulu untuk melihat video yang kamu ikuti.",
+        loginUnggah: "Masuk dulu untuk mengunggah video.",
+        videoDisimpan: "Video disimpan",
+        videoDihapus: "Video dihapus dari simpanan",
+        ikuti: "Ikuti",
+        mengikuti: "Mengikuti",
+        komentar: "Komentar",
+        hapus: "Hapus",
+        belumKomentar: "Belum ada komentar. Jadilah yang pertama!",
+        belumIkut: "Kamu belum mengikuti siapa pun.",
+        tidakCocok: "Tidak ada video yang cocok.",
+        baruSaja: "Baru saja",
+        menitLalu: angka + " menit lalu", // Fungsi: kalimat waktu relatif. Alasan: angka disisipkan lewat parameter angka
+        jamLalu: angka + " jam lalu",
+        hariLalu: angka + " hari lalu"
+    };
+    return teks[kunci]; // Fungsi: mengambil kalimat sesuai kunci
+}
+
+/* ================================================== */
 /* BAGIAN 1: DATA DAN ELEMEN UTAMA */
 /* ================================================== */
 
-const wadahVideo = document.querySelector(".video-feed"); // Mengambil wadah video; dibutuhkan sebagai area pengamatan dan guliran
-let postinganAktif = null; // Menyimpan video yang sedang aktif; null karena belum ada video yang diputar
-let inginSuara = true; // Menyimpan pilihan suara pengguna; satu variabel dipakai semua video agar pilihannya konsisten
-const daftarKecepatan = [1, 1.25, 1.5, 2, 0.5, 0.75]; // Daftar kecepatan putar; tombol akan berputar mengikuti urutan ini
+const wadahVideo = document.querySelector(".video-feed"); // Fungsi: mengambil wadah video dari HTML. Alasan: dipakai sebagai area pengamatan dan guliran
+let postinganAktif = null; // Fungsi: menyimpan video yang sedang diputar. Alasan: null karena belum ada yang aktif
+let inginSuara = true; // Fungsi: pilihan suara pengguna. Alasan: satu variabel untuk semua video agar pilihan konsisten
+const daftarKecepatan = [1, 1.25, 1.5, 2, 0.5, 0.75]; // Fungsi: urutan kecepatan putar. Alasan: tombol berputar mengikuti daftar ini
 
 /* ================================================== */
 /* BAGIAN 2: FUNGSI BANTUAN */
 /* ================================================== */
 
-function ambilVideo(post) { // Fungsi kecil untuk mengambil elemen video; dibuat agar tidak menulis ulang querySelector berkali-kali
-    return post ? post.querySelector(".feed-video") : null; // Jika post ada, ambil videonya; jika tidak, kembalikan null agar tidak error
-} // Menutup fungsi ambilVideo
+function ambilVideo(post) { // Fungsi: mengambil elemen video dari satu postingan. Alasan: agar querySelector tidak ditulis berulang
+    return post ? post.querySelector(".feed-video") : null; // Fungsi: jika post ada ambil videonya, jika tidak null. Alasan: mencegah error
+}
 
-function formatWaktu(detik) { // Fungsi mengubah detik menjadi tulisan 00:00; agar mudah dibaca pengguna
-    if (!isFinite(detik)) return "00:00"; // Jika durasi belum terbaca (NaN), tampilkan 00:00 supaya tidak muncul tulisan NaN
-    const menit = Math.floor(detik / 60); // Menghitung menit; Math.floor membuang pecahan
-    const sisa = Math.floor(detik % 60); // Menghitung sisa detik; % adalah sisa bagi
-    return String(menit).padStart(2, "0") + ":" + String(sisa).padStart(2, "0"); // Menggabungkan dengan angka nol di depan agar selalu 2 digit
-} // Menutup fungsi formatWaktu
+function formatWaktu(detik) { // Fungsi: mengubah detik menjadi tulisan 00:00. Alasan: mudah dibaca pengguna
+    if (!isFinite(detik)) return "00:00"; // Fungsi: jika durasi belum terbaca tampilkan 00:00. Alasan: mencegah tulisan NaN
+    const menit = Math.floor(detik / 60); // Fungsi: menghitung menit. Alasan: Math.floor membuang pecahan
+    const sisa = Math.floor(detik % 60); // Fungsi: menghitung sisa detik. Alasan: % adalah sisa bagi
+    return String(menit).padStart(2, "0") + ":" + String(sisa).padStart(2, "0"); // Fungsi: menggabungkan menit:detik. Alasan: padStart menambah angka nol agar selalu 2 digit
+}
 
-function ubahAngka(span, selisih) { // Fungsi menambah/mengurangi angka pada tombol; dipakai Like, Simpan, dan Bagikan
-    const sekarang = parseInt(span.textContent.replace(/\D/g, "")) || 0; // Mengambil angka saja dari teks; || 0 jika hasilnya bukan angka
-    span.textContent = Math.max(0, sekarang + selisih); // Menampilkan angka baru; Math.max mencegah angka di bawah 0
-} // Menutup fungsi ubahAngka
+function ubahAngka(span, selisih) { // Fungsi: menambah atau mengurangi angka pada tombol. Alasan: dipakai Like, Simpan, dan pemulihan
+    const sekarang = parseInt(span.textContent.replace(/\D/g, "")) || 0; // Fungsi: mengambil angka dari teks. Alasan: || 0 jika hasilnya bukan angka
+    span.textContent = Math.max(0, sekarang + selisih); // Fungsi: menampilkan angka baru. Alasan: Math.max mencegah angka di bawah 0
+}
 
-function tampilkanToast(pesan) { // Fungsi pemberitahuan kecil; lebih nyaman daripada alert yang memblokir halaman
-    let toast = document.querySelector(".toast"); // Mencari elemen toast yang mungkin sudah dibuat sebelumnya
-    if (!toast) { // Jika belum ada
-        toast = document.createElement("div"); // Membuat elemen div baru
-        toast.className = "toast"; // Memberi class agar dikenali CSS
-        document.body.appendChild(toast); // Memasukkannya ke halaman; dibuat sekali lalu dipakai ulang
-    } // Menutup pembuatan toast
-    toast.textContent = pesan; // Mengisi tulisan pemberitahuan
-    toast.classList.add("tampil"); // Menambah class tampil agar toast terlihat (diatur CSS)
-    clearTimeout(toast.timer); // Membatalkan timer lama agar toast tidak hilang terlalu cepat bila ditekan beruntun
-    toast.timer = setTimeout(() => toast.classList.remove("tampil"), 2000); // Menyembunyikan toast setelah 2 detik
-} // Menutup fungsi tampilkanToast
+function tampilkanToast(pesan) { // Fungsi: pemberitahuan kecil di bawah layar. Alasan: lebih nyaman daripada alert yang memblokir halaman
+    let toast = document.querySelector(".toast"); // Fungsi: mencari toast yang sudah dibuat. Alasan: dipakai ulang agar tidak menumpuk
+    if (!toast) { // Fungsi: jika toast belum ada, buat. Alasan: dibuat sekali lalu dipakai ulang
+        toast = document.createElement("div"); // Fungsi: membuat elemen toast baru. Alasan: hanya dibuat sekali
+        toast.className = "toast"; // Fungsi: memberi class agar dikenali CSS
+        document.body.appendChild(toast); // Fungsi: memasukkan toast ke halaman
+    }
+    toast.textContent = pesan; // Fungsi: mengisi tulisan pemberitahuan
+    toast.classList.add("tampil"); // Fungsi: menampilkan toast. Alasan: animasi diatur CSS
+    clearTimeout(toast.timer); // Fungsi: membatalkan timer lama. Alasan: agar toast tidak hilang terlalu cepat bila ditekan beruntun
+    toast.timer = setTimeout(() => toast.classList.remove("tampil"), 2000); // Fungsi: menyembunyikan toast setelah 2 detik
+}
 
 /* ================================================== */
 /* BAGIAN 3: MEMPERBARUI TAMPILAN KONTROL VIDEO */
 /* ================================================== */
 
-function perbaruiKontrol(post) { // Menyamakan tampilan kontrol dengan kondisi video; dipanggil setiap kondisi video berubah
-    const video = ambilVideo(post); // Mengambil video dari postingan
-    if (!video) return; // Berhenti jika video tidak ada agar tidak error
+function perbaruiKontrol(post) { // Fungsi: menyamakan tampilan kontrol dengan kondisi video. Alasan: dipanggil setiap kondisi video berubah
+    const video = ambilVideo(post); // Fungsi: mengambil video dari postingan
+    if (!video) return; // Fungsi: berhenti jika video tidak ada. Alasan: mencegah error
 
-    const ikonPlay = post.querySelector(".play-button i"); // Mengambil ikon tombol play
-    ikonPlay.className = video.paused ? "fa-solid fa-play" : "fa-solid fa-pause"; // Jika video berhenti tampilkan ikon play, jika berjalan tampilkan pause
+    post.querySelector(".play-button i").className = video.paused ? "fa-solid fa-play" : "fa-solid fa-pause"; // Fungsi: ikon play saat berhenti, pause saat berjalan. Alasan: ikon harus sesuai kondisi video
+    post.querySelector(".sound-button i").className = video.muted ? "fa-solid fa-volume-xmark" : "fa-solid fa-volume-high"; // Fungsi: ikon silang saat mute, speaker saat bersuara
+    post.querySelector(".video-time").textContent = formatWaktu(video.currentTime) + " / " + formatWaktu(video.duration); // Fungsi: menampilkan waktu berjalan dan durasi total
 
-    const ikonSuara = post.querySelector(".sound-button i"); // Mengambil ikon tombol suara
-    ikonSuara.className = video.muted ? "fa-solid fa-volume-xmark" : "fa-solid fa-volume-high"; // Ikon silang jika mute, ikon speaker jika bersuara
+    const persen = video.duration ? (video.currentTime / video.duration) * 100 : 0; // Fungsi: posisi video dalam persen. Alasan: 0 jika durasi belum ada, menghindari pembagian dengan nol
+    const progres = post.querySelector(".video-progress"); // Fungsi: mengambil penggeser progres
+    progres.value = persen; // Fungsi: menggeser penggeser sesuai posisi video
+    progres.style.setProperty("--progress", persen + "%"); // Fungsi: mengirim persen ke CSS. Alasan: agar bagian yang sudah ditonton berwarna merah
+}
 
-    post.querySelector(".video-time").textContent = formatWaktu(video.currentTime) + " / " + formatWaktu(video.duration); // Menampilkan waktu berjalan dan durasi total
+function siapkanPostingan(post) { // Fungsi: memasang pendengar kejadian pada satu postingan
+    if (post.dataset.siap) return; // Fungsi: berhenti jika sudah pernah disiapkan. Alasan: mencegah pemasangan ganda
+    post.dataset.siap = "1"; // Fungsi: menandai postingan sudah disiapkan
 
-    const persen = video.duration ? (video.currentTime / video.duration) * 100 : 0; // Menghitung posisi video dalam persen; 0 jika durasi belum ada (hindari pembagian dengan nol)
-    const progres = post.querySelector(".video-progress"); // Mengambil penggeser progres
-    progres.value = persen; // Menggeser penggeser sesuai posisi video
-    progres.style.setProperty("--progress", persen + "%"); // Mengirim persen ke CSS agar garis di sebelah kiri berwarna merah
-} // Menutup fungsi perbaruiKontrol
+    const video = ambilVideo(post); // Fungsi: mengambil video dari postingan
+    const progres = post.querySelector(".video-progress"); // Fungsi: mengambil penggeser progres
 
-function siapkanPostingan(post) { // Memasang pendengar kejadian pada satu postingan
-    if (post.dataset.siap) return; // Jika sudah pernah disiapkan, berhenti; mencegah pemasangan ganda
-    post.dataset.siap = "1"; // Menandai postingan sudah disiapkan
+    ["timeupdate", "loadedmetadata", "play", "pause", "volumechange"].forEach(kejadian => { // Fungsi: daftar kejadian video yang perlu memperbarui tampilan
+        video.addEventListener(kejadian, () => perbaruiKontrol(post)); // Fungsi: setiap kejadian terjadi, kontrol diperbarui. Alasan: tampilan selalu akurat
+    });
 
-    const video = ambilVideo(post); // Mengambil video
-    const progres = post.querySelector(".video-progress"); // Mengambil penggeser progres
+    video.addEventListener("click", () => togglePlay(post.querySelector(".play-button"))); // Fungsi: klik pada video = play/pause. Alasan: meniru TikTok
 
-    ["timeupdate", "loadedmetadata", "play", "pause", "volumechange"].forEach(kejadian => { // Daftar kejadian video yang perlu memperbarui tampilan
-        video.addEventListener(kejadian, () => perbaruiKontrol(post)); // Setiap kejadian terjadi, kontrol diperbarui; agar tampilan selalu akurat
-    }); // Menutup perulangan kejadian
+    video.addEventListener("error", () => { // Fungsi: menangani video gagal dimuat. Alasan: capture=true di bawah agar error dari <source> ikut tertangkap
+        const kode = video.error ? video.error.code : 0; // Fungsi: kode error video. Alasan: 4 artinya file tidak ditemukan atau format tidak didukung
+        if (video.networkState === 3 || kode === 4) { // Fungsi: memeriksa tidak ada sumber yang bisa dimuat. Alasan: networkState 3 = no source
+            tampilkanToast(post.id + ": " + terjemah("videoGagal")); // Fungsi: memberi tahu pengguna penyebab umumnya
+            console.error("Video gagal dimuat:", post.id, "src:", video.currentSrc || "(tidak ada)", "kode:", kode); // Fungsi: menulis detail di Console (F12). Alasan: memudahkan mencari masalah path video
+        }
+    }, true); // Fungsi: fase capture. Alasan: error pada elemen source tidak menjalar ke atas
 
-    video.addEventListener("click", () => togglePlay(post.querySelector(".play-button"))); // Klik pada video = play/pause, seperti di TikTok
+    progres.addEventListener("input", () => { // Fungsi: saat pengguna menggeser progres
+        if (video.duration) { // Fungsi: hanya jalan jika durasi diketahui. Alasan: mencegah hasil NaN
+            video.currentTime = (progres.value / 100) * video.duration; // Fungsi: mengubah persen menjadi detik. Alasan: untuk memindahkan posisi video
+            perbaruiKontrol(post);
+        }
+    });
 
-    video.addEventListener("error", () => { // Kejadian error pada video atau source; capture=true (di bawah) agar error source ikut tertangkap
-        const nama = post.id; // Mengambil id postingan untuk disebut di pesan
-        const kode = video.error ? video.error.code : 0; // Mengambil kode error video; 4 artinya file tidak ditemukan atau format tidak didukung
-        if (video.networkState === 3 || kode === 4) { // networkState 3 = tidak ada sumber yang bisa dimuat
-            tampilkanToast(nama + ": " + terjemah("videoGagal")); // Memberi tahu pengguna penyebab umumnya
-            console.error("Video gagal dimuat:", nama, "src:", video.currentSrc || "(tidak ada)", "kode:", kode); // Menulis detail di Console (F12) untuk memudahkan pencarian masalah
-        } // Menutup pemeriksaan
-    }, true); // true = fase capture; error pada elemen source tidak menjalar ke atas, jadi harus ditangkap seperti ini
-
-    progres.addEventListener("input", () => { // Saat pengguna menggeser progres
-        if (video.duration) { // Hanya jalan jika durasi sudah diketahui
-            video.currentTime = (progres.value / 100) * video.duration; // Mengubah persen menjadi detik lalu memindahkan posisi video
-            perbaruiKontrol(post); // Memperbarui tampilan seketika
-        } // Menutup pemeriksaan durasi
-    }); // Menutup pendengar progres
-
-    perbaruiKontrol(post); // Menampilkan kondisi awal kontrol
-} // Menutup fungsi siapkanPostingan
+    perbaruiKontrol(post);
+}
 
 /* ================================================== */
 /* BAGIAN 4: MEMUTAR VIDEO YANG AKTIF */
 /* ================================================== */
 
-function hentikanVideoLain(videoAktif) { // Menghentikan semua video kecuali yang aktif; agar suara tidak tumpang tindih
-    document.querySelectorAll(".feed-video").forEach(video => { // Mengulang seluruh video
-        if (video !== videoAktif) video.pause(); // Jika bukan video aktif, hentikan
-    }); // Menutup perulangan
-} // Menutup fungsi hentikanVideoLain
+function hentikanVideoLain(videoAktif) { // Fungsi: menjeda semua video kecuali yang aktif. Alasan: agar suara tidak tumpang tindih
+    document.querySelectorAll(".feed-video").forEach(video => {
+        if (video !== videoAktif) video.pause(); // Fungsi: jika bukan video aktif, jeda
+    });
+}
 
-function putarVideo(post) { // Memutar video yang sedang terlihat
-    const video = ambilVideo(post); // Mengambil video dari postingan
-    if (!video || postinganAktif === post) return; // Berhenti jika tidak ada video atau sudah aktif; mencegah video mengulang dari awal terus
+function putarVideo(post) { // Fungsi: memutar video yang sedang terlihat
+    const video = ambilVideo(post); // Fungsi: mengambil video dari postingan
+    if (!video || postinganAktif === post) return; // Fungsi: berhenti jika sudah aktif. Alasan: mencegah video mengulang dari awal terus
 
-    postinganAktif = post; // Mencatat postingan ini sebagai yang aktif
-    hentikanVideoLain(video); // Menghentikan video lain
+    postinganAktif = post; // Fungsi: mencatat postingan ini sebagai yang aktif
+    hentikanVideoLain(video); // Fungsi: menjeda video lain
 
-    video.muted = !inginSuara; // Mengikuti pilihan suara pengguna
-    video.volume = 1; // Volume penuh
-    video.currentTime = 0; // Mulai dari awal seperti TikTok
+    video.muted = !inginSuara; // Fungsi: mengikuti pilihan suara pengguna
+    video.volume = 1; // Fungsi: volume penuh
+    video.currentTime = 0; // Fungsi: mulai dari awal. Alasan: seperti TikTok
 
-    const hasil = video.play(); // Memutar video; play() mengembalikan Promise di browser modern
-    if (hasil !== undefined) { // Memeriksa apakah browser mengembalikan Promise
-        hasil.catch(() => { // Jika browser menolak (biasanya karena autoplay dengan suara dilarang)
-            video.muted = true; // Bisukan video karena video tanpa suara boleh autoplay
-            video.play().catch(() => tampilkanToast(terjemah("klikPutar"))); // Coba putar lagi; jika tetap ditolak, minta pengguna mengklik video
-        }); // Menutup penanganan penolakan
-    } // Menutup pemeriksaan Promise
-} // Menutup fungsi putarVideo
+    const hasil = video.play(); // Fungsi: memutar video. Alasan: play() mengembalikan Promise di browser modern
+    if (hasil !== undefined) { // Fungsi: memeriksa apakah browser mengembalikan Promise
+        hasil.catch(() => { // Fungsi: jika browser menolak autoplay bersuara. Alasan: bisukan lalu coba lagi karena video tanpa suara boleh autoplay
+            video.muted = true; // Fungsi: membisukan video
+            video.play().catch(() => tampilkanToast(terjemah("klikPutar"))); // Fungsi: jika tetap ditolak, minta pengguna klik video
+        });
+    }
+}
 
 /* ================================================== */
 /* BAGIAN 5: FITUR KONTROL PEMUTAR */
 /* ================================================== */
 
-function togglePlay(button) { // Play atau pause; dipanggil dari onclick di HTML
-    const video = ambilVideo(button.closest(".video-post")); // closest mencari postingan terdekat dari tombol, lalu mengambil videonya
-    if (video.paused) video.play().catch(() => {}); // Jika sedang berhenti, putar
-    else video.pause(); // Jika sedang berjalan, hentikan
-} // Menutup fungsi togglePlay
+function togglePlay(button) { // Fungsi: play atau pause. Alasan: dipanggil dari onclick di HTML
+    const video = ambilVideo(button.closest(".video-post")); // Fungsi: closest mencari postingan terdekat dari tombol lalu mengambil videonya
+    if (video.paused) video.play().catch(() => {}); // Fungsi: jika berhenti, putar
+    else video.pause(); // Fungsi: jika berjalan, hentikan
+}
 
-function toggleSuara(button) { // Menyalakan atau mematikan suara
-    const video = ambilVideo(button.closest(".video-post")); // Mengambil video dari postingan tombol
-    video.muted = !video.muted; // Membalik status mute
-    inginSuara = !video.muted; // Menyimpan pilihan agar berlaku juga untuk video berikutnya
-    if (!video.muted && video.volume === 0) video.volume = 1; // Jika volume 0, naikkan agar suara benar-benar terdengar
-} // Menutup fungsi toggleSuara
+function toggleSuara(button) { // Fungsi: menyalakan atau mematikan suara
+    const video = ambilVideo(button.closest(".video-post")); // Fungsi: closest mencari postingan terdekat dari tombol lalu mengambil videonya
+    video.muted = !video.muted; // Fungsi: membalik status mute
+    inginSuara = !video.muted; // Fungsi: menyimpan pilihan. Alasan: berlaku juga untuk video berikutnya
+    if (!video.muted && video.volume === 0) video.volume = 1; // Fungsi: menaikkan volume jika 0. Alasan: agar suara benar-benar terdengar
+}
 
-function changeSpeed(button) { // Mengganti kecepatan putar
-    const video = ambilVideo(button.closest(".video-post")); // Mengambil video
-    const indeks = daftarKecepatan.indexOf(video.playbackRate); // Mencari posisi kecepatan sekarang dalam daftar
-    const berikutnya = daftarKecepatan[(indeks + 1) % daftarKecepatan.length]; // Mengambil kecepatan berikutnya; % membuat kembali ke awal setelah yang terakhir
-    video.playbackRate = berikutnya; // Menerapkan kecepatan ke video
-    button.textContent = berikutnya.toFixed(2).replace(/0$/, "") + "x"; // Menampilkan tulisan, misalnya 1.00 menjadi 1.0x dan 1.25 tetap 1.25x
-} // Menutup fungsi changeSpeed
+function changeSpeed(button) { // Fungsi: mengganti kecepatan putar
+    const video = ambilVideo(button.closest(".video-post")); // Fungsi: closest mencari postingan terdekat dari tombol lalu mengambil videonya
+    const indeks = daftarKecepatan.indexOf(video.playbackRate); // Fungsi: mencari posisi kecepatan sekarang dalam daftar
+    const berikutnya = daftarKecepatan[(indeks + 1) % daftarKecepatan.length]; // Fungsi: kecepatan berikutnya. Alasan: % membuat kembali ke awal setelah yang terakhir
+    video.playbackRate = berikutnya; // Fungsi: menerapkan kecepatan ke video
+    button.textContent = berikutnya.toFixed(2).replace(/0$/, "") + "x"; // Fungsi: menampilkan tulisan, misalnya 1.00 menjadi 1.0x
+}
 
 /* ================================================== */
 /* BAGIAN 6: TOMBOL INTERAKSI */
 /* ================================================== */
 
-function wajibLogin(pesan) { // Memeriksa login; dipakai Like, Simpan, dan Ikuti
-    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Mengambil pengguna yang masuk (fungsi dari auth.js)
-    if (!pengguna) tampilkanToast(pesan); // Jika belum masuk, tampilkan alasan
-    return pengguna; // Mengembalikan nama pengguna, atau null jika belum masuk
-} // Menutup fungsi wajibLogin
+function wajibLogin(pesan) { // Fungsi: memeriksa login. Alasan: dipakai Like, Simpan, Ikuti, Komentar, Unggah
+    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Fungsi: mengambil pengguna yang masuk. Alasan: penggunaAktif dari auth.js; typeof mencegah error jika auth.js tidak termuat
+    if (!pengguna) tampilkanToast(pesan); // Fungsi: jika belum masuk, tampilkan alasan
+    return pengguna; // Fungsi: mengembalikan nama pengguna atau null
+}
 
-function toggleLike(button) { // Like atau batal Like
-    const pengguna = wajibLogin(terjemah("loginSuka")); // Like hanya untuk pengguna yang masuk
-    if (!pengguna) return; // Berhenti jika belum masuk
-    const sudah = button.classList.toggle("liked"); // toggle menambah class jika belum ada, menghapus jika ada, lalu mengembalikan status terbaru
-    ubahAngka(button.querySelector(".action-count"), sudah ? 1 : -1); // Tambah satu jika baru di-Like, kurangi satu jika dibatalkan
-    ubahInteraksi(pengguna, "suka", button.closest(".video-post").id, sudah); // Menyimpan agar Like tetap ada setelah halaman dimuat ulang
-} // Menutup fungsi toggleLike
+function toggleLike(button) { // Fungsi: Like atau batal Like
+    const pengguna = wajibLogin(terjemah("loginSuka")); // Fungsi: Like hanya untuk pengguna yang masuk
+    if (!pengguna) return; // Fungsi: berhenti jika belum masuk
+    const sudah = button.classList.toggle("liked"); // Fungsi: toggle menambah class jika belum ada, menghapus jika ada, lalu mengembalikan status terbaru
+    ubahAngka(button.querySelector(".action-count"), sudah ? 1 : -1); // Fungsi: tambah satu jika baru dipilih, kurangi satu jika dibatalkan
+    ubahInteraksi(pengguna, "suka", button.closest(".video-post").id, sudah); // Fungsi: menyimpan agar tetap ada setelah halaman dimuat ulang. Alasan: fungsi dari auth.js
+}
 
-function toggleSave(button) { // Simpan atau batal simpan
-    const pengguna = wajibLogin(terjemah("loginSimpan")); // Simpan hanya untuk pengguna yang masuk
-    if (!pengguna) return; // Berhenti jika belum masuk
-    const sudah = button.classList.toggle("saved"); // Membalik status simpan
-    ubahAngka(button.querySelector(".action-count"), sudah ? 1 : -1); // Memperbarui jumlah simpan
-    ubahInteraksi(pengguna, "simpan", button.closest(".video-post").id, sudah); // Menyimpan agar tetap ada setelah halaman dimuat ulang
-    tampilkanToast(terjemah(sudah ? "videoDisimpan" : "videoDihapus")); // Memberi umpan balik kepada pengguna
-} // Menutup fungsi toggleSave
-
-function shareVideo(button) { // Membagikan video dengan menyalin tautannya
-    const post = button.closest(".video-post"); // Mengambil postingan video tombol ini
-    const tautan = location.href.split("#")[0] + "#" + post.id; // Membuat tautan halaman + id video; split membuang # lama
-    ubahAngka(button.querySelector(".action-count"), 1); // Menambah jumlah bagikan
-    if (navigator.clipboard) { // Memeriksa apakah browser mendukung clipboard
-        navigator.clipboard.writeText(tautan).then( // Menyalin tautan ke clipboard
-            () => tampilkanToast(terjemah("tautanDisalin")), // Jika berhasil
-            () => tampilkanToast(tautan) // Jika gagal, tampilkan tautannya agar bisa disalin manual
-        ); // Menutup then
-    } else { // Jika browser tidak mendukung clipboard
-        tampilkanToast(tautan); // Tampilkan tautannya saja
-    } // Menutup if-else
-} // Menutup fungsi shareVideo
+function toggleSave(button) { // Fungsi: simpan atau batal simpan
+    const pengguna = wajibLogin(terjemah("loginSimpan")); // Fungsi: Simpan hanya untuk pengguna yang masuk
+    if (!pengguna) return; // Fungsi: berhenti jika belum masuk
+    const sudah = button.classList.toggle("saved"); // Fungsi: membalik status simpan
+    ubahAngka(button.querySelector(".action-count"), sudah ? 1 : -1); // Fungsi: tambah satu jika baru dipilih, kurangi satu jika dibatalkan
+    ubahInteraksi(pengguna, "simpan", button.closest(".video-post").id, sudah); // Fungsi: menyimpan status simpan per akun
+    tampilkanToast(terjemah(sudah ? "videoDisimpan" : "videoDihapus")); // Fungsi: umpan balik kepada pengguna
+}
 
 /* ================================================== */
 /* BAGIAN 7: BERPINDAH VIDEO */
 /* ================================================== */
 
-function scrollVideo(arah) { // Pindah ke video sebelumnya (-1) atau berikutnya (1)
-    const daftar = Array.from(document.querySelectorAll(".video-post:not([hidden])")); // Mengambil video yang tidak tersembunyi hasil pencarian; Array.from agar bisa pakai indexOf
-    const indeksAktif = Math.max(0, daftar.indexOf(postinganAktif)); // Mencari posisi video aktif; Math.max agar tidak -1
-    const tujuan = Math.max(0, Math.min(daftar.length - 1, indeksAktif + arah)); // Menghitung tujuan dan menjaganya tetap dalam batas daftar
-    if (daftar[tujuan]) daftar[tujuan].scrollIntoView({ behavior: "smooth", block: "start" }); // Menggulir halus ke video tujuan
-} // Menutup fungsi scrollVideo
+function scrollVideo(arah) { // Fungsi: pindah ke video sebelumnya (-1) atau berikutnya (1)
+    const daftar = Array.from(document.querySelectorAll(".video-post:not([hidden])")); // Fungsi: video yang tidak tersembunyi hasil pencarian. Alasan: Array.from agar bisa memakai indexOf
+    const indeksAktif = Math.max(0, daftar.indexOf(postinganAktif)); // Fungsi: posisi video aktif. Alasan: Math.max agar tidak -1
+    const tujuan = Math.max(0, Math.min(daftar.length - 1, indeksAktif + arah)); // Fungsi: menghitung tujuan dan menjaganya dalam batas daftar
+    if (daftar[tujuan]) daftar[tujuan].scrollIntoView({ behavior: "smooth", block: "start" }); // Fungsi: menggulir halus ke video tujuan
+}
 
 /* ================================================== */
 /* BAGIAN 8: PENGAMAT VIDEO YANG TERLIHAT */
 /* ================================================== */
 
-let pengamatVideo = null; // Menyiapkan variabel pengamat; null dulu agar aman jika halaman tidak punya video
-if (wadahVideo) { // Hanya dibuat jika wadah video ada (halaman lain tidak error)
-    pengamatVideo = new IntersectionObserver((daftar) => { // IntersectionObserver mendeteksi elemen yang terlihat di layar tanpa perlu menghitung posisi manual
-        let terbaik = null; // Menyimpan postingan yang paling terlihat
-        daftar.forEach(item => { // Memeriksa setiap perubahan
-            if (item.isIntersecting && (!terbaik || item.intersectionRatio > terbaik.intersectionRatio)) { // Memilih yang terlihat dan lebih besar bagian terlihatnya
-                terbaik = item; // Menyimpan pilihan terbaik
-            } // Menutup if
-        }); // Menutup perulangan
-        if (terbaik && terbaik.intersectionRatio >= 0.6) putarVideo(terbaik.target); // Memutar hanya jika minimal 60% terlihat agar tidak berpindah terlalu cepat
-    }, { root: wadahVideo, threshold: [0, 0.25, 0.5, 0.6, 0.75, 1] }); // root = area yang digulir; threshold = tingkat visibilitas yang dilaporkan
-} // Menutup if wadahVideo
+let pengamatVideo = null; // Fungsi: menyiapkan variabel pengamat. Alasan: null dulu agar aman jika halaman tidak punya video
+if (wadahVideo) { // Fungsi: pengamat hanya dibuat jika wadah video ada
+    pengamatVideo = new IntersectionObserver((daftar) => { // Fungsi: mendeteksi video yang terlihat di layar. Alasan: tidak perlu menghitung posisi manual
+        let terbaik = null; // Fungsi: menyimpan postingan yang paling terlihat
+        daftar.forEach(item => {
+            if (item.isIntersecting && (!terbaik || item.intersectionRatio > terbaik.intersectionRatio)) terbaik = item; // Fungsi: memilih yang terlihat dengan bagian terlihat terbesar
+        });
+        if (terbaik && terbaik.intersectionRatio >= 0.6) putarVideo(terbaik.target); // Fungsi: memutar hanya jika minimal 60% terlihat. Alasan: agar tidak berpindah terlalu cepat
+    }, { root: wadahVideo, threshold: [0, 0.25, 0.5, 0.6, 0.75, 1] }); // Fungsi: root = area yang digulir; threshold = tingkat visibilitas yang dilaporkan
+}
 
-function daftarkanVideo() { // Mendaftarkan semua postingan ke pengamat
-    document.querySelectorAll(".video-post").forEach(post => { // Mengulang semua postingan
-        siapkanPostingan(post); // Memasang pendengar kejadian
-        pengamatVideo.observe(post); // Mulai diamati; observe pada elemen yang sama tidak membuat ganda
-    }); // Menutup perulangan
-} // Menutup fungsi daftarkanVideo
+function daftarkanVideo() { // Fungsi: mendaftarkan semua postingan ke pengamat
+    document.querySelectorAll(".video-post").forEach(post => {
+        siapkanPostingan(post); // Fungsi: memasang pendengar kejadian
+        pengamatVideo.observe(post); // Fungsi: mulai diamati. Alasan: observe pada elemen yang sama tidak membuat ganda
+    });
+}
 
 /* ================================================== */
 /* BAGIAN 9: FITUR TAMBAHAN */
 /* ================================================== */
 
-function aktifkanFiturTambahan() { // Mengaktifkan Ikuti, pencarian, sidebar, dan keyboard
-    document.addEventListener("click", (e) => { // Satu pendengar klik untuk seluruh halaman; hemat dan mencakup elemen baru
-        const tombol = e.target.closest(".follow-button"); // Mencari tombol Ikuti dari elemen yang diklik
-        if (!tombol) return; // Jika yang diklik bukan tombol Ikuti, berhenti
-        const pengguna = wajibLogin(terjemah("loginIkut")); // Mengikuti hanya untuk pengguna yang masuk
-        if (!pengguna) return; // Berhenti jika belum masuk
-        const mengikuti = tombol.classList.toggle("following"); // Membalik status mengikuti
-        tombol.textContent = terjemah(mengikuti ? "mengikuti" : "ikuti"); // Mengubah tulisan sesuai status
-        ubahInteraksi(pengguna, "ikut", tombol.parentElement.querySelector("strong").textContent, mengikuti); // Menyimpan nama kreator yang diikuti
-    }); // Menutup pendengar klik
+function aktifkanFiturTambahan() { // Fungsi: mengaktifkan Ikuti, pencarian, sidebar, dan keyboard
+    document.addEventListener("click", (e) => { // Fungsi: satu pendengar klik untuk seluruh halaman. Alasan: hemat dan mencakup elemen baru
+        const tombol = e.target.closest(".follow-button"); // Fungsi: mencari tombol Ikuti dari elemen yang diklik
+        if (!tombol) return; // Fungsi: berhenti jika yang diklik bukan tombol Ikuti
+        const pengguna = wajibLogin(terjemah("loginIkut")); // Fungsi: Ikuti hanya untuk pengguna yang masuk
+        if (!pengguna) return; // Fungsi: berhenti jika belum masuk
+        const mengikuti = tombol.classList.toggle("following"); // Fungsi: membalik status mengikuti
+        tombol.textContent = terjemah(mengikuti ? "mengikuti" : "ikuti"); // Fungsi: mengubah tulisan sesuai status
+        ubahInteraksi(pengguna, "ikut", tombol.parentElement.querySelector("strong").textContent, mengikuti); // Fungsi: menyimpan nama kreator yang diikuti
+    });
 
-    const kolomCari = document.getElementById("searchVideo"); // Mengambil kolom pencarian lewat id
-    if (kolomCari) { // Jika kolom ada
-        kolomCari.addEventListener("input", terapkanFilter); // Setiap pengguna mengetik, filter gabungan (pencarian + tab) dijalankan ulang
-    } // Menutup if kolomCari
+    const kolomCari = document.getElementById("searchVideo"); // Fungsi: mengambil kolom pencarian lewat id
+    if (kolomCari) kolomCari.addEventListener("input", terapkanFilter); // Fungsi: setiap pengguna mengetik, filter (pencarian + tab) dijalankan ulang
 
-    const tombolSidebar = document.querySelector(".sidebar-toggle"); // Mengambil tombol sidebar
-    if (tombolSidebar) { // Jika tombol ada
-        tombolSidebar.addEventListener("click", () => document.body.classList.toggle("sidebar-kecil")); // Klik menambah/menghapus class yang mengecilkan sidebar lewat CSS
-    } // Menutup if tombolSidebar
+    const tombolSidebar = document.querySelector(".sidebar-toggle"); // Fungsi: mengambil tombol sidebar
+    if (tombolSidebar) tombolSidebar.addEventListener("click", () => document.body.classList.toggle("sidebar-kecil")); // Fungsi: klik menambah/menghapus class sidebar-kecil. Alasan: CSS yang mengecilkan sidebar
 
-    document.addEventListener("keydown", (e) => { // Mendengarkan tombol keyboard
-        if (e.target.tagName === "INPUT" && e.target.type !== "range") return; // Abaikan saat mengetik di kolom input agar panah/huruf M tidak mengganggu
-        if (e.key === "ArrowDown") { e.preventDefault(); scrollVideo(1); } // Panah bawah = video berikutnya; preventDefault mencegah guliran bawaan browser
-        if (e.key === "ArrowUp") { e.preventDefault(); scrollVideo(-1); } // Panah atas = video sebelumnya
-        if (e.key === "m" || e.key === "M") { // Tombol M = mute, seperti TikTok
-            const tombol = postinganAktif && postinganAktif.querySelector(".sound-button"); // Mengambil tombol suara video aktif
-            if (tombol) toggleSuara(tombol); // Jika ada, ubah suara
-        } // Menutup if tombol M
-    }); // Menutup pendengar keyboard
+    document.addEventListener("keydown", (e) => {
+        if (e.target.tagName === "INPUT" && e.target.type !== "range") return; // Fungsi: abaikan saat mengetik di kolom input. Alasan: agar panah dan huruf M tidak mengganggu
+        if (e.key === "ArrowDown") { e.preventDefault(); scrollVideo(1); } // Fungsi: panah bawah = video berikutnya. Alasan: preventDefault mencegah guliran bawaan browser
+        if (e.key === "ArrowUp") { e.preventDefault(); scrollVideo(-1); } // Fungsi: panah atas = video sebelumnya
+        if (e.key === "m" || e.key === "M") { // Fungsi: tombol M = mute. Alasan: seperti TikTok
+            const tombol = postinganAktif && postinganAktif.querySelector(".sound-button");
+            if (tombol) toggleSuara(tombol);
+        }
+    });
 
-    const nyalakanSuara = () => { // Fungsi menyalakan suara setelah pengguna berinteraksi; browser melarang suara otomatis sebelum ada interaksi
-        const video = ambilVideo(postinganAktif); // Mengambil video aktif
-        if (video && inginSuara) video.muted = false; // Menyalakan suara jika pengguna menginginkannya
-    }; // Menutup fungsi nyalakanSuara
-    ["pointerdown", "keydown", "touchend"].forEach(k => // Kejadian yang dihitung browser sebagai interaksi pengguna
-        document.addEventListener(k, nyalakanSuara, { once: true }) // once: true membuat fungsi hanya berjalan sekali
-    ); // Menutup perulangan
-} // Menutup fungsi aktifkanFiturTambahan
+    const nyalakanSuara = () => { // Fungsi: menyalakan suara setelah pengguna berinteraksi. Alasan: browser melarang suara otomatis sebelum ada interaksi
+        const video = ambilVideo(postinganAktif);
+        if (video && inginSuara) video.muted = false;
+    };
+    ["pointerdown", "keydown", "touchend"].forEach(k => document.addEventListener(k, nyalakanSuara, { once: true })); // Fungsi: kejadian yang dihitung browser sebagai interaksi. Alasan: once: true membuatnya hanya berjalan sekali
+}
 
 /* ================================================== */
 /* BAGIAN 9B: FITUR KOMENTAR */
 /* ================================================== */
 
-const kunciKomentar = "toktok_komentar"; // Nama penyimpanan di browser; agar komentar tidak hilang saat halaman dimuat ulang
-const panelKomentar = document.getElementById("commentPanel"); // Mengambil panel komentar; bernilai null jika halaman tidak memilikinya
-const daftarKomentar = document.getElementById("commentList"); // Mengambil tempat daftar komentar
-const kolomKomentar = document.getElementById("commentInput"); // Mengambil kolom ketik komentar
-let komentarData = {}; // Menyimpan komentar semua video dengan kunci id postingan, misalnya video-1
-let postKomentarAktif = null; // Menyimpan video yang komentarnya sedang dibuka
+const kunciKomentar = "toktok_komentar"; // Fungsi: nama penyimpanan di browser. Alasan: agar komentar tidak hilang saat halaman dimuat ulang
+const panelKomentar = document.getElementById("commentPanel"); // Fungsi: mengambil panel komentar. Alasan: null jika halaman tidak memilikinya
+const daftarKomentar = document.getElementById("commentList"); // Fungsi: tempat daftar komentar
+const kolomKomentar = document.getElementById("commentInput"); // Fungsi: kolom ketik komentar
+let komentarData = {}; // Fungsi: komentar semua video dengan kunci id postingan
+let postKomentarAktif = null; // Fungsi: video yang komentarnya sedang dibuka
 
-function simpanKomentar() { // Menyimpan komentar ke browser
-    try { // try-catch agar website tidak error jika penyimpanan diblokir
-        localStorage.setItem(kunciKomentar, JSON.stringify(komentarData)); // localStorage hanya bisa menyimpan teks, jadi data diubah ke JSON
-    } catch (e) { // Jika gagal menyimpan
-        console.warn("Komentar tidak bisa disimpan:", e); // Cukup beri peringatan di Console; komentar tetap tampil selama halaman terbuka
-    } // Menutup try-catch
-} // Menutup fungsi simpanKomentar
+function simpanKomentar() { // Fungsi: menyimpan komentar ke browser
+    try { // Fungsi: mencoba menjalankan blok ini. Alasan: try-catch agar website tidak error jika penyimpanan diblokir atau data rusak
+        localStorage.setItem(kunciKomentar, JSON.stringify(komentarData)); // Fungsi: localStorage hanya bisa menyimpan teks. Alasan: data diubah ke JSON dulu
+    } catch (e) { // Fungsi: dijalankan jika blok try gagal. Alasan: halaman tetap berjalan
+        console.warn("Komentar tidak bisa disimpan:", e); // Fungsi: cukup beri peringatan di Console. Alasan: komentar tetap tampil selama halaman terbuka
+    }
+}
 
-function muatKomentar() { // Memuat komentar dari browser; setiap video dimulai dengan 0 komentar
-    try { // Melindungi dari data rusak atau penyimpanan diblokir
-        const tersimpan = localStorage.getItem(kunciKomentar); // Mengambil data tersimpan
-        if (tersimpan) komentarData = JSON.parse(tersimpan) || {}; // Mengubah teks JSON kembali menjadi objek
-    } catch (e) { // Jika gagal membaca
-        komentarData = {}; // Mulai dari kosong agar halaman tetap jalan
-    } // Menutup try-catch
+function muatKomentar() { // Fungsi: memuat komentar dari browser. Alasan: setiap video dimulai dengan 0 komentar
+    try { // Fungsi: mencoba menjalankan blok ini. Alasan: try-catch agar website tidak error jika penyimpanan diblokir atau data rusak
+        const tersimpan = localStorage.getItem(kunciKomentar); // Fungsi: mengambil data tersimpan
+        if (tersimpan) komentarData = JSON.parse(tersimpan) || {}; // Fungsi: mengubah teks JSON kembali menjadi objek
+    } catch (e) { // Fungsi: dijalankan jika blok try gagal. Alasan: halaman tetap berjalan
+        komentarData = {}; // Fungsi: mulai dari kosong. Alasan: agar halaman tetap jalan
+    }
 
-    Object.keys(komentarData).forEach(id => { // Membersihkan komentar contoh lama yang pernah tersimpan di browser
-        komentarData[id] = (komentarData[id] || []).filter(k => String(k.id).indexOf("-awal-") === -1); // Komentar contoh dulu berid "...-awal-N"; komentar buatan pengguna tidak ikut terhapus
-    }); // Menutup perulangan pembersihan
+    Object.keys(komentarData).forEach(id => { // Fungsi: membersihkan komentar contoh lama di browser
+        komentarData[id] = (komentarData[id] || []).filter(k => String(k.id).indexOf("-awal-") === -1); // Fungsi: membuang komentar berid -awal-. Alasan: komentar buatan pengguna tidak ikut terhapus
+    });
 
-    document.querySelectorAll(".video-post").forEach(post => { // Memeriksa setiap video
-        if (!komentarData[post.id]) komentarData[post.id] = []; // Video yang belum punya data dimulai dengan daftar kosong (0 komentar)
-    }); // Menutup perulangan
-    simpanKomentar(); // Menyimpan hasil pembersihan agar komentar contoh lama tidak muncul lagi
-} // Menutup fungsi muatKomentar
+    document.querySelectorAll(".video-post").forEach(post => {
+        if (!komentarData[post.id]) komentarData[post.id] = []; // Fungsi: video yang belum punya data dimulai dari daftar kosong (0 komentar)
+    });
+    simpanKomentar();
+}
 
-function formatWaktuKomentar(waktu) { // Mengubah waktu kirim menjadi tulisan seperti 5 menit lalu (sesuai bahasa aktif)
-    const selisih = Math.floor((Date.now() - waktu) / 60000); // Menghitung selisih dalam menit
-    if (selisih < 1) return terjemah("baruSaja"); // Kurang dari satu menit
-    if (selisih < 60) return terjemah("menitLalu", selisih); // Kurang dari satu jam
-    if (selisih < 1440) return terjemah("jamLalu", Math.floor(selisih / 60)); // Kurang dari satu hari (1440 menit)
-    return terjemah("hariLalu", Math.floor(selisih / 1440)); // Selebihnya dalam hari
-} // Menutup fungsi formatWaktuKomentar
+function formatWaktuKomentar(waktu) { // Fungsi: mengubah waktu kirim menjadi tulisan seperti 5 menit lalu
+    const selisih = Math.floor((Date.now() - waktu) / 60000); // Fungsi: selisih waktu dalam menit
+    if (selisih < 1) return terjemah("baruSaja"); // Fungsi: kurang dari satu menit
+    if (selisih < 60) return terjemah("menitLalu", selisih); // Fungsi: kurang dari satu jam
+    if (selisih < 1440) return terjemah("jamLalu", Math.floor(selisih / 60)); // Fungsi: kurang dari satu hari (1440 menit)
+    return terjemah("hariLalu", Math.floor(selisih / 1440)); // Fungsi: selebihnya dalam hari
+}
 
-function perbaruiJumlahKomentar(post) { // Menyamakan angka komentar pada tombol dan judul panel
-    const jumlah = (komentarData[post.id] || []).length; // Menghitung jumlah komentar video
-    post.querySelector(".comment-button .action-count").textContent = jumlah; // Menampilkan angka pada tombol komentar
-    if (postKomentarAktif === post) { // Jika panel sedang menampilkan video ini
-        document.getElementById("commentTitle").textContent = terjemah("komentar") + " (" + jumlah + ")"; // Memperbarui judul panel
-    } // Menutup if
-} // Menutup fungsi perbaruiJumlahKomentar
+function perbaruiJumlahKomentar(post) { // Fungsi: menyamakan angka komentar pada tombol dan judul panel
+    const jumlah = (komentarData[post.id] || []).length; // Fungsi: menghitung jumlah komentar video
+    post.querySelector(".comment-button .action-count").textContent = jumlah; // Fungsi: menampilkan angka pada tombol komentar
+    if (postKomentarAktif === post) { // Fungsi: jika panel menampilkan video ini, perbarui judulnya
+        document.getElementById("commentTitle").textContent = terjemah("komentar") + " (" + jumlah + ")";
+    }
+}
 
-function buatElemenKomentar(k) { // Membuat tampilan satu komentar
-    const item = document.createElement("div"); // Membuat wadah komentar
-    item.className = "comment-item"; // Memberi class agar dikenali CSS
-    item.dataset.id = k.id; // Menyimpan id komentar agar klik suka/hapus tahu komentar mana
+function buatElemenKomentar(k) { // Fungsi: membuat tampilan satu komentar. Alasan: textContent (bukan innerHTML) agar kode berbahaya yang diketik pengguna tidak dijalankan
+    const item = document.createElement("div"); // Fungsi: wadah satu komentar
+    item.className = "comment-item";
+    item.dataset.id = k.id; // Fungsi: menyimpan id komentar. Alasan: agar klik suka/hapus tahu komentar mana
 
-    const avatar = document.createElement("div"); // Membuat lingkaran inisial
-    avatar.className = "comment-avatar"; // Class untuk CSS
-    avatar.textContent = k.nama.charAt(1).toUpperCase(); // Huruf pertama setelah @ sebagai inisial
-    item.appendChild(avatar); // Memasukkan avatar ke komentar
+    const avatar = document.createElement("div"); // Fungsi: lingkaran inisial pengirim
+    avatar.className = "comment-avatar";
+    avatar.textContent = k.nama.charAt(1).toUpperCase(); // Fungsi: huruf pertama setelah @ sebagai inisial
+    item.appendChild(avatar);
 
-    const isi = document.createElement("div"); // Membuat wadah nama, teks, dan keterangan
-    isi.className = "comment-body"; // Class untuk CSS
+    const isi = document.createElement("div"); // Fungsi: wadah nama, teks, dan keterangan
+    isi.className = "comment-body";
 
-    const nama = document.createElement("span"); // Membuat nama pengirim
-    nama.className = "comment-name"; // Class untuk CSS
-    nama.textContent = k.nama; // textContent (bukan innerHTML) agar kode berbahaya yang diketik pengguna tidak dijalankan
-    isi.appendChild(nama); // Memasukkan nama
+    const nama = document.createElement("span"); // Fungsi: nama pengirim
+    nama.className = "comment-name";
+    nama.textContent = k.nama;
+    isi.appendChild(nama);
 
-    const teks = document.createElement("p"); // Membuat isi komentar
-    teks.className = "comment-text"; // Class untuk CSS
-    teks.textContent = k.teks; // Aman dari penyisipan kode, alasan sama seperti di atas
-    isi.appendChild(teks); // Memasukkan teks
+    const teks = document.createElement("p"); // Fungsi: isi komentar
+    teks.className = "comment-text";
+    teks.textContent = k.teks;
+    isi.appendChild(teks);
 
-    const meta = document.createElement("div"); // Membuat baris waktu dan hapus
-    meta.className = "comment-meta"; // Class untuk CSS
-    const waktu = document.createElement("span"); // Membuat tulisan waktu
-    waktu.textContent = formatWaktuKomentar(k.waktu); // Mengisi waktu relatif
-    meta.appendChild(waktu); // Memasukkan waktu
-    if (k.milikSaya) { // Tombol hapus hanya untuk komentar milik pengguna
-        const hapus = document.createElement("button"); // Membuat tombol hapus
-        hapus.className = "comment-delete"; // Class untuk CSS dan penanda klik
-        hapus.type = "button"; // Mencegah perilaku submit
-        hapus.textContent = terjemah("hapus"); // Tulisan tombol
-        meta.appendChild(hapus); // Memasukkan tombol hapus
-    } // Menutup if milikSaya
-    isi.appendChild(meta); // Memasukkan baris keterangan
-    item.appendChild(isi); // Memasukkan isi ke komentar
+    const meta = document.createElement("div"); // Fungsi: baris waktu dan tombol hapus
+    meta.className = "comment-meta";
+    const waktu = document.createElement("span");
+    waktu.textContent = formatWaktuKomentar(k.waktu);
+    meta.appendChild(waktu);
+    if (k.milikSaya) { // Fungsi: tombol hapus hanya untuk komentar milik pengguna
+        const hapus = document.createElement("button");
+        hapus.className = "comment-delete";
+        hapus.type = "button";
+        hapus.textContent = terjemah("hapus");
+        meta.appendChild(hapus);
+    }
+    isi.appendChild(meta);
+    item.appendChild(isi);
 
-    const suka = document.createElement("button"); // Membuat tombol suka komentar
-    suka.className = "comment-like" + (k.disukai ? " liked" : ""); // Menambah class liked jika sudah disukai
-    suka.type = "button"; // Mencegah perilaku submit
-    suka.setAttribute("aria-label", "Sukai komentar"); // Label untuk pembaca layar
-    const ikon = document.createElement("i"); // Membuat ikon hati
-    ikon.className = "fa-solid fa-heart"; // Ikon hati Font Awesome
-    const angka = document.createElement("span"); // Membuat angka suka
-    angka.textContent = k.suka; // Mengisi jumlah suka
-    suka.appendChild(ikon); // Memasukkan ikon
-    suka.appendChild(angka); // Memasukkan angka
-    item.appendChild(suka); // Memasukkan tombol suka ke komentar
+    const suka = document.createElement("button"); // Fungsi: tombol suka pada komentar
+    suka.className = "comment-like" + (k.disukai ? " liked" : ""); // Fungsi: tambah class liked jika sudah disukai
+    suka.type = "button";
+    suka.setAttribute("aria-label", "Sukai komentar");
+    const ikon = document.createElement("i");
+    ikon.className = "fa-solid fa-heart";
+    const angka = document.createElement("span");
+    angka.textContent = k.suka;
+    suka.appendChild(ikon);
+    suka.appendChild(angka);
+    item.appendChild(suka);
 
-    return item; // Mengembalikan komentar yang sudah jadi
-} // Menutup fungsi buatElemenKomentar
+    return item;
+}
 
-function tampilkanKomentar() { // Menggambar ulang seluruh daftar komentar video aktif
-    daftarKomentar.textContent = ""; // Mengosongkan daftar; cara aman menghapus semua isi
-    const daftar = komentarData[postKomentarAktif.id] || []; // Mengambil komentar video aktif
-    if (daftar.length === 0) { // Jika belum ada komentar
-        const kosong = document.createElement("p"); // Membuat tulisan pengganti
-        kosong.className = "comment-empty"; // Class untuk CSS
-        kosong.textContent = terjemah("belumKomentar"); // Ajakan menulis komentar
-        daftarKomentar.appendChild(kosong); // Menampilkannya
-    } else { // Jika ada komentar
-        daftar.forEach(k => daftarKomentar.appendChild(buatElemenKomentar(k))); // Membuat dan menampilkan tiap komentar
-    } // Menutup if-else
-} // Menutup fungsi tampilkanKomentar
+function tampilkanKomentar() { // Fungsi: menggambar ulang seluruh daftar komentar video aktif
+    daftarKomentar.textContent = ""; // Fungsi: mengosongkan daftar. Alasan: cara aman menghapus semua isi
+    const daftar = komentarData[postKomentarAktif.id] || [];
+    if (daftar.length === 0) { // Fungsi: jika belum ada komentar, tampilkan ajakan menulis
+        const kosong = document.createElement("p");
+        kosong.className = "comment-empty";
+        kosong.textContent = terjemah("belumKomentar");
+        daftarKomentar.appendChild(kosong);
+    } else {
+        daftar.forEach(k => daftarKomentar.appendChild(buatElemenKomentar(k)));
+    }
+}
 
-function bukaKomentar(post) { // Membuka panel komentar untuk satu video
-    postKomentarAktif = post; // Mencatat video yang dipilih
-    tampilkanKomentar(); // Mengisi daftar komentar
-    perbaruiJumlahKomentar(post); // Memperbarui judul panel
-    panelKomentar.classList.add("terbuka"); // Memunculkan panel (animasi diatur CSS)
-    panelKomentar.setAttribute("aria-hidden", "false"); // Memberi tahu pembaca layar bahwa panel terlihat
-    setTimeout(() => kolomKomentar.focus(), 300); // Memfokuskan kolom ketik setelah animasi selesai (0,3 detik)
-} // Menutup fungsi bukaKomentar
+function bukaKomentar(post) { // Fungsi: membuka panel komentar untuk satu video
+    postKomentarAktif = post;
+    tampilkanKomentar();
+    perbaruiJumlahKomentar(post);
+    panelKomentar.classList.add("terbuka"); // Fungsi: memunculkan panel. Alasan: animasi diatur CSS
+    panelKomentar.setAttribute("aria-hidden", "false"); // Fungsi: memberi tahu pembaca layar bahwa panel terlihat
+    setTimeout(() => kolomKomentar.focus(), 300); // Fungsi: memfokuskan kolom ketik setelah animasi selesai (0,3 detik)
+}
 
-function tutupKomentar() { // Menutup panel komentar
-    panelKomentar.classList.remove("terbuka"); // Menyembunyikan panel
-    panelKomentar.setAttribute("aria-hidden", "true"); // Memberi tahu pembaca layar bahwa panel tersembunyi
-    postKomentarAktif = null; // Tidak ada video yang komentarnya dibuka
-} // Menutup fungsi tutupKomentar
+function tutupKomentar() { // Fungsi: menutup panel komentar
+    panelKomentar.classList.remove("terbuka"); // Fungsi: menyembunyikan panel
+    panelKomentar.setAttribute("aria-hidden", "true"); // Fungsi: memberi tahu pembaca layar bahwa panel tersembunyi
+    postKomentarAktif = null; // Fungsi: tidak ada video yang komentarnya dibuka
+}
 
-function openComment(button) { // Dipanggil dari tombol komentar di HTML
-    if (!panelKomentar) return; // Berhenti jika halaman tidak memiliki panel
-    const post = button.closest(".video-post"); // Mencari video pemilik tombol
-    if (postKomentarAktif === post) tutupKomentar(); // Jika panelnya sudah terbuka untuk video ini, tutup (klik kedua = tutup)
-    else bukaKomentar(post); // Jika belum, buka
-} // Menutup fungsi openComment
+function openComment(button) { // Fungsi: dipanggil dari tombol komentar di HTML
+    if (!panelKomentar) return; // Fungsi: berhenti jika panel tidak ada di halaman ini
+    const post = button.closest(".video-post");
+    if (postKomentarAktif === post) tutupKomentar(); // Fungsi: jika panel sudah terbuka untuk video ini, tutup. Alasan: klik kedua = tutup
+    else bukaKomentar(post);
+}
 
-function kirimKomentar() { // Mengirim komentar baru
-    const teks = kolomKomentar.value.trim(); // Mengambil isi dan membuang spasi di pinggir
-    if (!teks || !postKomentarAktif) return; // Komentar kosong tidak dikirim
-    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Mengambil pengguna yang sedang masuk (fungsi dari auth.js)
-    if (!pengguna) { // Jika belum masuk
-        tampilkanToast(terjemah("loginKomentar")); // Memberi tahu alasan komentar tidak terkirim
-        return; // Komentar tidak dikirim
-    } // Menutup if belum masuk
+function kirimKomentar() { // Fungsi: mengirim komentar baru
+    const teks = kolomKomentar.value.trim(); // Fungsi: mengambil isi dan membuang spasi di pinggir
+    if (!teks || !postKomentarAktif) return; // Fungsi: komentar kosong tidak dikirim
+    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Fungsi: mengambil pengguna yang masuk. Alasan: penggunaAktif dari auth.js; typeof mencegah error jika auth.js tidak termuat
+    if (!pengguna) {
+        tampilkanToast(terjemah("loginKomentar")); // Fungsi: memberi tahu alasan komentar tidak terkirim
+        return;
+    }
 
-    const id = postKomentarAktif.id; // Mengambil id video aktif
-    komentarData[id].unshift({ // unshift menaruh komentar baru di paling atas
-        id: id + "-" + Date.now(), // Id unik dari waktu kirim
-        nama: "@" + pengguna, // Memakai nama akun yang sedang masuk
-        teks: teks, // Isi komentar
-        waktu: Date.now(), // Waktu kirim
-        suka: 0, // Awalnya belum ada yang suka
-        disukai: false, // Belum disukai
-        milikSaya: true // Milik pengguna, jadi bisa dihapus
-    }); // Menutup objek komentar
+    const id = postKomentarAktif.id;
+    komentarData[id].unshift({ // Fungsi: unshift menaruh komentar baru di paling atas
+        id: id + "-" + Date.now(), // Fungsi: id unik dari waktu kirim
+        nama: "@" + pengguna, // Fungsi: memakai nama akun yang sedang masuk
+        teks: teks,
+        waktu: Date.now(),
+        suka: 0,
+        disukai: false,
+        milikSaya: true // Fungsi: penanda milik pengguna. Alasan: agar bisa dihapus
+    });
 
-    kolomKomentar.value = ""; // Mengosongkan kolom ketik
-    simpanKomentar(); // Menyimpan ke browser
-    tampilkanKomentar(); // Menggambar ulang daftar
-    perbaruiJumlahKomentar(postKomentarAktif); // Memperbarui angka komentar
-    daftarKomentar.scrollTop = 0; // Menggulir ke atas agar komentar baru langsung terlihat
-} // Menutup fungsi kirimKomentar
+    kolomKomentar.value = ""; // Fungsi: mengosongkan kolom ketik
+    simpanKomentar();
+    tampilkanKomentar();
+    perbaruiJumlahKomentar(postKomentarAktif);
+    daftarKomentar.scrollTop = 0; // Fungsi: menggulir ke atas. Alasan: agar komentar baru langsung terlihat
+}
 
-function siapkanKomentar() { // Memasang semua pendengar kejadian fitur komentar
-    if (!panelKomentar) return; // Berhenti jika panel tidak ada di halaman ini
+function siapkanKomentar() { // Fungsi: memasang semua pendengar kejadian fitur komentar
+    if (!panelKomentar) return; // Fungsi: berhenti jika panel tidak ada di halaman ini
 
-    muatKomentar(); // Memuat komentar tersimpan atau contoh
-    document.querySelectorAll(".video-post").forEach(perbaruiJumlahKomentar); // Menyamakan angka komentar di semua tombol
+    muatKomentar(); // Fungsi: memuat komentar tersimpan
+    document.querySelectorAll(".video-post").forEach(perbaruiJumlahKomentar); // Fungsi: menyamakan angka komentar di semua tombol
 
-    document.getElementById("commentClose").addEventListener("click", tutupKomentar); // Tombol X menutup panel
-    document.getElementById("commentSend").addEventListener("click", kirimKomentar); // Tombol kirim mengirim komentar
+    document.getElementById("commentClose").addEventListener("click", tutupKomentar); // Fungsi: tombol X menutup panel
+    document.getElementById("commentSend").addEventListener("click", kirimKomentar); // Fungsi: tombol kirim mengirim komentar
 
-    kolomKomentar.addEventListener("keydown", (e) => { // Mendengarkan tombol di kolom ketik
-        if (e.key === "Enter") kirimKomentar(); // Enter = kirim, seperti kebiasaan di aplikasi chat
-    }); // Menutup pendengar keydown
+    kolomKomentar.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") kirimKomentar(); // Fungsi: Enter = kirim. Alasan: kebiasaan di aplikasi chat
+    });
 
-    document.addEventListener("keydown", (e) => { // Mendengarkan tombol di seluruh halaman
-        if (e.key === "Escape" && postKomentarAktif) tutupKomentar(); // Esc menutup panel jika sedang terbuka
-    }); // Menutup pendengar Escape
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && postKomentarAktif) tutupKomentar(); // Fungsi: Esc menutup panel jika sedang terbuka
+    });
 
-    daftarKomentar.addEventListener("click", (e) => { // Satu pendengar klik untuk seluruh daftar; hemat dan mencakup komentar baru
-        const item = e.target.closest(".comment-item"); // Mencari komentar yang diklik
-        if (!item) return; // Jika klik di luar komentar, berhenti
-        const daftar = komentarData[postKomentarAktif.id]; // Mengambil komentar video aktif
-        const indeks = daftar.findIndex(k => k.id === item.dataset.id); // Mencari posisi komentar berdasarkan id
-        if (indeks === -1) return; // Jika tidak ditemukan, berhenti
+    daftarKomentar.addEventListener("click", (e) => { // Fungsi: satu pendengar klik untuk seluruh daftar. Alasan: hemat dan mencakup komentar baru
+        const item = e.target.closest(".comment-item"); // Fungsi: mencari komentar yang diklik
+        if (!item) return;
+        const daftar = komentarData[postKomentarAktif.id];
+        const indeks = daftar.findIndex(k => k.id === item.dataset.id); // Fungsi: mencari posisi komentar berdasarkan id
+        if (indeks === -1) return;
 
-        if (e.target.closest(".comment-like")) { // Jika yang diklik tombol suka
-            const k = daftar[indeks]; // Mengambil komentarnya
-            k.disukai = !k.disukai; // Membalik status suka
-            k.suka += k.disukai ? 1 : -1; // Menambah atau mengurangi jumlah suka
-        } else if (e.target.closest(".comment-delete")) { // Jika yang diklik tombol hapus
-            daftar.splice(indeks, 1); // Menghapus komentar dari daftar
-            perbaruiJumlahKomentar(postKomentarAktif); // Memperbarui angka komentar
-        } else { // Jika yang diklik bagian lain
-            return; // Tidak ada yang dilakukan
-        } // Menutup if-else
-        simpanKomentar(); // Menyimpan perubahan
-        tampilkanKomentar(); // Menggambar ulang daftar
-    }); // Menutup pendengar klik daftar
-} // Menutup fungsi siapkanKomentar
+        if (e.target.closest(".comment-like")) { // Fungsi: jika yang diklik tombol suka, balik statusnya dan ubah jumlahnya
+            const k = daftar[indeks];
+            k.disukai = !k.disukai;
+            k.suka += k.disukai ? 1 : -1;
+        } else if (e.target.closest(".comment-delete")) { // Fungsi: jika yang diklik tombol hapus, hapus dari daftar
+            daftar.splice(indeks, 1);
+            perbaruiJumlahKomentar(postKomentarAktif);
+        } else {
+            return;
+        }
+        simpanKomentar();
+        tampilkanKomentar();
+    });
+}
 
 /* ================================================== */
 /* BAGIAN 9C: MEMULIHKAN INTERAKSI DAN LOMPAT KE VIDEO */
 /* ================================================== */
 
-function pulihkanInteraksi() { // Menampilkan kembali Like, Simpan, dan Ikuti milik pengguna yang masuk
-    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Mengambil pengguna yang masuk
-    if (!pengguna) return; // Jika belum masuk, tidak ada yang dipulihkan
-    const data = ambilInteraksi(pengguna); // Mengambil interaksi tersimpan
+function pulihkanInteraksi() { // Fungsi: menampilkan kembali Like, Simpan, dan Ikuti milik pengguna yang masuk. Alasan: data tersimpan, tampilan harus disamakan setelah dimuat ulang
+    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Fungsi: mengambil pengguna yang masuk. Alasan: penggunaAktif dari auth.js; typeof mencegah error jika auth.js tidak termuat
+    if (!pengguna) return; // Fungsi: berhenti jika belum masuk
+    const data = ambilInteraksi(pengguna); // Fungsi: mengambil interaksi tersimpan (fungsi dari auth.js)
 
-    document.querySelectorAll(".video-post").forEach(post => { // Memeriksa setiap video
-        if (data.suka.includes(post.id)) { // Jika video ini pernah disukai
-            const tombol = post.querySelector(".like-button"); // Mengambil tombol Like
-            tombol.classList.add("liked"); // Menandai sudah disukai (warna merah muda)
-            ubahAngka(tombol.querySelector(".action-count"), 1); // Menambah satu agar angka sesuai dengan Like pengguna
-        } // Menutup if suka
-        if (data.simpan.includes(post.id)) { // Jika video ini pernah disimpan
-            const tombol = post.querySelector(".save-button"); // Mengambil tombol Simpan
-            tombol.classList.add("saved"); // Menandai sudah disimpan
-            ubahAngka(tombol.querySelector(".action-count"), 1); // Menambah satu agar angka sesuai
-        } // Menutup if simpan
-        const tombolIkut = post.querySelector(".follow-button"); // Mengambil tombol Ikuti
-        if (tombolIkut && data.ikut.includes(post.querySelector(".creator-row strong").textContent)) { // Jika tombol ada (video milik sendiri tidak punya) dan kreatornya sudah diikuti
-            tombolIkut.classList.add("following"); // Mengubah warna tombol
-            tombolIkut.textContent = terjemah("mengikuti"); // Mengubah tulisan tombol
-        } // Menutup if ikut
-    }); // Menutup perulangan
-} // Menutup fungsi pulihkanInteraksi
+    document.querySelectorAll(".video-post").forEach(post => {
+        if (data.suka.includes(post.id)) { // Fungsi: jika video ini pernah disukai, warnai tombol dan tambah angka
+            const tombol = post.querySelector(".like-button");
+            tombol.classList.add("liked");
+            ubahAngka(tombol.querySelector(".action-count"), 1);
+        }
+        if (data.simpan.includes(post.id)) { // Fungsi: jika video ini pernah disimpan, warnai tombol dan tambah angka
+            const tombol = post.querySelector(".save-button");
+            tombol.classList.add("saved");
+            ubahAngka(tombol.querySelector(".action-count"), 1);
+        }
+        const tombolIkut = post.querySelector(".follow-button");
+        if (tombolIkut && data.ikut.includes(post.querySelector(".creator-row strong").textContent)) { // Fungsi: jika kreatornya sudah diikuti, ubah warna dan tulisan tombol. Alasan: video milik sendiri tidak punya tombol Ikuti
+            tombolIkut.classList.add("following");
+            tombolIkut.textContent = terjemah("mengikuti");
+        }
+    });
+}
 
-function bukaDariHash() { // Jika alamat berisi #video-2, langsung menggulir ke video tersebut
-    const id = location.hash.replace("#", ""); // Mengambil teks setelah tanda #
-    if (!/^video-u?\d+$/.test(id)) return; // Hanya menerima video-angka atau video-uAngka (video unggahan); mencegah isi hash sembarang
-    const post = document.getElementById(id); // Mencari video dengan id tersebut
-    if (post) post.scrollIntoView({ block: "start" }); // Menggulir langsung (tanpa animasi) ke video itu
-} // Menutup fungsi bukaDariHash
+function bukaDariHash() { // Fungsi: jika alamat berisi #video-2, langsung gulir ke video itu
+    const id = location.hash.replace("#", "");
+    if (!/^video-u?\d+$/.test(id)) return; // Fungsi: hanya menerima video-angka atau video-uAngka. Alasan: mencegah isi hash sembarang
+    const post = document.getElementById(id);
+    if (post) post.scrollIntoView({ block: "start" });
+}
 
 /* ================================================== */
 /* BAGIAN 9E: TAB SARAN DAN MENGIKUTI */
 /* ================================================== */
 
-let modeBeranda = "saran"; // Tab yang sedang aktif: saran (semua video) atau mengikuti (kreator yang diikuti)
-let pesanKosong = null; // Elemen tulisan saat tidak ada video yang tampil
+let modeBeranda = "saran"; // Fungsi: tab aktif. Alasan: saran = semua video, mengikuti = kreator yang diikuti
+let pesanKosong = null; // Fungsi: elemen tulisan saat tidak ada video yang tampil
 
-function terapkanFilter() { // Menentukan video mana yang tampil berdasarkan kata pencarian DAN tab aktif
-    const kolom = document.getElementById("searchVideo"); // Mengambil kolom pencarian
-    const kata = kolom ? kolom.value.trim().toLowerCase() : ""; // Kata pencarian; huruf kecil agar tidak peka huruf besar
-    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Mengambil pengguna yang masuk
-    const diikuti = pengguna ? ambilInteraksi(pengguna).ikut : []; // Daftar kreator yang diikuti; kosong jika belum masuk
-    let tampil = 0; // Menghitung video yang tampil
+function terapkanFilter() { // Fungsi: menentukan video yang tampil berdasarkan kata pencarian DAN tab aktif
+    const kolom = document.getElementById("searchVideo");
+    const kata = kolom ? kolom.value.trim().toLowerCase() : ""; // Fungsi: kata pencarian dalam huruf kecil. Alasan: agar tidak peka huruf besar
+    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Fungsi: mengambil pengguna yang masuk. Alasan: penggunaAktif dari auth.js; typeof mencegah error jika auth.js tidak termuat
+    const diikuti = pengguna ? ambilInteraksi(pengguna).ikut : []; // Fungsi: daftar kreator yang diikuti. Alasan: kosong jika belum masuk
+    let tampil = 0; // Fungsi: menghitung video yang tampil
 
-    document.querySelectorAll(".video-post").forEach(post => { // Memeriksa setiap video
-        const teks = post.querySelector(".video-description").textContent.toLowerCase(); // Teks kreator dan deskripsi
-        const kreator = post.querySelector(".creator-row strong").textContent; // Nama kreator video ini
-        const cocokCari = kata === "" || teks.includes(kata); // Cocok jika tidak ada kata atau teks memuat kata
-        const cocokTab = modeBeranda === "saran" || diikuti.includes(kreator); // Tab Saran menampilkan semua; tab Mengikuti hanya kreator yang diikuti
-        post.hidden = !(cocokCari && cocokTab); // Sembunyikan jika salah satu syarat tidak terpenuhi
-        if (!post.hidden) tampil++; // Menghitung yang tampil
-    }); // Menutup perulangan
+    document.querySelectorAll(".video-post").forEach(post => {
+        const teks = post.querySelector(".video-description").textContent.toLowerCase();
+        const kreator = post.querySelector(".creator-row strong").textContent;
+        const cocokCari = kata === "" || teks.includes(kata); // Fungsi: cocok jika tidak ada kata atau teks memuat kata
+        const cocokTab = modeBeranda === "saran" || diikuti.includes(kreator); // Fungsi: tab Saran menampilkan semua; tab Mengikuti hanya kreator yang diikuti
+        post.hidden = !(cocokCari && cocokTab); // Fungsi: sembunyikan jika salah satu syarat tidak terpenuhi
+        if (!post.hidden) tampil++;
+    });
 
-    hentikanVideoLain(null); // Menjeda semua video; video yang disembunyikan (display none) tetap bersuara jika tidak dijeda
-    postinganAktif = null; // Mengosongkan video aktif agar dipilih ulang oleh pengamat
-    wadahVideo.scrollTo({ top: 0 }); // Kembali ke atas
+    hentikanVideoLain(null); // Fungsi: menjeda semua video. Alasan: video yang disembunyikan tetap bersuara jika tidak dijeda
+    postinganAktif = null; // Fungsi: mengosongkan video aktif. Alasan: agar dipilih ulang oleh pengamat
+    wadahVideo.scrollTo({ top: 0 }); // Fungsi: kembali ke atas
 
-    if (pesanKosong) { // Jika elemen pesan sudah dibuat
-        pesanKosong.hidden = tampil > 0; // Pesan tampil hanya jika tidak ada video
-        pesanKosong.textContent = terjemah(modeBeranda === "mengikuti" && kata === "" ? "belumIkut" : "tidakCocok"); // Pesan sesuai penyebab kosong
-    } // Menutup if pesanKosong
-} // Menutup fungsi terapkanFilter
+    if (pesanKosong) {
+        pesanKosong.hidden = tampil > 0; // Fungsi: pesan tampil hanya jika tidak ada video
+        pesanKosong.textContent = terjemah(modeBeranda === "mengikuti" && kata === "" ? "belumIkut" : "tidakCocok"); // Fungsi: pesan sesuai penyebab kosong
+    }
+}
 
-function pindahTab(mode) { // Berpindah antara tab Saran dan Mengikuti
-    modeBeranda = mode; // Mencatat tab aktif
-    document.querySelectorAll(".sidebar-navigation .nav-link").forEach(link => { // Memperbarui tanda menu aktif
-        link.classList.toggle("active", link.dataset.tab === mode); // Hanya menu dengan data-tab yang cocok yang aktif
-    }); // Menutup perulangan
-    terapkanFilter(); // Menerapkan filter baru
-} // Menutup fungsi pindahTab
+function pindahTab(mode) { // Fungsi: berpindah antara tab Saran dan Mengikuti
+    modeBeranda = mode;
+    document.querySelectorAll(".sidebar-navigation .nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.tab === mode); // Fungsi: hanya menu dengan data-tab yang cocok yang aktif
+    });
+    terapkanFilter();
+}
 
-function siapkanMenuBeranda() { // Memasang klik pada menu Saran dan Mengikuti
-    const menuSaran = document.querySelector('.sidebar-navigation .nav-link[href="homepage.html"]'); // Mengambil menu Saran
-    const menuIkut = document.querySelector('.sidebar-navigation .nav-link[href="#mengikuti"]'); // Mengambil menu Mengikuti
-    if (!menuSaran || !menuIkut) return; // Berhenti jika menu tidak ada
+function siapkanMenuBeranda() { // Fungsi: memasang klik pada menu Saran dan Mengikuti
+    const menuSaran = document.querySelector('.sidebar-navigation .nav-link[href="homepage.html"]');
+    const menuIkut = document.querySelector('.sidebar-navigation .nav-link[href="#mengikuti"]');
+    if (!menuSaran || !menuIkut) return;
 
-    menuSaran.dataset.tab = "saran"; // Penanda tab agar pindahTab bisa menandai menu aktif
-    menuIkut.dataset.tab = "mengikuti"; // Penanda tab untuk Mengikuti
+    menuSaran.dataset.tab = "saran"; // Fungsi: penanda tab. Alasan: agar pindahTab bisa menandai menu aktif
+    menuIkut.dataset.tab = "mengikuti"; // Fungsi: penanda tab untuk Mengikuti
 
-    pesanKosong = document.createElement("div"); // Membuat tempat pesan saat video kosong
-    pesanKosong.className = "feed-empty"; // Class untuk CSS
-    pesanKosong.hidden = true; // Tersembunyi sampai dibutuhkan
-    document.querySelector(".main-content").appendChild(pesanKosong); // Menaruhnya di atas area video
+    pesanKosong = document.createElement("div"); // Fungsi: membuat tempat pesan saat video kosong
+    pesanKosong.className = "feed-empty";
+    pesanKosong.hidden = true; // Fungsi: tersembunyi sampai dibutuhkan
+    document.querySelector(".main-content").appendChild(pesanKosong); // Fungsi: menaruhnya di atas area video
 
-    menuSaran.addEventListener("click", (e) => { // Klik menu Saran
-        e.preventDefault(); // Mencegah memuat ulang halaman
-        pindahTab("saran"); // Menampilkan semua video
-    }); // Menutup pendengar Saran
+    menuSaran.addEventListener("click", (e) => { // Fungsi: klik menu Saran
+        e.preventDefault(); // Fungsi: mencegah perilaku bawaan tautan. Alasan: tidak memuat ulang atau melompat halaman
+        pindahTab("saran"); // Fungsi: menampilkan semua video
+    });
 
-    menuIkut.addEventListener("click", (e) => { // Klik menu Mengikuti
-        e.preventDefault(); // Mencegah lompat ke #mengikuti
-        if (!wajibLogin(terjemah("loginMengikuti"))) return; // Tab ini butuh login karena daftar ikut tersimpan per akun
-        pindahTab("mengikuti"); // Menampilkan video kreator yang diikuti
-    }); // Menutup pendengar Mengikuti
-} // Menutup fungsi siapkanMenuBeranda
+    menuIkut.addEventListener("click", (e) => { // Fungsi: klik menu Mengikuti
+        e.preventDefault(); // Fungsi: mencegah perilaku bawaan tautan. Alasan: tidak memuat ulang atau melompat halaman
+        if (!wajibLogin(terjemah("loginMengikuti"))) return; // Fungsi: tab ini butuh login. Alasan: daftar ikut tersimpan per akun
+        pindahTab("mengikuti"); // Fungsi: menampilkan video kreator yang diikuti
+    });
+}
 
 /* ================================================== */
 /* BAGIAN 9D: VIDEO UNGGAHAN PENGGUNA */
 /* ================================================== */
 
-function buatPostUnggahan(v, pengguna) { // Membuat satu postingan dari video yang diunggah; strukturnya sama dengan postingan di HTML
-    const post = document.createElement("article"); // Membuat elemen postingan
-    post.className = "video-post"; // Class yang sama agar CSS dan JS lain berlaku
-    post.id = "video-u" + v.id; // Id berawalan u agar tidak bentrok dengan video-1 sampai video-4
-    post.dataset.unggahan = "1"; // Penanda bahwa ini video unggahan
+function buatPostUnggahan(v, pengguna) { // Fungsi: membuat satu postingan dari video yang diunggah. Alasan: strukturnya sama dengan postingan di HTML agar semua fitur berlaku
+    const post = document.createElement("article");
+    post.className = "video-post";
+    post.id = "video-u" + v.id; // Fungsi: id berawalan u. Alasan: agar tidak bentrok dengan video-1 sampai video-10
+    post.dataset.unggahan = "1"; // Fungsi: penanda bahwa ini video unggahan
 
-    post.innerHTML = [ // Kerangka HTML tanpa data pengguna; data pengguna dimasukkan terpisah lewat textContent agar aman
-        '<div class="video-stage">', // Area tampil video
-        '<video class="feed-video" muted loop playsinline preload="metadata"></video>', // Video; sumbernya dipasang di bawah
-        '<div class="video-description">', // Info kreator
-        '<div class="creator-row">', // Baris kreator
-        '<img src="../assets/logo.png" alt="Foto kreator">', // Foto sementara
-        '<strong></strong>', // Nama kreator; diisi di bawah
-        '<button class="follow-button" type="button"></button>', // Tombol Ikuti; tulisannya diisi di bawah sesuai bahasa
-        '</div>', // Menutup baris kreator
-        '<p class="video-caption"></p>', // Deskripsi; diisi di bawah
-        '<p class="video-music"><i class="fa-solid fa-music"></i> <span></span></p>', // Info audio; teks diisi di bawah
-        '</div></div>', // Menutup video-description dan video-stage
-        '<div class="video-actions">', // Tombol kanan
-        '<button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button>', // Panah atas
-        '<button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button>', // Panah bawah
-        '<button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button>', // Like, mulai dari 0
-        '<button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button>', // Komentar, mulai dari 0
-        '<button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button>', // Simpan, mulai dari 0
-        '<button class="action-button share-button" type="button" onclick="shareVideo(this)" aria-label="Bagikan video"><i class="fa-solid fa-share"></i><span class="action-count">0</span></button>', // Bagikan, mulai dari 0
-        '</div>', // Menutup video-actions
-        '<div class="video-player-controls">', // Bar kontrol bawah
-        '<div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div>', // Penggeser progres
-        '<div class="player-bottom"><div class="player-left">', // Baris bawah dan kelompok kiri
-        '<button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button>', // Tombol play
-        '<span class="video-time">00:00 / 00:00</span>', // Waktu
-        '</div><div class="player-right">', // Menutup kiri, membuka kelompok kanan
-        '<button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button>', // Kecepatan
-        '<button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button>', // Subtitle
-        '<button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button>', // Suara
-        '<button class="player-button more-button" type="button" aria-label="Pengaturan lainnya"><i class="fa-solid fa-ellipsis"></i></button>', // Tiga titik
-        '</div></div></div>' // Menutup kanan, player-bottom, dan video-player-controls
-    ].join(""); // Menggabungkan semua potongan menjadi satu teks HTML
+    post.innerHTML = [ // Fungsi: kerangka HTML tanpa data pengguna. Alasan: data pengguna dimasukkan terpisah lewat textContent agar aman
+        '<div class="video-stage">',
+        '<video class="feed-video" muted loop playsinline preload="metadata"></video>',
+        '<div class="video-description">',
+        '<div class="creator-row">',
+        '<img src="../assets/logo.png" alt="Foto kreator">',
+        '<strong></strong>',
+        '<button class="follow-button" type="button"></button>',
+        '</div>',
+        '<p class="video-caption"></p>',
+        '<p class="video-music"><i class="fa-solid fa-music"></i> <span></span></p>',
+        '</div></div>',
+        '<div class="video-actions">',
+        '<button class="video-navigation previous-video" type="button" onclick="scrollVideo(-1)" aria-label="Video sebelumnya"><i class="fa-solid fa-chevron-up"></i></button>',
+        '<button class="video-navigation next-video" type="button" onclick="scrollVideo(1)" aria-label="Video berikutnya"><i class="fa-solid fa-chevron-down"></i></button>',
+        '<button class="action-button like-button" type="button" onclick="toggleLike(this)" aria-label="Sukai video"><i class="fa-solid fa-heart"></i><span class="action-count">0</span></button>',
+        '<button class="action-button comment-button" type="button" onclick="openComment(this)" aria-label="Komentar video"><i class="fa-solid fa-comment-dots"></i><span class="action-count">0</span></button>',
+        '<button class="action-button save-button" type="button" onclick="toggleSave(this)" aria-label="Simpan video"><i class="fa-solid fa-bookmark"></i><span class="action-count">0</span></button>',
+        '</div>',
+        '<div class="video-player-controls">',
+        '<div class="progress-container"><input class="video-progress" type="range" min="0" max="100" step="0.1" value="0" aria-label="Progres video"></div>',
+        '<div class="player-bottom"><div class="player-left">',
+        '<button class="player-button play-button" type="button" onclick="togglePlay(this)" aria-label="Putar atau jeda video"><i class="fa-solid fa-play"></i></button>',
+        '<span class="video-time">00:00 / 00:00</span>',
+        '</div><div class="player-right">',
+        '<button class="player-button speed-button" type="button" onclick="changeSpeed(this)">1.0x</button>',
+        '<button class="player-button caption-button" type="button" aria-label="Subtitle">CC</button>',
+        '<button class="player-button sound-button" type="button" onclick="toggleSuara(this)" aria-label="Aktifkan atau matikan suara"><i class="fa-solid fa-volume-xmark"></i></button>',
+        '</div></div></div>'
+    ].join(""); // Fungsi: menggabungkan semua potongan menjadi satu teks HTML
 
-    post.querySelector(".feed-video").src = URL.createObjectURL(v.blob); // Membuat alamat sementara dari berkas yang tersimpan di browser
-    post.querySelector(".creator-row strong").textContent = "@" + v.pemilik; // Nama kreator; textContent aman dari penyisipan kode
-    post.querySelector(".video-caption").textContent = v.caption || ""; // Deskripsi; kosong jika tidak diisi
-    post.querySelector(".video-music span").textContent = "Suara asli - " + v.pemilik; // Info audio
-    if (v.pemilik === pengguna) { // Video milik pengguna yang sedang masuk
-        post.querySelector(".follow-button").remove(); // Pengguna tidak perlu mengikuti dirinya sendiri
-    } else { // Video milik orang lain
-        post.querySelector(".follow-button").textContent = terjemah("ikuti"); // Tulisan tombol sesuai bahasa aktif
-    } // Menutup if-else
-    return post; // Mengembalikan postingan yang sudah jadi
-} // Menutup fungsi buatPostUnggahan
+    post.querySelector(".feed-video").src = URL.createObjectURL(v.blob); // Fungsi: membuat alamat sementara dari berkas yang tersimpan di browser
+    post.querySelector(".creator-row strong").textContent = "@" + v.pemilik; // Fungsi: nama kreator. Alasan: textContent aman dari penyisipan kode
+    post.querySelector(".video-caption").textContent = v.caption || ""; // Fungsi: deskripsi; kosong jika tidak diisi
+    post.querySelector(".video-music span").textContent = "Suara asli - " + v.pemilik; // Fungsi: info audio
+    if (v.pemilik === pengguna) { // Fungsi: video milik pengguna yang masuk. Alasan: tidak perlu mengikuti diri sendiri
+        post.querySelector(".follow-button").remove();
+    } else {
+        post.querySelector(".follow-button").textContent = terjemah("ikuti");
+    }
+    return post;
+}
 
-async function muatVideoUnggahan() { // Menaruh video unggahan di bagian paling atas beranda
-    if (!wadahVideo || typeof ambilSemuaVideo !== "function") return; // Berhenti jika bukan beranda atau penyimpanan tidak dimuat
-    const daftar = await ambilSemuaVideo(); // Mengambil semua video unggahan (terbaru di depan)
-    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Mengambil pengguna yang masuk
-    const post = daftar.filter(v => v.blob).map(v => buatPostUnggahan(v, pengguna)); // Membuat postingan; data tanpa berkas dilewati
-    wadahVideo.prepend(...post); // prepend menaruh semuanya di awal dengan urutan tetap
-} // Menutup fungsi muatVideoUnggahan
+async function muatVideoUnggahan() { // Fungsi: menaruh video unggahan di paling atas beranda. Alasan: async karena membaca dari penyimpanan browser
+    if (!wadahVideo || typeof ambilSemuaVideo !== "function") return; // Fungsi: berhenti jika bukan beranda atau store.js tidak termuat
+    const daftar = await ambilSemuaVideo(); // Fungsi: mengambil semua video unggahan (terbaru di depan)
+    const pengguna = typeof penggunaAktif === "function" ? penggunaAktif() : null; // Fungsi: mengambil pengguna yang masuk. Alasan: penggunaAktif dari auth.js; typeof mencegah error jika auth.js tidak termuat
+    const post = daftar.filter(v => v.blob).map(v => buatPostUnggahan(v, pengguna)); // Fungsi: membuat postingan; data tanpa berkas dilewati
+    wadahVideo.prepend(...post); // Fungsi: prepend menaruh semuanya di awal dengan urutan tetap
+}
 
-function siapkanMenuUnggah() { // Menu Unggah hanya bisa dibuka kalau pengguna sudah punya akun dan masuk
-    const menuUnggah = document.querySelector('.sidebar-navigation .nav-link[href="upload.html"]'); // Mengambil menu Unggah
-    if (!menuUnggah) return; // Berhenti jika menu tidak ada
-    menuUnggah.addEventListener("click", (e) => { // Klik menu Unggah
-        if (!wajibLogin(terjemah("loginUnggah"))) e.preventDefault(); // Belum masuk: tampilkan pesan dan batalkan perpindahan halaman; sudah masuk: lanjut ke halaman unggah
-    }); // Menutup pendengar klik
-} // Menutup fungsi siapkanMenuUnggah
+function siapkanMenuUnggah() { // Fungsi: menu Unggah hanya bisa dibuka jika pengguna sudah masuk
+    const menuUnggah = document.querySelector('.sidebar-navigation .nav-link[href="upload.html"]');
+    if (!menuUnggah) return;
+    menuUnggah.addEventListener("click", (e) => {
+        if (!wajibLogin(terjemah("loginUnggah"))) e.preventDefault(); // Fungsi: belum masuk: tampilkan pesan dan batalkan perpindahan halaman
+    });
+}
 
 /* ================================================== */
 /* BAGIAN 10: MENJALANKAN SEMUANYA */
 /* ================================================== */
 
-async function mulaiHalaman() { // Urutan menjalankan beranda; async karena video unggahan dibaca dari browser
-    await muatVideoUnggahan(); // Pertama masukkan video unggahan; harus sebelum langkah lain agar ikut terdaftar
-    daftarkanVideo(); // Mendaftarkan semua video (bawaan dan unggahan) ke pengamat
-    aktifkanFiturTambahan(); // Mengaktifkan fitur tambahan
-    siapkanMenuBeranda(); // Mengaktifkan tab Saran dan Mengikuti
-    siapkanMenuUnggah(); // Mengaktifkan penjagaan menu Unggah (wajib login)
-    new MutationObserver(daftarkanVideo).observe(wadahVideo, { childList: true }); // Jika nanti ada video baru ditambahkan lewat JS, otomatis terdaftar
-    siapkanKomentar(); // Mengaktifkan fitur komentar
-    pulihkanInteraksi(); // Memulihkan Like, Simpan, dan Ikuti pengguna
-    bukaDariHash(); // Menggulir ke video tertentu bila alamat memintanya
-} // Menutup fungsi mulaiHalaman
+async function mulaiHalaman() { // Fungsi: urutan menjalankan beranda. Alasan: async karena video unggahan dibaca dari browser
+    try { // Fungsi: mencoba menjalankan blok ini. Alasan: try-catch agar website tidak error jika penyimpanan diblokir atau data rusak
+        await muatVideoUnggahan(); // Fungsi: memasukkan video unggahan lebih dulu. Alasan: agar ikut terdaftar di langkah berikutnya
+    } catch (e) { // Fungsi: dijalankan jika blok try gagal. Alasan: halaman tetap berjalan
+        console.warn("Video unggahan gagal dimuat:", e); // Fungsi: video bawaan tetap jalan walau store.js bermasalah
+    }
+    daftarkanVideo(); // Fungsi: mendaftarkan semua video ke pengamat
+    aktifkanFiturTambahan(); // Fungsi: mengaktifkan fitur tambahan
+    siapkanMenuBeranda(); // Fungsi: mengaktifkan tab Saran dan Mengikuti
+    siapkanMenuUnggah(); // Fungsi: mengaktifkan penjagaan menu Unggah
+    new MutationObserver(daftarkanVideo).observe(wadahVideo, { childList: true }); // Fungsi: jika ada video baru ditambahkan lewat JS, otomatis terdaftar
+    siapkanKomentar(); // Fungsi: mengaktifkan fitur komentar
+    pulihkanInteraksi(); // Fungsi: memulihkan Like, Simpan, dan Ikuti pengguna
+    bukaDariHash(); // Fungsi: menggulir ke video tertentu bila alamat memintanya
+}
 
-if (wadahVideo) mulaiHalaman(); // Hanya jalan jika halaman memiliki daftar video
+if (wadahVideo) mulaiHalaman(); // Fungsi: hanya jalan jika halaman memiliki daftar video
